@@ -115,13 +115,15 @@ export async function generateEdgeAiSummary(params: {
   // 2. Optional Cloudflare Workers AI binding (only invoked when explicitly enabled)
   if (params.useWorkersAi && params.envAi) {
     try {
-      const runAi = params.envAi.run as unknown as (
-        model: string,
-        inputs: unknown,
-        options?: { rejectIfBusy?: boolean }
-      ) => Promise<unknown>;
-
-      const aiRes = await runAi(
+      // Preserve `this` receiver on env.AI (`Ai` class uses private fields in workerd)
+      const aiBinding = params.envAi as unknown as {
+        run: (
+          model: string,
+          inputs: unknown,
+          options?: { rejectIfBusy?: boolean }
+        ) => Promise<unknown>;
+      };
+      const aiRes = await aiBinding.run(
         WORKERS_AI_MODEL,
         {
           messages: [

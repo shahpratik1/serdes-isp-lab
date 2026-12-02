@@ -14,6 +14,7 @@ import type {
 } from '../types/diagnostics';
 
 export const WORKER_URL_STORAGE_KEY = 'serdeslens.workerUrl';
+export const DEFAULT_PROD_WORKER_URL = 'https://serdes-isp-api.11shahpratik.workers.dev';
 
 export function normalizeWorkerUrl(raw: string): string {
   return raw.trim().replace(/\/+$/, '');
@@ -59,7 +60,7 @@ export function resolveInitialWorkerUrl(): string {
     return 'http://127.0.0.1:8787';
   }
 
-  return '';
+  return DEFAULT_PROD_WORKER_URL;
 }
 
 export function persistWorkerUrl(url: string): string {

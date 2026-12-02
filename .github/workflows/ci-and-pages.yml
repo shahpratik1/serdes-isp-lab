@@ -64,7 +64,7 @@ jobs:
 
       - name: Install dependencies and build thin SerDesLens web app
         env:
-          VITE_WORKER_API_URL: ${{ vars.VITE_WORKER_API_URL }}
+          VITE_WORKER_API_URL: ${{ vars.VITE_WORKER_API_URL || 'https://serdes-isp-api.11shahpratik.workers.dev' }}
         run: |
           cd web
           npm ci

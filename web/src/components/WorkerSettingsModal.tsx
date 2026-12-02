@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Cloud, RefreshCw, Terminal, X, XCircle } from 'lucide-react';
 import type { WorkerHealthResponse } from '../types/diagnostics';
-import { isLocalBrowserHost } from '../api/workerClient';
+import { DEFAULT_PROD_WORKER_URL, isLocalBrowserHost } from '../api/workerClient';
 
 interface WorkerSettingsModalProps {
   open: boolean;
@@ -121,6 +121,23 @@ export const WorkerSettingsModal: React.FC<WorkerSettingsModalProps> = ({
                 Use Local Dev (127.0.0.1:8787)
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={async () => {
+                setDraftUrl(DEFAULT_PROD_WORKER_URL);
+                setTesting(true);
+                try {
+                  await onSaveUrl(DEFAULT_PROD_WORKER_URL);
+                } finally {
+                  setTesting(false);
+                }
+              }}
+              disabled={testing}
+              className="theme-btn rounded-xl px-3 py-2 text-xs font-medium"
+            >
+              Use Deployed workers.dev
+            </button>
           </div>
         </form>
 
