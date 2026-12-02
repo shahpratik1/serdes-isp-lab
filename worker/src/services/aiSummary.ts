@@ -4,7 +4,28 @@ import type {
   PlainEnglishDiagnosis,
 } from '../../../shared/diagnostics';
 
-const WORKERS_AI_MODEL = '@cf/meta/llama-3.1-8b-instruct';
+const WORKERS_AI_MODEL = '@cf/google/gemma-4-26b-a4b-it';
+
+function extractWorkersAiText(aiRes: unknown): string {
+  if (typeof aiRes === 'string') return aiRes.trim();
+  if (aiRes && typeof aiRes === 'object') {
+    const obj = aiRes as {
+      response?: unknown;
+      choices?: { message?: { content?: unknown }; text?: unknown }[];
+    };
+    if (typeof obj.response === 'string' && obj.response.trim()) {
+      return obj.response.trim();
+    }
+    const first = obj.choices?.[0];
+    if (typeof first?.message?.content === 'string' && first.message.content.trim()) {
+      return first.message.content.trim();
+    }
+    if (typeof first?.text === 'string' && first.text.trim()) {
+      return first.text.trim();
+    }
+  }
+  return '';
+}
 
 function buildGroundedPrompt(params: {
   report: FullAnalysisReport;
@@ -143,12 +164,7 @@ export async function generateEdgeAiSummary(params: {
         { rejectIfBusy: true }
       );
 
-      const responseText =
-        typeof aiRes === 'string'
-          ? aiRes.trim()
-          : aiRes && typeof aiRes === 'object' && 'response' in aiRes
-            ? String((aiRes as { response?: unknown }).response ?? '').trim()
-            : '';
+      const responseText = extractWorkersAiText(aiRes);
 
       if (responseText) {
         return {
