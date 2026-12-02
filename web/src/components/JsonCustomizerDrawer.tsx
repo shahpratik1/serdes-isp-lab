@@ -1,13 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, Check, FileUp, RotateCcw, X } from 'lucide-react';
-import {
-  parseAndValidateIsp,
-  parseAndValidateSerdes,
-  parseAndValidateTrace,
-} from '../analyzers/jsonValidation';
+import { AlertCircle, Check, RotateCcw, Upload, X } from 'lucide-react';
 import type { IspParamsBundle, LinuxTraceLog, SerdesConfig } from '../types/diagnostics';
-
-type EditorTab = 'serdes' | 'trace' | 'isp';
 
 interface JsonCustomizerDrawerProps {
   open: boolean;
@@ -25,6 +18,23 @@ interface JsonCustomizerDrawerProps {
   onReset: () => void;
 }
 
+type JsonTab = 'serdes' | 'trace' | 'isp';
+
+function parseJsonObject<T>(raw: string, label: string): { ok: true; data: T } | { ok: false; error: string } {
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+      return { ok: false, error: `${label} JSON root must be an object.` };
+    }
+    return { ok: true, data: parsed as T };
+  } catch (err) {
+    return {
+      ok: false,
+      error: `${label} JSON syntax error: ${err instanceof Error ? err.message : 'parse error'}`,
+    };
+  }
+}
+
 export const JsonCustomizerDrawer: React.FC<JsonCustomizerDrawerProps> = ({
   open,
   onClose,
@@ -36,12 +46,11 @@ export const JsonCustomizerDrawer: React.FC<JsonCustomizerDrawerProps> = ({
   onApply,
   onReset,
 }) => {
-  const [activeTab, setActiveTab] = useState<EditorTab>('serdes');
+  const [activeTab, setActiveTab] = useState<JsonTab>('serdes');
   const [serdesText, setSerdesText] = useState('');
   const [traceText, setTraceText] = useState('');
   const [ispText, setIspText] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [appliedFlash, setAppliedFlash] = useState(false);
 
   useEffect(() => {
     if (open) {
@@ -49,176 +58,164 @@ export const JsonCustomizerDrawer: React.FC<JsonCustomizerDrawerProps> = ({
       setTraceText(JSON.stringify(trace, null, 2));
       setIspText(JSON.stringify(isp, null, 2));
       setErrorMsg(null);
-      setAppliedFlash(false);
     }
   }, [open, serdes, trace, isp]);
 
   if (!open) return null;
 
-  const currentText =
-    activeTab === 'serdes' ? serdesText : activeTab === 'trace' ? traceText : ispText;
-
-  const setCurrentText = (val: string) => {
-    setErrorMsg(null);
-    setAppliedFlash(false);
-    if (activeTab === 'serdes') setSerdesText(val);
-    else if (activeTab === 'trace') setTraceText(val);
-    else setIspText(val);
-  };
-
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const text = await file.text();
-    setCurrentText(text);
+    const reader = new FileReader();
+    reader.onload = () => {
+      const content = String(reader.result ?? '');
+      if (activeTab === 'serdes') setSerdesText(content);
+      if (activeTab === 'trace') setTraceText(content);
+      if (activeTab === 'isp') setIspText(content);
+      setErrorMsg(null);
+    };
+    reader.readAsText(file);
     e.target.value = '';
   };
 
   const handleApply = () => {
-    const sRes = parseAndValidateSerdes(serdesText);
-    if (!sRes.ok || !sRes.data) {
+    const sRes = parseJsonObject<SerdesConfig>(serdesText, 'SerDes');
+    if (!sRes.ok) {
       setActiveTab('serdes');
-      setErrorMsg(`serdes_config.json: ${sRes.error}`);
+      setErrorMsg(sRes.error);
       return;
     }
-    const tRes = parseAndValidateTrace(traceText);
-    if (!tRes.ok || !tRes.data) {
+    const tRes = parseJsonObject<LinuxTraceLog>(traceText, 'Linux Trace');
+    if (!tRes.ok) {
       setActiveTab('trace');
-      setErrorMsg(`linux_trace.json: ${tRes.error}`);
+      setErrorMsg(tRes.error);
       return;
     }
-    const iRes = parseAndValidateIsp(ispText);
-    if (!iRes.ok || !iRes.data) {
+    const iRes = parseJsonObject<IspParamsBundle>(ispText, 'ISP Params');
+    if (!iRes.ok) {
       setActiveTab('isp');
-      setErrorMsg(`isp_params.json: ${iRes.error}`);
+      setErrorMsg(iRes.error);
       return;
     }
-
+    setErrorMsg(null);
     onApply({
       serdes: sRes.data,
       trace: tRes.data,
       isp: iRes.data,
     });
-    setErrorMsg(null);
-    setAppliedFlash(true);
+    onClose();
+  };
+
+  const activeValue =
+    activeTab === 'serdes' ? serdesText : activeTab === 'trace' ? traceText : ispText;
+
+  const setActiveValue = (next: string) => {
+    if (activeTab === 'serdes') setSerdesText(next);
+    if (activeTab === 'trace') setTraceText(next);
+    if (activeTab === 'isp') setIspText(next);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/50 backdrop-blur-sm">
-      <div className="surface-card flex h-full w-full max-w-3xl flex-col shadow-2xl">
-        {/* Drawer header */}
-        <div className="surface-inset border-theme flex items-center justify-between border-b px-5 py-3.5">
+    <div
+      className="fixed inset-0 z-50 flex justify-end bg-black/55 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Custom Telemetry Payload Editor"
+    >
+      <div className="surface-card flex h-full w-full max-w-2xl flex-col border-l shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-4">
           <div>
-            <div className="flex items-center gap-2">
-              <h2 className="txt-primary text-sm font-semibold">
-                Telemetry JSON Inspector & Live Override
-              </h2>
-              {isCustomized && (
-                <span className="pill-accent rounded px-1.5 py-0.5 text-[10px] font-mono-tabular font-semibold uppercase">
-                  CUSTOM ACTIVE
-                </span>
-              )}
-            </div>
-            <p className="txt-muted mt-0.5 text-xs">
-              Active base: <span className="txt-secondary font-mono-tabular">{scenarioLabel}</span>
+            <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+              Upload or Edit Camera Telemetry JSON
+            </h3>
+            <p className="text-xs text-[var(--text-muted)]">
+              Base: {scenarioLabel}{' '}
+              {isCustomized && <span className="text-sky-500">(Custom Override Active)</span>}
             </p>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="theme-btn rounded p-1.5"
-            aria-label="Close JSON editor"
+            className="theme-btn rounded-lg p-1.5"
+            aria-label="Close JSON drawer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Sub-tabs + upload */}
-        <div className="surface-card border-theme flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3">
-          <div className="flex items-center gap-1.5">
+        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-2.5">
+          <div className="flex gap-1.5">
             {(
               [
-                ['serdes', 'serdes_config.json'],
-                ['trace', 'linux_trace.json'],
-                ['isp', 'isp_params.json'],
+                { id: 'serdes', label: 'serdes_config.json' },
+                { id: 'trace', label: 'linux_trace.json' },
+                { id: 'isp', label: 'isp_params.json' },
               ] as const
-            ).map(([key, filename]) => (
+            ).map((tab) => (
               <button
-                key={key}
-                onClick={() => setActiveTab(key)}
-                className={`rounded px-3 py-1.5 text-xs font-mono-tabular transition ${
-                  activeTab === key
-                    ? 'pill-accent font-semibold'
-                    : 'txt-muted hover:txt-primary border border-transparent'
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`rounded-lg px-3 py-1.5 font-mono text-xs transition ${
+                  activeTab === tab.id
+                    ? 'bg-sky-600 text-white'
+                    : 'theme-btn'
                 }`}
               >
-                {filename}
+                {tab.label}
               </button>
             ))}
           </div>
 
-          <label className="theme-btn inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1.5 text-xs">
-            <FileUp className="txt-accent h-3.5 w-3.5" />
-            <span>Upload .json</span>
+          <label className="theme-btn inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs">
+            <Upload className="h-3.5 w-3.5" />
+            Upload JSON
             <input
               type="file"
               accept=".json,application/json"
-              className="hidden"
               onChange={handleFileUpload}
+              className="hidden"
             />
           </label>
         </div>
 
-        {/* Validation banner */}
         {errorMsg && (
-          <div className="pill-crit mx-5 mt-3 flex items-start gap-2 rounded px-3 py-2 text-xs">
+          <div className="mx-5 mt-3 flex items-start gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-500">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-            <span className="font-mono-tabular">{errorMsg}</span>
-          </div>
-        )}
-        {appliedFlash && !errorMsg && (
-          <div className="pill-ok mx-5 mt-3 flex items-center gap-2 rounded px-3 py-2 text-xs">
-            <Check className="h-4 w-4 shrink-0" />
-            <span>Validated and applied custom JSON across all workstation tabs.</span>
+            <span>{errorMsg}</span>
           </div>
         )}
 
-        {/* Code editor textarea */}
-        <div className="flex-1 overflow-hidden p-5">
+        <div className="flex-1 p-5">
           <textarea
-            value={currentText}
-            onChange={(e) => setCurrentText(e.target.value)}
+            value={activeValue}
+            onChange={(e) => setActiveValue(e.target.value)}
             spellCheck={false}
-            className="surface-code h-full w-full resize-none rounded-md p-3.5 font-mono-tabular text-xs leading-relaxed focus:border-sky-500/60 focus:outline-none"
+            className="h-full w-full resize-none rounded-xl border border-slate-700 bg-slate-950 p-3.5 font-mono text-xs leading-relaxed text-slate-100 focus:border-sky-500 focus:outline-none"
           />
         </div>
 
-        {/* Footer actions */}
-        <div className="surface-inset border-theme flex items-center justify-between border-t px-5 py-3">
+        <div className="flex items-center justify-between border-t border-[var(--border-subtle)] px-5 py-3.5">
           <button
+            type="button"
             onClick={() => {
               onReset();
-              setErrorMsg(null);
-              setAppliedFlash(false);
+              onClose();
             }}
-            className="theme-btn inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium"
+            className="theme-btn inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            Reset to Scenario Defaults
+            Reset to Scenario Baseline
           </button>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={onClose}
-              className="theme-btn rounded px-3 py-1.5 text-xs"
-            >
-              Close
-            </button>
-            <button
-              onClick={handleApply}
-              className="theme-btn-primary rounded px-4 py-1.5 text-xs font-semibold"
-            >
-              Validate &amp; Apply JSON
-            </button>
-          </div>
+
+          <button
+            type="button"
+            onClick={handleApply}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-sky-700"
+          >
+            <Check className="h-3.5 w-3.5" />
+            Validate & Run on Cloudflare Worker
+          </button>
         </div>
       </div>
     </div>
