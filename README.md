@@ -2,7 +2,18 @@
 
 **Deterministic Automotive Camera Bring-Up, Linux Media Trace & ISP IQ Regression Lab**
 
-`serdes-isp-lab` is a dual-runtime diagnostic suite for automotive ADAS and surround-view camera pipelines. It pairs a zero-dependency **Python 3.11+ deterministic rule engine** (`core/serdes_isp/`) with **SerDesLens** (`web/`), a static dark-mode engineering workstation deployable to GitHub Pages.
+> **Live Web Workstation (`SerDesLens`)**: https://shahpratik1.github.io/serdes-isp-lab/
+
+`serdes-isp-lab` is a dual-runtime diagnostic suite for automotive ADAS and surround-view camera pipelines. It pairs a zero-dependency **Python 3.11+ deterministic rule engine** (`core/serdes_isp/`) with **SerDesLens** (`web/`), a 100% static dark-mode engineering workstation hosted on GitHub Pages.
+
+## Who This Is For & How Teams Use It
+
+When an automotive camera stream drops frames, fails bring-up, or regresses image quality, finger-pointing across **Sensor**, **SerDes**, **Tier-1 Harness**, **SoC/Linux BSP**, and **ISP Tuning** teams slows down root-cause resolution. `serdes-isp-lab` isolates the failing layer deterministically first:
+
+1. **Validate Physical Bring-Up (`serdes_config.json`)** — Catch SerDes link margin collapse, thermal/AEQ instability, MIPI CSI-2 lane/virtual-channel collisions, metadata byte-offset mismatches, and I2C/power-rail timing violations.
+2. **Profile Embedded Linux Capture (`linux_trace.json`)** — Pinpoint `vb2` DMA-BUF ring starvation, CPU IRQ/scheduler contention spikes, VSync jitter, and CSI-2 CRC/ECC bursts.
+3. **Gate ISP Image Quality (`isp_params.json`)** — Quantify baseline vs. candidate regressions across HDR highlight clipping, shadow noise floor, AWB ColorChecker Delta-E, and edge MTF50.
+4. **Export a Supplier Escalation Brief** — Generate a reproducible Markdown bug brief routed to the exact owning supplier/team, or plug in a new supplier's JSON config directly in the browser or CLI.
 
 ---
 
@@ -171,6 +182,103 @@ npm run preview   # Preview static production bundle locally
 
 ---
 
+## Customizing for a New Supplier, Hardware Chain, or Scenario
+
+Whether you are onboarding a new camera vendor, switching SerDes/SoC platforms (e.g., Qualcomm, TI TDA4, Renesas R-Car, NVIDIA Orin, NXP), or adapting pass/fail gates for your program, you can customize `serdes-isp-lab` in three ways:
+
+### 1. Instant Browser Tweak (Zero Code / No Install)
+
+Open **SerDesLens** (`https://shahpratik1.github.io/serdes-isp-lab/` or `cd web && npm run dev`) and click **`Edit / Upload JSON`** in the top bar:
+- Upload or paste your own `serdes_config.json`, `linux_trace.json`, or `isp_params.json`.
+- Edit fields live (e.g., swap `"serializer"` / `"deserializer"`, change `"link_protocol"` to `"GMSL3"` / `"FPD-Link IV"` / `"ASA-ML"`, adjust `"link_margin_db"`, `"reset_to_i2c_ms"`, `"virtual_channels"`, or `frames[]` latencies) — the 5 workstation tabs recompute instantaneously and export an updated **Supplier Escalation Brief**.
+- Click **`Reset`** anytime to revert to the selected scenario bundle.
+
+### 2. Add a New Supplier Scenario Bundle (CLI & Optional Web Preset)
+
+1. **Clone an existing fixture folder** as your starting template:
+   ```bash
+   cp -r fixtures/scenario_1_gmsl_crc_drop fixtures/scenario_8_custom_supplier
+   ```
+   *(Or copy `fixtures/scenario_6_orin_multicam_healthy` if your bench runs multiple cameras simultaneously via `links[]`.)*
+
+2. **Customize the 3 JSON files** inside `fixtures/scenario_8_custom_supplier/`:
+
+   - **`serdes_config.json`** — Sensor, SerDes pair, CSI-2 lanes/VCs, metadata offsets, I2C boot timing, power rails, and link health:
+     ```json
+     {
+       "scenario_id": "scenario_8_custom_supplier",
+       "link_protocol": "FPD-Link IV",
+       "serdes_link_rate_mbps": 13500,
+       "sensor": { "part": "Sony IMX623", "width": 1920, "height": 1536, "fps": 30, "bpp": 12, "format": "RAW12" },
+       "serializer": { "part": "TI DS90UB971", "protocol": "FPD-Link IV", "i2c_addr": "0x1A" },
+       "deserializer": { "part": "TI DS90UB9702", "protocol": "FPD-Link IV", "i2c_addr": "0x30" },
+       "soc_receiver": { "part": "SoC CSI-2 RX", "interface": "csi0" },
+       "csi2": {
+         "phy_type": "D-PHY",
+         "tx_lanes": 4,
+         "rx_lanes": 4,
+         "tx_lane_rate_mbps": 1500,
+         "rx_lane_rate_mbps": 1500,
+         "virtual_channels": [
+           { "stream_id": "cam_rear", "csi_port": "CSI0", "tx_vc_id": 0, "rx_vc_id": 0, "data_type": "RAW12", "width": 1920, "height": 1536, "fps": 30, "bpp": 12 }
+         ],
+         "embedded_metadata": {
+           "embedded_lines_top": { "expected": 2, "configured": 2 },
+           "embedded_lines_bottom": { "expected": 0, "configured": 0 },
+           "metadata_offset_bytes": { "expected": 128, "configured": 128 }
+         }
+       },
+       "i2c": {
+         "reset_to_i2c_ms": 8.0,
+         "min_boot_delay_ms": 5.0,
+         "i2c_freq_khz": 400,
+         "max_i2c_freq_khz": 400,
+         "init_sequence": [],
+         "register_readbacks": []
+       },
+       "power_rails": [],
+       "link_health": {
+         "link_margin_db": 6.8,
+         "temperature_c": 75.0,
+         "aeq_locked": true,
+         "aeq_oscillation": false,
+         "aeq_retrain_count": 0,
+         "link_locked": true
+       }
+     }
+     ```
+     > **Multi-camera setups:** Set `"link_protocol": "MULTI"` and add a `"links": [ ... ]` array (one object per camera chain with its own `link_id`, `link_protocol`, `serdes_link_rate_mbps`, `csi_port`, `tx_vc_id`/`rx_vc_id`, `sensor`, `serializer`, `deserializer`, `i2c`, and `link_health`) — see `fixtures/scenario_6_orin_multicam_healthy/serdes_config.json` for a complete 5-camera template.
+
+   - **`linux_trace.json`** — `target_fps`, `nominal_latency_ms`, `v4l2` (`allocator`, `dmabuf_ring_size`), `pcap_csi_summary` (`csi_crc_errors`, `csi_ecc_errors`), `frames[]` (`frame_id`, `ts_ms`, `vsync_jitter_ms`, `latency_ms`, `dmabuf_free_count`, `dropped`), and `events[]` (`irq_delay_ms`, `sched_latency_ms`).
+   - **`isp_params.json`** — `baseline` and `candidate` objects with `version`, `params` dictionary, and `metrics` (`highlight_clipping_pct`, `shadow_noise_floor_db`, `awb_delta_e`, `edge_mtf50`), plus optional `tonal_curve[]`, `histogram[]`, and `macbeth_patches[]`.
+
+3. **Run the diagnostic engine immediately**:
+   ```bash
+   PYTHONPATH=core python3 -m serdes_isp.cli analyze \
+     --bundle fixtures/scenario_8_custom_supplier \
+     --format both
+
+   # Or evaluate all bundles together in a single matrix report:
+   PYTHONPATH=core python3 -m serdes_isp.cli analyze-all --fixtures-dir fixtures --format markdown
+   ```
+
+4. **Optional — Add as a built-in tab button in `SerDesLens`**:
+   - Copy the new bundle folder into `web/src/fixtures/`.
+   - Add the new scenario ID to `ScenarioId` in `web/src/types/diagnostics.ts` and register its imports in `web/src/fixtures/index.ts` (`SCENARIO_BUNDLES`, `SCENARIO_LIST`).
+
+### 3. Tune Diagnostic Rules & Thresholds
+
+Both runtimes enforce identical thresholds so CLI checks and browser checks never drift. When adapting thresholds for an OEM spec, update the matching pair:
+
+| Diagnostic Domain | Python Engine (`core/serdes_isp/`) | TypeScript Web (`web/src/analyzers/`) | Typical Thresholds to Tune |
+| --- | --- | --- | --- |
+| SerDes, CSI-2 & I2C | `serdes_validator.py` | `serdesValidator.ts` | `PROTOCOL_SPECS` max Mbps/efficiency, `link_margin_db` (`< 3.0` CRIT, `< 5.0` WARN), `thermal_warn_c` (`95°C`), `utilization > 90%` |
+| Linux Media Trace | `trace_analyzer.py` | `traceAnalyzer.ts` | `dmabuf_free_count` (`0` / `<= 1`), latency spikes (`>= 15 ms` delta or `> 25 ms`), `irq_delay_ms` (`> 3.0 ms`), `sched_latency_ms` (`> 5.0 ms`) |
+| ISP IQ Gate | `iq_evaluator.py` | `iqEvaluator.ts` | `highlight_clipping_pct` (`> 2.5%` / `+1.5%`), `shadow_noise_floor_db` (`> -34 dB` / `+2 dB`), `awb_delta_e` (`> 4.0` / `+2.0`), `edge_mtf50` (`-10%..+20%`) |
+| Synthesis & Brief | `triage.py` | `escalationBrief.ts` | Root-cause precedence, severity mapping (`P0`/`P1`/`P2`), escalation owner mapping, Markdown sections |
+
+---
+
 ## Agent Triage Skill
 
 AI coding agents operating in this repository follow [.agent/skills/serdes-triage/SKILL.md](.agent/skills/serdes-triage/SKILL.md), which codifies:
@@ -192,7 +300,8 @@ Automated testing and static deployment are configured in [.github/workflows/ci-
    - Uploads `web/dist` via `actions/upload-pages-artifact@v3` on pushes to `main`.
 3. **Automated GitHub Pages Publish (`deploy-pages`)**: On `push` to `main`, configures Pages via `actions/configure-pages@v5` and publishes the verified `web/dist` artifact via `actions/deploy-pages@v4`.
 
-To enable deployment in your GitHub repository:
+To deploy on your own fork or repository:
 1. Open **Settings → Pages → Build and deployment**.
 2. Set **Source** to **GitHub Actions**.
 3. Push to `main` (or manually trigger **CI & Deploy SerDesLens Pages** via `workflow_dispatch`).
+4. Access the deployed workstation at `https://<your-username>.github.io/<your-repo>/` (live deployment for this repository: https://shahpratik1.github.io/serdes-isp-lab/).
