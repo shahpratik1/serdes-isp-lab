@@ -3,6 +3,7 @@ import {
   Activity,
   Cloud,
   LayoutGrid,
+  Loader2,
   Moon,
   SlidersHorizontal,
   Sun,
@@ -59,6 +60,7 @@ export function App() {
 
   const [view, setView] = useState<AppView>('live');
   const [workerUrl, setWorkerUrl] = useState<string>(() => resolveInitialWorkerUrl());
+  const [connectingWorker, setConnectingWorker] = useState<boolean>(() => Boolean(workerUrl));
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [inlineUrlDraft, setInlineUrlDraft] = useState(workerUrl);
 
@@ -86,6 +88,7 @@ export function App() {
   const [streamError, setStreamError] = useState<string | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
+  const connectSeqRef = useRef(0);
 
   const runLiveStream = useCallback(
     async (
@@ -162,15 +165,18 @@ export function App() {
 
   const connectWorker = useCallback(
     async (rawUrl: string) => {
+      const seq = ++connectSeqRef.current;
       const normalized = persistWorkerUrl(rawUrl);
       setWorkerUrl(normalized);
       setInlineUrlDraft(normalized);
       if (!normalized) {
+        setConnectingWorker(false);
         setHealth(null);
         setConnectionError('Enter a Cloudflare Worker URL to run live checks.');
         return;
       }
 
+      setConnectingWorker(true);
       try {
         setConnectionError(null);
         const [h, scList, cat] = await Promise.all([
@@ -178,16 +184,22 @@ export function App() {
           fetchScenarios(normalized),
           fetchCatalog(normalized),
         ]);
+        if (seq !== connectSeqRef.current) return;
         setHealth(h);
         setScenarios(scList);
         setCatalog(cat);
         setEdgeColo(h.edgeColo);
         void runLiveStream(normalized, scenarioId, customOverride);
       } catch (err) {
+        if (seq !== connectSeqRef.current) return;
         setHealth(null);
         setConnectionError(
           err instanceof Error ? err.message : 'Unable to reach Cloudflare Worker.'
         );
+      } finally {
+        if (seq === connectSeqRef.current) {
+          setConnectingWorker(false);
+        }
       }
     },
     [scenarioId, customOverride, runLiveStream]
@@ -273,13 +285,21 @@ export function App() {
               className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
                 health?.ok
                   ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
-                  : 'border-amber-500/40 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25'
+                  : connectingWorker
+                    ? 'border-sky-500/40 bg-sky-500/15 text-sky-200 hover:bg-sky-500/25'
+                    : 'border-amber-500/40 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25'
               }`}
             >
-              <Cloud className="h-3.5 w-3.5" />
+              {connectingWorker && !health?.ok ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Cloud className="h-3.5 w-3.5" />
+              )}
               {health?.ok
                 ? `Cloudflare Edge · ${health.edgeColo}`
-                : 'Connect Cloudflare Worker'}
+                : connectingWorker
+                  ? 'Connecting Edge...'
+                  : 'Connect Cloudflare Worker'}
             </button>
 
             <button
@@ -305,7 +325,22 @@ export function App() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-        {!health?.ok ? (
+        {!health?.ok && connectingWorker ? (
+          <section className="surface-card mx-auto max-w-xl rounded-2xl p-8 text-center shadow-sm">
+            <div className="pill-accent mx-auto flex h-12 w-12 items-center justify-center rounded-2xl">
+              <Loader2 className="h-6 w-6 animate-spin" />
+            </div>
+            <h2 className="mt-4 text-lg font-bold text-[var(--text-primary)]">
+              Connecting to Cloudflare Edge...
+            </h2>
+            <p className="mt-2 font-mono text-xs text-[var(--text-secondary)]">
+              {workerUrl}
+            </p>
+            <p className="mt-2 text-xs text-[var(--text-muted)]">
+              Loading camera bench catalog and hardware combinations from the live Worker API.
+            </p>
+          </section>
+        ) : !health?.ok ? (
           <section className="surface-card mx-auto max-w-2xl rounded-2xl p-6 text-center shadow-sm">
             <div className="pill-accent mx-auto flex h-12 w-12 items-center justify-center rounded-2xl">
               <Cloud className="h-6 w-6" />
