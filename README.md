@@ -73,9 +73,10 @@ serdes-isp-lab/
 │       ├── __init__.py
 │       ├── cli.py                         # CLI entrypoint (serdes-isp / python3 -m serdes_isp.cli)
 │       ├── common.py                      # Shared deterministic helpers & finding builders
+│       ├── iq_evaluator.py                # ISP IQ regression gate evaluator
+│       ├── matrix.py                      # Component catalog, attribution & Imager x SerDes matrix
 │       ├── serdes_validator.py            # SerDes, CSI-2 & I2C bring-up rules
 │       ├── trace_analyzer.py              # V4L2/DMA-BUF/IRQ/Perfetto/FTrace/PCAP analyzer
-│       ├── iq_evaluator.py                # ISP IQ regression gate evaluator
 │       └── triage.py                      # Cross-domain synthesis & Supplier Escalation Brief
 ├── docs/
 │   └── ARCHITECTURE.md                    # Deterministic/BYOK boundary & static architecture
@@ -124,11 +125,18 @@ python3 -m serdes_isp.cli analyze \
   --bundle fixtures/scenario_1_gmsl_crc_drop \
   --format both
 
-# Evaluate all scenarios together as a batch matrix report
+# Evaluate all scenarios together as a batch matrix report (or --view components)
 python3 -m serdes_isp.cli analyze-all \
   --fixtures-dir fixtures \
   --format both \
   --output-dir ./artifacts
+
+# Evaluate a single scenario across Imager x SerDes hardware combinations
+python3 -m serdes_isp.cli matrix \
+  --bundle fixtures/scenario_2_v4l2_dma_starvation \
+  --imagers IMX728,AR0823AT,IMX623 \
+  --serdes-pairs MAX96717_GMSL2,DS90UB953_FPD3,DS90UB971_FPD4 \
+  --format both
 
 # Specify individual files and an output directory
 python3 -m serdes_isp.cli analyze \
@@ -161,10 +169,10 @@ Each bundle under `fixtures/` contains `serdes_config.json`, `linux_trace.json`,
 
 ## SerDesLens Web Workstation (`web/`)
 
-`SerDesLens` is a dark-mode automotive instrumentation UI built with Vite, React, TypeScript, and Tailwind CSS. It ships with all seven canonical scenarios bundled in `web/src/fixtures/` and supports uploading, pasting, or live-editing custom `serdes_config.json`, `linux_trace.json`, and `isp_params.json` payloads directly in the browser.
+`SerDesLens` is an eye-soothing **Hybrid Daylight** (with 1-click **Dark Bench** toggle) automotive instrumentation UI built with Vite, React, TypeScript, and Tailwind CSS. It ships with all seven canonical scenarios bundled in `web/src/fixtures/` and supports swapping Imagers, Serializers, Deserializers, SoCs, and ISP profiles or live-editing custom JSON payloads directly in the browser.
 
 ### Five Workstation Views
-0. **All Scenarios Check (Matrix)** — Simultaneous pass/warn/fail batch check across all 7 scenarios, side-by-side 5-camera Jetson Orin link comparison (`S6` vs `S7`), 1-click drill-down, and Markdown Matrix export.
+0. **Matrix & What-If Lab** — Scenario × 6-Stage Component Attribution Matrix (`Imager`, `Serializer`, `Link`, `Deserializer`, `SoC/V4L2`, `ISP`), clickable component test inspection, 5-camera Jetson Orin comparison (`S6` vs `S7`), and a **Same-Scenario Hardware Swapper** (`5 Imagers × 6 SerDes Pairs` matrix) whose swapped configurations can be loaded straight into Tabs 1–4.
 1. **SerDes & CSI-2 Link Auditor** — Interactive lane/virtual-channel topology SVG, multi-camera `links[]` aggregation table, I2C timing and power-rail checks, and register/metadata diff viewer.
 2. **Linux Media Trace & Cadence Profiler** — Frame-to-frame latency and VSync jitter chart, V4L2 DMA-BUF queue depth timeline, and IRQ/scheduler/CRC callouts.
 3. **ISP IQ Regression Gate** — Side-by-side HDR tonal curve and Macbeth color/low-light comparisons, MTF50/SNR/Highlight/Delta-E gate badges, and `param_diffs` table.

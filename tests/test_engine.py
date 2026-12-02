@@ -15,9 +15,13 @@ from serdes_isp import (
     analyze_all_bundles,
     analyze_bundle,
     analyze_trace,
+    attribute_report_components,
+    build_component_coverage_matrix,
     evaluate_iq,
+    evaluate_variant_matrix,
     render_batch_markdown,
     render_markdown_brief,
+    simulate_component_swap,
     validate_serdes,
 )
 
@@ -620,3 +624,89 @@ def test_analyze_all_bundles_and_cli_batch_determinism(
     assert written_json == batch
     written_md = (out_dir / "batch_matrix_report.md").read_text(encoding="utf-8")
     assert written_md.strip() == md.strip()
+
+
+def test_component_attribution_swap_and_variant_matrix(repo_root: Path, fixtures_dir: Path) -> None:
+    s1 = fixtures_dir / "scenario_1_gmsl_crc_drop"
+    s1_serdes = json.loads((s1 / "serdes_config.json").read_text(encoding="utf-8"))
+    s1_trace = json.loads((s1 / "linux_trace.json").read_text(encoding="utf-8"))
+    s1_isp = json.loads((s1 / "isp_params.json").read_text(encoding="utf-8"))
+    s1_rep = analyze_bundle(s1)
+
+    attr = attribute_report_components(s1_serdes, s1_isp, s1_rep)
+    assert set(attr.keys()) == {"imager", "serializer", "link", "deserializer", "soc_capture", "isp"}
+    assert attr["imager"]["status"] == "FAIL"
+    assert attr["serializer"]["status"] == "FAIL"
+    assert attr["link"]["status"] == "FAIL"
+    assert attr["isp"]["status"] == "PASS"
+
+    # Swapping mismatched serializer + deserializer triggers serdes_protocol_mismatch
+    mismatch = simulate_component_swap(
+        s1_serdes,
+        s1_trace,
+        s1_isp,
+        imager_id="IMX623",
+        serializer_id="MAX96717",
+        deserializer_id="DS90UB960",
+    )
+    assert mismatch["overall_status"] == "FAIL"
+    assert "serdes_protocol_mismatch" in {f["rule"] for f in mismatch["serdes_report"]["findings"]}
+
+    # Swapping healthy Scenario 2 hardware with IMX728 (128B metadata) + DS90UB971/DS90UB9702 keeps SerDes PASS
+    s2 = fixtures_dir / "scenario_2_v4l2_dma_starvation"
+    s2_serdes = json.loads((s2 / "serdes_config.json").read_text(encoding="utf-8"))
+    s2_trace = json.loads((s2 / "linux_trace.json").read_text(encoding="utf-8"))
+    s2_isp = json.loads((s2 / "isp_params.json").read_text(encoding="utf-8"))
+    swapped_ok = simulate_component_swap(
+        s2_serdes,
+        s2_trace,
+        s2_isp,
+        imager_id="IMX728",
+        serdes_pair_id="DS90UB971_FPD4",
+        isp_profile_id="REGRESSION_V2_4_RC3",
+    )
+    assert swapped_ok["serdes_report"]["status"] == "PASS"
+    assert swapped_ok["serdes_report"]["metrics"]["protocol"] == "FPD-Link IV"
+    assert swapped_ok["iq_report"]["status"] == "FAIL"
+
+    # Swapping to IMX623 (96B metadata) without reconfiguring BSP (128B) catches metadata_offset_bytes_mismatch
+    swapped_meta = simulate_component_swap(
+        s2_serdes,
+        s2_trace,
+        s2_isp,
+        imager_id="IMX623",
+        serdes_pair_id="DS90UB971_FPD4",
+    )
+    assert swapped_meta["serdes_report"]["status"] == "FAIL"
+    assert "metadata_offset_bytes_mismatch" in {f["rule"] for f in swapped_meta["serdes_report"]["findings"]}
+
+    # Evaluate full 5x6 variant matrix + CLI matrix subcommand
+    matrix = evaluate_variant_matrix(s2_serdes, s2_trace, s2_isp, scenario_id="scenario_2_v4l2_dma_starvation")
+    assert len(matrix["cells"]) == 30
+
+    cov = build_component_coverage_matrix(fixtures_dir)
+    assert cov["total_scenarios"] == 7
+    assert len(cov["rows"]) == 7
+    assert any(c["component"] == "Sony IMX728" for c in cov["by_component"])
+
+    cli_res = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "serdes_isp.cli",
+            "matrix",
+            "--bundle",
+            str(s2),
+            "--imagers",
+            "IMX728,IMX623",
+            "--serdes-pairs",
+            "MAX96717_GMSL2,DS90UB971_FPD4",
+            "--format",
+            "both",
+        ],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert "# Hardware Variant Matrix" in cli_res.stdout

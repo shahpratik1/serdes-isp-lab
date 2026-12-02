@@ -76,9 +76,9 @@ export const MediaTraceProfilerTab: React.FC<MediaTraceProfilerTabProps> = ({
   const dmaPoints = frames.map((f, i) => `${sx(i).toFixed(1)},${syDma(f.dmabuf_free_count).toFixed(1)}`).join(' ');
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* KPI Telemetry Strip */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <MetricTile
           label="Frame Drops"
           value={`${m.dropped_frames} / ${m.total_frames}`}
@@ -112,25 +112,25 @@ export const MediaTraceProfilerTab: React.FC<MediaTraceProfilerTabProps> = ({
       </div>
 
       {/* Chart 1: Frame-to-Frame Latency & VSync Jitter */}
-      <div className="rounded-md border border-slate-800 bg-[#0f172a] p-4">
+      <div className="surface-card mt-6 rounded-md p-4">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-              <Activity className="h-4 w-4 text-sky-400" />
+            <h3 className="txt-primary flex items-center gap-2 text-sm font-semibold">
+              <Activity className="txt-accent h-4 w-4" />
               Frame-to-Frame Pipeline Latency &amp; VSync Jitter Profiler
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="txt-muted text-xs">
               Hover over frames to inspect per-frame latency, VSync jitter, DMA-BUF free count, and dropped frame markers.
             </p>
           </div>
           <div className="flex items-center gap-3 text-[11px] font-mono-tabular">
-            <span className="flex items-center gap-1.5 text-sky-400">
-              <span className="h-2 w-3 rounded-sm bg-sky-400" /> Latency (ms)
+            <span className="txt-accent flex items-center gap-1.5">
+              <span className="h-2 w-3 rounded-sm bg-sky-500" /> Latency (ms)
             </span>
-            <span className="flex items-center gap-1.5 text-amber-400">
-              <span className="h-2 w-3 rounded-sm bg-amber-400" /> VSync Jitter (scaled 0–8ms)
+            <span className="txt-warn flex items-center gap-1.5">
+              <span className="h-2 w-3 rounded-sm bg-amber-500" /> VSync Jitter (scaled 0–8ms)
             </span>
-            <span className="flex items-center gap-1.5 text-rose-400">
+            <span className="txt-crit flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-rose-500" /> Dropped Frame
             </span>
           </div>
@@ -139,7 +139,7 @@ export const MediaTraceProfilerTab: React.FC<MediaTraceProfilerTabProps> = ({
         <div className="relative overflow-x-auto">
           <svg
             viewBox={`0 0 ${w} ${h}`}
-            className="w-full min-w-[680px] rounded border border-slate-800 bg-[#090d14]"
+            className="surface-scope w-full min-w-[680px] rounded"
             onMouseLeave={() => setHoveredFrame(null)}
           >
             {[0, 10, 20, 25, 30].map((v) => {
@@ -229,31 +229,31 @@ export const MediaTraceProfilerTab: React.FC<MediaTraceProfilerTabProps> = ({
             </text>
           </svg>
 
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded border border-slate-800 bg-[#090d14] px-3 py-2 text-xs font-mono-tabular">
+          <div className="surface-inset mt-2 flex flex-wrap items-center justify-between gap-2 rounded px-3 py-2 text-xs font-mono-tabular">
             {hoveredFrame ? (
               <>
-                <span className="text-sky-300">
+                <span className="txt-accent font-semibold">
                   FRAME #{hoveredFrame.frame_id} @ {hoveredFrame.ts_ms.toFixed(2)} ms
                 </span>
-                <span className="text-slate-200">
+                <span className="txt-primary">
                   Latency: <b>{hoveredFrame.latency_ms.toFixed(2)}ms</b> · Jitter:{' '}
                   <b>{hoveredFrame.vsync_jitter_ms.toFixed(2)}ms</b> · DMA Free:{' '}
-                  <b className={hoveredFrame.dmabuf_free_count <= 1 ? 'text-rose-400' : 'text-emerald-400'}>
+                  <b className={hoveredFrame.dmabuf_free_count <= 1 ? 'txt-crit' : 'txt-ok'}>
                     {hoveredFrame.dmabuf_free_count}
                   </b>
                 </span>
-                <span className="text-slate-300">
+                <span className="txt-secondary">
                   {hoveredFrame.dropped ? (
-                    <span className="font-semibold text-rose-400">
+                    <span className="txt-crit font-semibold">
                       [DROPPED: {hoveredFrame.drop_reason ?? 'Dropped'}]
                     </span>
                   ) : (
-                    <span className="text-emerald-400">[DELIVERED]</span>
+                    <span className="txt-ok">[DELIVERED]</span>
                   )}
                 </span>
               </>
             ) : (
-              <span className="text-slate-500">
+              <span className="txt-faint">
                 Hover chart to inspect frame telemetry · Allocator {m.v4l2_allocator} ({m.dmabuf_ring_size}-buffer ring) · Nominal {m.baseline_latency_ms.toFixed(1)} ms
               </span>
             )}
@@ -262,14 +262,14 @@ export const MediaTraceProfilerTab: React.FC<MediaTraceProfilerTabProps> = ({
       </div>
 
       {/* Chart 2: V4L2 DMA-BUF Queue Depth */}
-      <div className="rounded-md border border-slate-800 bg-[#0f172a] p-4">
+      <div className="surface-card mt-6 rounded-md p-4">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-              <Database className="h-4 w-4 text-emerald-400" />
+            <h3 className="txt-primary flex items-center gap-2 text-sm font-semibold">
+              <Database className="txt-ok h-4 w-4" />
               V4L2 DMA-BUF Ring Queue Depth ({m.v4l2_allocator}, {m.dmabuf_ring_size}-Buffer Ring)
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="txt-muted text-xs">
               Tracks available kernel capture buffers per frame. Drops to ≤1 trigger starvation alarms; 0 causes immediate V4L2 frame discard.
             </p>
           </div>
@@ -279,7 +279,7 @@ export const MediaTraceProfilerTab: React.FC<MediaTraceProfilerTabProps> = ({
         <div className="overflow-x-auto">
           <svg
             viewBox={`0 0 ${w} ${dmaH}`}
-            className="w-full min-w-[680px] rounded border border-slate-800 bg-[#090d14]"
+            className="surface-scope w-full min-w-[680px] rounded"
           >
             {Array.from({ length: maxRing + 1 }, (_, n) => (
               <g key={n}>
@@ -323,24 +323,24 @@ export const MediaTraceProfilerTab: React.FC<MediaTraceProfilerTabProps> = ({
       </div>
 
       {/* Bottleneck Events + Raw SVG */}
-      <div className="rounded-md border border-slate-800 bg-[#0f172a] p-4">
+      <div className="surface-card mt-6 rounded-md p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-            <Cpu className="h-4 w-4 text-amber-400" />
+          <h3 className="txt-primary flex items-center gap-2 text-sm font-semibold">
+            <Cpu className="txt-warn h-4 w-4" />
             Bottleneck, IRQ &amp; CSI-2 Event Log ({(trace.events ?? []).length})
           </h3>
           <button
             onClick={() => setShowRawSvg((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded border border-slate-700 bg-[#090d14] px-2.5 py-1 text-xs text-slate-300 hover:border-slate-600"
+            className="theme-btn inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs"
           >
-            <Eye className="h-3.5 w-3.5 text-sky-400" />
+            <Eye className="txt-accent h-3.5 w-3.5" />
             {showRawSvg ? 'Hide Bundled SVG Snapshot' : 'View Bundled telemetry_chart.svg'}
           </button>
         </div>
 
         {showRawSvg && (
           <div
-            className="mt-3 overflow-x-auto rounded border border-slate-800 bg-[#090d14] p-3"
+            className="surface-scope mt-3 overflow-x-auto rounded p-3"
             dangerouslySetInnerHTML={{ __html: telemetrySvg }}
           />
         )}
@@ -348,7 +348,7 @@ export const MediaTraceProfilerTab: React.FC<MediaTraceProfilerTabProps> = ({
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+              <tr className="border-theme txt-muted border-b text-[11px] uppercase tracking-wider">
                 <th className="py-2 pr-3">Time (ms)</th>
                 <th className="py-2 pr-3">Event Type / CPU</th>
                 <th className="py-2 pr-3">IRQ / Sched (ms)</th>
@@ -356,7 +356,7 @@ export const MediaTraceProfilerTab: React.FC<MediaTraceProfilerTabProps> = ({
                 <th className="py-2 text-right">Severity</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70 font-mono-tabular">
+            <tbody className="font-mono-tabular">
               {(trace.events ?? []).map((ev, i) => {
                 const isCrit =
                   ev.type.includes('starvation') ||
@@ -364,16 +364,16 @@ export const MediaTraceProfilerTab: React.FC<MediaTraceProfilerTabProps> = ({
                   (ev.irq_delay_ms ?? 0) > 3.0 ||
                   (ev.sched_latency_ms ?? 0) > 5.0;
                 return (
-                  <tr key={`${ev.ts_ms}-${i}`} className="hover:bg-slate-900/50">
-                    <td className="py-2 pr-3 text-slate-300">{ev.ts_ms.toFixed(1)}</td>
-                    <td className="py-2 pr-3 text-sky-300">
+                  <tr key={`${ev.ts_ms}-${i}`} className="surface-hover border-theme-muted border-b last:border-b-0">
+                    <td className="txt-secondary py-2 pr-3">{ev.ts_ms.toFixed(1)}</td>
+                    <td className="txt-accent py-2 pr-3">
                       {ev.type} {ev.cpu !== undefined ? `· CPU${ev.cpu}` : ''}
                     </td>
-                    <td className="py-2 pr-3 text-slate-300">
+                    <td className="txt-secondary py-2 pr-3">
                       IRQ {ev.irq_delay_ms?.toFixed(2) ?? '--'} / Sched{' '}
                       {ev.sched_latency_ms?.toFixed(2) ?? '--'}
                     </td>
-                    <td className="py-2 pr-3 font-sans text-slate-300">{ev.detail}</td>
+                    <td className="txt-primary py-2 pr-3 font-sans">{ev.detail}</td>
                     <td className="py-2 text-right">
                       <SeverityBadge severity={isCrit ? 'CRITICAL' : 'INFO'} />
                     </td>
@@ -386,9 +386,9 @@ export const MediaTraceProfilerTab: React.FC<MediaTraceProfilerTabProps> = ({
       </div>
 
       {/* Findings */}
-      <div className="space-y-2.5">
-        <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-          <ShieldAlert className="h-4 w-4 text-slate-400" />
+      <div className="mt-6 space-y-2.5">
+        <h3 className="txt-muted flex items-center gap-2 text-xs font-semibold uppercase tracking-wider">
+          <ShieldAlert className="txt-muted h-4 w-4" />
           Linux Media Trace Diagnostic Findings ({report.findings.length})
         </h3>
         {report.findings.length === 0 ? (

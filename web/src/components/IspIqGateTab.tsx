@@ -43,9 +43,9 @@ export const IspIqGateTab: React.FC<IspIqGateTabProps> = ({ isp, report }) => {
     .join(' ');
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* 4 IQ Release Gate Cards */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <MetricTile
           label="HDR Highlight Clipping"
           value={`${m.highlight_clipping_candidate_pct.toFixed(1)}%`}
@@ -73,22 +73,22 @@ export const IspIqGateTab: React.FC<IspIqGateTabProps> = ({ isp, report }) => {
       </div>
 
       {/* Side-by-Side Synthetic HDR Tonal & Macbeth/AWB SVG Comparison */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-md border border-slate-800 bg-[#0f172a] p-4">
+      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="surface-card rounded-md p-4">
           <div className="mb-2 flex items-center justify-between">
             <div>
-              <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-                <Sun className="h-4 w-4 text-amber-400" />
+              <h3 className="txt-primary flex items-center gap-2 text-sm font-semibold">
+                <Sun className="txt-warn h-4 w-4" />
                 HDR Tonal Response &amp; Highlight Clipping ({m.baseline_version} vs {m.candidate_version})
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="txt-muted text-xs">
                 Knee {isp.baseline.params.tone_mapping_knee ?? '--'} → {isp.candidate.params.tone_mapping_knee ?? '--'} · HDR {isp.baseline.params.exposure_hdr_ratio ?? '--'}:1 → {isp.candidate.params.exposure_hdr_ratio ?? '--'}:1
               </p>
             </div>
             <StatusBadge status={g.highlight} />
           </div>
 
-          <svg viewBox={`0 0 ${tw} ${th}`} className="w-full rounded border border-slate-800 bg-[#090d14]">
+          <svg viewBox={`0 0 ${tw} ${th}`} className="surface-scope w-full rounded">
             <rect x={padL} y={padT} width={tpw} height={tph * 0.1} fill="#f43f5e" fillOpacity="0.12" />
             <text x={tw - padR - 4} y={padT + 12} fill="#fb7185" fontSize="9.5" fontFamily="monospace" textAnchor="end">
               CLIPPING SATURATION ZONE (&gt;92% LUMA)
@@ -152,21 +152,21 @@ export const IspIqGateTab: React.FC<IspIqGateTabProps> = ({ isp, report }) => {
         </div>
 
         {/* Right: Macbeth 12-patch subset + Shadow Noise Floor */}
-        <div className="rounded-md border border-slate-800 bg-[#0f172a] p-4">
+        <div className="surface-card rounded-md p-4">
           <div className="mb-2 flex items-center justify-between">
             <div>
-              <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-                <Sparkles className="h-4 w-4 text-sky-400" />
+              <h3 className="txt-primary flex items-center gap-2 text-sm font-semibold">
+                <Sparkles className="txt-accent h-4 w-4" />
                 Macbeth AWB Shift &amp; Shadow Noise Floor
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="txt-muted text-xs">
                 Top = Reference · Left = {m.baseline_version} · Right = {m.candidate_version} (AWB R:{isp.candidate.params.awb_r_gain ?? '--'} B:{isp.candidate.params.awb_b_gain ?? '--'})
               </p>
             </div>
             <StatusBadge status={g.awb} />
           </div>
 
-          <svg viewBox="0 0 460 250" className="w-full rounded border border-slate-800 bg-[#090d14]">
+          <svg viewBox="0 0 460 250" className="surface-scope w-full rounded">
             {/* Show top 12 representative patches (skin, sky, foliage, primaries, neutrals) */}
             {(patches.length >= 24
               ? [patches[0], patches[1], patches[2], patches[3], patches[12], patches[13], patches[14], patches[15], patches[18], patches[19], patches[20], patches[21]]
@@ -235,13 +235,13 @@ export const IspIqGateTab: React.FC<IspIqGateTabProps> = ({ isp, report }) => {
       </div>
 
       {/* ISP Parameter Diff Table */}
-      <div className="rounded-md border border-slate-800 bg-[#0f172a] p-4">
+      <div className="surface-card mt-6 rounded-md p-4">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-            <Sliders className="h-4 w-4 text-sky-400" />
+          <h3 className="txt-primary flex items-center gap-2 text-sm font-semibold">
+            <Sliders className="txt-accent h-4 w-4" />
             ISP Tuning Parameter Diff Table ({m.baseline_version} → {m.candidate_version})
           </h3>
-          <span className="text-xs font-mono-tabular text-slate-400">
+          <span className="txt-muted text-xs font-mono-tabular">
             {m.param_diff_count} modified / {m.total_params_compared} total
           </span>
         </div>
@@ -249,7 +249,7 @@ export const IspIqGateTab: React.FC<IspIqGateTabProps> = ({ isp, report }) => {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+              <tr className="border-theme txt-muted border-b text-[11px] uppercase tracking-wider">
                 <th className="py-2 pr-3">Parameter</th>
                 <th className="py-2 pr-3">Baseline ({m.baseline_version})</th>
                 <th className="py-2 pr-3">Candidate ({m.candidate_version})</th>
@@ -258,7 +258,7 @@ export const IspIqGateTab: React.FC<IspIqGateTabProps> = ({ isp, report }) => {
                 <th className="py-2 text-right">State</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70 font-mono-tabular">
+            <tbody className="font-mono-tabular">
               {Object.keys(isp.baseline?.params ?? {}).map((param) => {
                 const diff = report.param_diffs.find((d) => d.param === param);
                 const baseVal = isp.baseline.params[param];
@@ -267,27 +267,26 @@ export const IspIqGateTab: React.FC<IspIqGateTabProps> = ({ isp, report }) => {
                 return (
                   <tr
                     key={param}
-                    className={changed ? 'bg-amber-950/10 hover:bg-amber-950/20' : 'hover:bg-slate-900/40'}
+                    className={`border-theme-muted border-b last:border-b-0 ${changed ? 'surface-hover' : 'surface-hover'}`}
+                    style={changed ? { backgroundColor: 'var(--bg-warn-soft)' } : undefined}
                   >
-                    <td className="py-2 pr-3 text-slate-200">{param}</td>
-                    <td className="py-2 pr-3 text-slate-400">{baseVal}</td>
-                    <td className={`py-2 pr-3 ${changed ? 'font-semibold text-amber-300' : 'text-slate-300'}`}>
+                    <td className="txt-primary py-2 pr-3">{param}</td>
+                    <td className="txt-muted py-2 pr-3">{baseVal}</td>
+                    <td className={`py-2 pr-3 ${changed ? 'txt-warn font-semibold' : 'txt-secondary'}`}>
                       {candVal}
                     </td>
-                    <td className={`py-2 pr-3 ${changed ? 'text-amber-200' : 'text-slate-500'}`}>
+                    <td className={`py-2 pr-3 ${changed ? 'txt-warn' : 'txt-faint'}`}>
                       {diff
                         ? `${(diff.delta ?? 0) >= 0 ? '+' : ''}${diff.delta} (${(diff.pct_change ?? 0) >= 0 ? '+' : ''}${diff.pct_change}%)`
                         : '0'}
                     </td>
-                    <td className="py-2 pr-3 font-sans text-slate-400">
+                    <td className="txt-muted py-2 pr-3 font-sans">
                       {diff?.impact_hint ?? 'Unchanged'}
                     </td>
                     <td className="py-2 text-right">
                       <span
-                        className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold ${
-                          changed
-                            ? 'border-amber-500/40 bg-amber-500/10 text-amber-300'
-                            : 'border-slate-700 bg-slate-900 text-slate-400'
+                        className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                          changed ? 'pill-warn' : 'surface-inset txt-muted'
                         }`}
                       >
                         {changed ? 'MODIFIED' : 'UNCHANGED'}
@@ -302,9 +301,9 @@ export const IspIqGateTab: React.FC<IspIqGateTabProps> = ({ isp, report }) => {
       </div>
 
       {/* Findings */}
-      <div className="space-y-2.5">
-        <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-          <ShieldAlert className="h-4 w-4 text-slate-400" />
+      <div className="mt-6 space-y-2.5">
+        <h3 className="txt-muted flex items-center gap-2 text-xs font-semibold uppercase tracking-wider">
+          <ShieldAlert className="txt-muted h-4 w-4" />
           ISP IQ Release Gate Findings ({report.findings.length})
         </h3>
         {report.findings.length === 0 ? (

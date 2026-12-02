@@ -8,6 +8,12 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
+from .common import load_json
+from .matrix import (
+    build_component_coverage_matrix,
+    evaluate_variant_matrix,
+    render_variant_matrix_markdown,
+)
 from .triage import analyze_all_bundles, analyze_bundle, render_batch_markdown, render_markdown_brief
 
 
@@ -83,6 +89,41 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Exit with code 1 when any scenario fails.",
     )
+    batch_cmd.add_argument(
+        "--view",
+        choices=("scenarios", "components"),
+        default="scenarios",
+        help="Matrix view mode (scenarios summary or component-stage attribution).",
+    )
+
+    matrix_cmd = subparsers.add_parser(
+        "matrix",
+        help="Evaluate a scenario bundle across an Imager x SerDes hardware variant matrix.",
+    )
+    matrix_cmd.add_argument(
+        "--bundle",
+        type=Path,
+        required=True,
+        help="Directory containing serdes_config.json, linux_trace.json, and isp_params.json.",
+    )
+    matrix_cmd.add_argument(
+        "--imagers",
+        type=str,
+        default=None,
+        help="Comma-separated imager IDs (e.g. IMX728,AR0823AT,IMX623).",
+    )
+    matrix_cmd.add_argument(
+        "--serdes-pairs",
+        type=str,
+        default=None,
+        help="Comma-separated SerDes pair IDs (e.g. MAX96717_GMSL2,DS90UB953_FPD3,DS90UB971_FPD4).",
+    )
+    matrix_cmd.add_argument(
+        "--format",
+        choices=("json", "markdown", "both"),
+        default="json",
+        help="Output format (json, markdown, or both).",
+    )
     return parser
 
 
@@ -137,13 +178,17 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "analyze-all":
         try:
-            batch = analyze_all_bundles(args.fixtures_dir)
+            batch = (
+                build_component_coverage_matrix(args.fixtures_dir)
+                if args.view == "components"
+                else analyze_all_bundles(args.fixtures_dir)
+            )
         except (FileNotFoundError, ValueError, json.JSONDecodeError) as exc:
             print(f"Error: {exc}", file=sys.stderr)
             return 2
 
         json_text = json.dumps(batch, indent=2)
-        md_text = render_batch_markdown(batch)
+        md_text = render_batch_markdown(analyze_all_bundles(args.fixtures_dir)) if args.view == "components" else render_batch_markdown(batch)
 
         if args.output_dir is not None:
             args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -165,8 +210,42 @@ def main(argv: Sequence[str] | None = None) -> int:
             print("\n---\n")
             print(md_text)
 
-        if args.strict and batch["overall_status"] == "FAIL":
+        if args.strict and batch.get("overall_status") == "FAIL":
             return 1
+        return 0
+
+    if args.command == "matrix":
+        try:
+            bpath = args.bundle
+            if not bpath.is_dir():
+                raise FileNotFoundError(f"Bundle directory not found: {bpath}")
+            s_cfg = load_json(bpath / "serdes_config.json")
+            t_cfg = load_json(bpath / "linux_trace.json")
+            i_cfg = load_json(bpath / "isp_params.json")
+            img_ids = [x.strip() for x in args.imagers.split(",") if x.strip()] if args.imagers else None
+            pair_ids = [x.strip() for x in args.serdes_pairs.split(",") if x.strip()] if args.serdes_pairs else None
+            matrix = evaluate_variant_matrix(
+                s_cfg,
+                t_cfg,
+                i_cfg,
+                scenario_id=str(s_cfg.get("scenario_id") or bpath.name),
+                imager_ids=img_ids,
+                serdes_pair_ids=pair_ids,
+            )
+        except (FileNotFoundError, KeyError, ValueError, json.JSONDecodeError) as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            return 2
+
+        json_text = json.dumps(matrix, indent=2)
+        md_text = render_variant_matrix_markdown(matrix)
+        if args.format == "json":
+            print(json_text)
+        elif args.format == "markdown":
+            print(md_text)
+        else:
+            print(json_text)
+            print("\n---\n")
+            print(md_text)
         return 0
 
     return 1

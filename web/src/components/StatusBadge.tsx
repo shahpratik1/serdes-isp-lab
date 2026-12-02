@@ -12,9 +12,9 @@ export const StatusBadge: React.FC<{
   size?: 'sm' | 'md';
 }> = ({ status, size = 'sm' }) => {
   const styles: Record<VerdictStatus, string> = {
-    PASS: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
-    WARN: 'bg-amber-500/10 text-amber-400 border-amber-500/35',
-    FAIL: 'bg-rose-500/15 text-rose-400 border-rose-500/40',
+    PASS: 'pill-ok',
+    WARN: 'pill-warn',
+    FAIL: 'pill-crit',
   };
   const Icons = {
     PASS: CheckCircle2,
@@ -26,7 +26,7 @@ export const StatusBadge: React.FC<{
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded border font-mono-tabular font-semibold tracking-wider uppercase ${pad} ${styles[status]}`}
+      className={`inline-flex items-center gap-1.5 rounded font-mono-tabular font-semibold tracking-wider uppercase ${pad} ${styles[status]}`}
     >
       <Icon className={size === 'md' ? 'h-3.5 w-3.5' : 'h-3 w-3'} />
       {status}
@@ -38,18 +38,18 @@ export const SeverityBadge: React.FC<{
   severity: IncidentSeverity | FindingSeverity;
 }> = ({ severity }) => {
   const styles: Record<string, string> = {
-    P0: 'bg-rose-500/20 text-rose-300 border-rose-500/50',
-    CRITICAL: 'bg-rose-500/15 text-rose-400 border-rose-500/40',
-    P1: 'bg-orange-500/15 text-orange-300 border-orange-500/40',
-    P2: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
-    WARNING: 'bg-amber-500/10 text-amber-400 border-amber-500/35',
-    NONE: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
-    INFO: 'bg-sky-500/10 text-sky-300 border-sky-500/30',
+    P0: 'pill-crit',
+    CRITICAL: 'pill-crit',
+    P1: 'pill-warn',
+    P2: 'pill-warn',
+    WARNING: 'pill-warn',
+    NONE: 'pill-ok',
+    INFO: 'pill-accent',
   };
   const label = severity === 'NONE' ? 'NOMINAL' : severity;
   return (
     <span
-      className={`inline-flex items-center rounded border px-1.5 py-0.5 text-[10px] font-mono-tabular font-semibold uppercase tracking-wider ${
+      className={`inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-mono-tabular font-semibold uppercase tracking-wider ${
         styles[severity] ?? styles.INFO
       }`}
     >
@@ -64,24 +64,27 @@ export const MetricTile: React.FC<{
   subvalue?: string;
   status?: VerdictStatus;
 }> = ({ label, value, subvalue, status }) => {
-  const borderClass =
+  const boxStyle: React.CSSProperties =
     status === 'FAIL'
-      ? 'border-rose-500/40 bg-rose-950/15'
+      ? { backgroundColor: 'var(--bg-crit-soft)', borderColor: 'var(--border-crit-soft)' }
       : status === 'WARN'
-        ? 'border-amber-500/40 bg-amber-950/15'
-        : 'border-slate-800 bg-[#0f172a]';
+        ? { backgroundColor: 'var(--bg-warn-soft)', borderColor: 'var(--border-warn-soft)' }
+        : {};
 
   const valClass =
     status === 'FAIL'
-      ? 'text-rose-300'
+      ? 'txt-crit'
       : status === 'WARN'
-        ? 'text-amber-300'
-        : 'text-slate-100';
+        ? 'txt-warn'
+        : 'txt-primary';
 
   return (
-    <div className={`rounded-md border p-3 ${borderClass}`}>
+    <div
+      className="surface-card rounded-md p-3.5 transition-colors"
+      style={boxStyle}
+    >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+        <span className="txt-muted text-[11px] font-medium uppercase tracking-wider">
           {label}
         </span>
         {status && <StatusBadge status={status} />}
@@ -90,7 +93,7 @@ export const MetricTile: React.FC<{
         {value}
       </div>
       {subvalue && (
-        <div className="mt-0.5 text-[11px] text-slate-400 font-mono-tabular truncate">
+        <div className="txt-muted mt-0.5 truncate text-[11px] font-mono-tabular">
           {subvalue}
         </div>
       )}
@@ -118,31 +121,29 @@ export const FindingCard: React.FC<{ finding: DiagnosticFinding }> = ({ finding 
         : 'border-l-sky-500';
 
   return (
-    <div
-      className={`rounded-md border border-slate-800 border-l-4 ${leftBar} bg-[#0f172a] p-3.5`}
-    >
+    <div className={`surface-card rounded-md border-l-4 ${leftBar} p-3.5`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <SeverityBadge severity={finding.severity} />
-          <span className="text-xs font-semibold text-slate-100">{finding.title}</span>
+          <span className="txt-primary text-xs font-semibold">{finding.title}</span>
         </div>
-        <span className="text-[11px] font-mono-tabular text-slate-500">
+        <span className="txt-faint text-[11px] font-mono-tabular">
           {finding.id} · {finding.rule}
         </span>
       </div>
-      <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{finding.message}</p>
-      <div className="mt-2.5 grid grid-cols-1 gap-2 rounded border border-slate-800/80 bg-[#090d14] p-2.5 text-[11px] font-mono-tabular sm:grid-cols-3">
+      <p className="txt-secondary mt-1.5 text-xs leading-relaxed">{finding.message}</p>
+      <div className="surface-inset mt-2.5 grid grid-cols-1 gap-2 rounded p-2.5 text-[11px] font-mono-tabular sm:grid-cols-3">
         <div>
-          <span className="text-slate-500">ACTUAL: </span>
-          <span className="text-slate-200">{fmtInline(finding.actual)}</span>
+          <span className="txt-faint">ACTUAL: </span>
+          <span className="txt-primary">{fmtInline(finding.actual)}</span>
         </div>
         <div>
-          <span className="text-slate-500">EXPECTED: </span>
-          <span className="text-slate-300">{fmtInline(finding.expected)}</span>
+          <span className="txt-faint">EXPECTED: </span>
+          <span className="txt-secondary">{fmtInline(finding.expected)}</span>
         </div>
         <div>
-          <span className="text-slate-500">ACTION: </span>
-          <span className="text-sky-300">{finding.recommendation}</span>
+          <span className="txt-faint">ACTION: </span>
+          <span className="txt-accent">{finding.recommendation}</span>
         </div>
       </div>
     </div>
@@ -150,8 +151,8 @@ export const FindingCard: React.FC<{ finding: DiagnosticFinding }> = ({ finding 
 };
 
 export const EmptyNominalBanner: React.FC<{ message: string }> = ({ message }) => (
-  <div className="flex items-center gap-2.5 rounded-md border border-emerald-500/30 bg-emerald-950/15 px-4 py-3 text-xs text-emerald-300">
-    <Info className="h-4 w-4 shrink-0 text-emerald-400" />
+  <div className="pill-ok flex items-center gap-2.5 rounded-md px-4 py-3 text-xs">
+    <Info className="h-4 w-4 shrink-0" />
     <span>{message}</span>
   </div>
 );

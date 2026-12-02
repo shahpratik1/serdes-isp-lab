@@ -104,28 +104,28 @@ export const JsonCustomizerDrawer: React.FC<JsonCustomizerDrawerProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm">
-      <div className="flex h-full w-full max-w-3xl flex-col border-l border-slate-800 bg-[#090d14] shadow-2xl">
+    <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/50 backdrop-blur-sm">
+      <div className="surface-card flex h-full w-full max-w-3xl flex-col shadow-2xl">
         {/* Drawer header */}
-        <div className="flex items-center justify-between border-b border-slate-800 bg-[#0f172a] px-5 py-3.5">
+        <div className="surface-inset border-theme flex items-center justify-between border-b px-5 py-3.5">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-semibold text-slate-100">
+              <h2 className="txt-primary text-sm font-semibold">
                 Telemetry JSON Inspector & Live Override
               </h2>
               {isCustomized && (
-                <span className="rounded border border-sky-500/40 bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-mono-tabular font-semibold uppercase text-sky-300">
+                <span className="pill-accent rounded px-1.5 py-0.5 text-[10px] font-mono-tabular font-semibold uppercase">
                   CUSTOM ACTIVE
                 </span>
               )}
             </div>
-            <p className="mt-0.5 text-xs text-slate-400">
-              Active base: <span className="font-mono-tabular text-slate-300">{scenarioLabel}</span>
+            <p className="txt-muted mt-0.5 text-xs">
+              Active base: <span className="txt-secondary font-mono-tabular">{scenarioLabel}</span>
             </p>
           </div>
           <button
             onClick={onClose}
-            className="rounded border border-slate-700 bg-slate-900 p-1.5 text-slate-400 hover:border-slate-600 hover:text-slate-100"
+            className="theme-btn rounded p-1.5"
             aria-label="Close JSON editor"
           >
             <X className="h-4 w-4" />
@@ -133,7 +133,7 @@ export const JsonCustomizerDrawer: React.FC<JsonCustomizerDrawerProps> = ({
         </div>
 
         {/* Sub-tabs + upload */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-[#0d1422] px-5 py-2.5">
+        <div className="surface-card border-theme flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3">
           <div className="flex items-center gap-1.5">
             {(
               [
@@ -147,8 +147,8 @@ export const JsonCustomizerDrawer: React.FC<JsonCustomizerDrawerProps> = ({
                 onClick={() => setActiveTab(key)}
                 className={`rounded px-3 py-1.5 text-xs font-mono-tabular transition ${
                   activeTab === key
-                    ? 'border border-sky-500/50 bg-sky-500/15 text-sky-300'
-                    : 'border border-transparent text-slate-400 hover:border-slate-800 hover:text-slate-200'
+                    ? 'pill-accent font-semibold'
+                    : 'txt-muted hover:txt-primary border border-transparent'
                 }`}
               >
                 {filename}
@@ -156,8 +156,8 @@ export const JsonCustomizerDrawer: React.FC<JsonCustomizerDrawerProps> = ({
             ))}
           </div>
 
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-slate-700 bg-[#0f172a] px-2.5 py-1.5 text-xs text-slate-200 hover:border-slate-600">
-            <FileUp className="h-3.5 w-3.5 text-sky-400" />
+          <label className="theme-btn inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1.5 text-xs">
+            <FileUp className="txt-accent h-3.5 w-3.5" />
             <span>Upload .json</span>
             <input
               type="file"
@@ -170,15 +170,15 @@ export const JsonCustomizerDrawer: React.FC<JsonCustomizerDrawerProps> = ({
 
         {/* Validation banner */}
         {errorMsg && (
-          <div className="mx-5 mt-3 flex items-start gap-2 rounded border border-rose-500/40 bg-rose-950/30 px-3 py-2 text-xs text-rose-300">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+          <div className="pill-crit mx-5 mt-3 flex items-start gap-2 rounded px-3 py-2 text-xs">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span className="font-mono-tabular">{errorMsg}</span>
           </div>
         )}
         {appliedFlash && !errorMsg && (
-          <div className="mx-5 mt-3 flex items-center gap-2 rounded border border-emerald-500/40 bg-emerald-950/25 px-3 py-2 text-xs text-emerald-300">
-            <Check className="h-4 w-4 shrink-0 text-emerald-400" />
-            <span>Validated and applied custom JSON across all 4 diagnostic tabs.</span>
+          <div className="pill-ok mx-5 mt-3 flex items-center gap-2 rounded px-3 py-2 text-xs">
+            <Check className="h-4 w-4 shrink-0" />
+            <span>Validated and applied custom JSON across all workstation tabs.</span>
           </div>
         )}
 
@@ -188,19 +188,19 @@ export const JsonCustomizerDrawer: React.FC<JsonCustomizerDrawerProps> = ({
             value={currentText}
             onChange={(e) => setCurrentText(e.target.value)}
             spellCheck={false}
-            className="h-full w-full resize-none rounded-md border border-slate-800 bg-[#05080d] p-3.5 font-mono-tabular text-xs leading-relaxed text-slate-200 focus:border-sky-500/60 focus:outline-none"
+            className="surface-code h-full w-full resize-none rounded-md p-3.5 font-mono-tabular text-xs leading-relaxed focus:border-sky-500/60 focus:outline-none"
           />
         </div>
 
         {/* Footer actions */}
-        <div className="flex items-center justify-between border-t border-slate-800 bg-[#0f172a] px-5 py-3">
+        <div className="surface-inset border-theme flex items-center justify-between border-t px-5 py-3">
           <button
             onClick={() => {
               onReset();
               setErrorMsg(null);
               setAppliedFlash(false);
             }}
-            className="inline-flex items-center gap-1.5 rounded border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-slate-600 hover:text-white"
+            className="theme-btn inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset to Scenario Defaults
@@ -208,13 +208,13 @@ export const JsonCustomizerDrawer: React.FC<JsonCustomizerDrawerProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="rounded border border-slate-700 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-800"
+              className="theme-btn rounded px-3 py-1.5 text-xs"
             >
               Close
             </button>
             <button
               onClick={handleApply}
-              className="rounded border border-sky-500/50 bg-sky-500/20 px-4 py-1.5 text-xs font-semibold text-sky-200 hover:bg-sky-500/30"
+              className="theme-btn-primary rounded px-4 py-1.5 text-xs font-semibold"
             >
               Validate &amp; Apply JSON
             </button>

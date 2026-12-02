@@ -18,6 +18,30 @@ export {
   runEscalationCopilot,
   synthesizeTriage,
 } from './escalationBrief';
+export {
+  DESERIALIZERS,
+  IMAGERS,
+  ISP_PROFILES,
+  RULE_TO_STAGE,
+  SERDES_PAIRS,
+  SERIALIZERS,
+  SOC_RECEIVERS,
+  STAGE_LABELS,
+  STAGE_ORDER,
+  STAGE_TESTS,
+  attributeReportComponents,
+  buildComponentCoverageMatrix,
+  buildSwappedConfigs,
+  evaluateVariantMatrix,
+  simulateComponentSwap,
+} from './componentMatrix';
+export type {
+  ComponentCoverageItem,
+  ComponentSwapOptions,
+  PipelineStage,
+  StageAttribution,
+  VariantMatrixCell,
+} from './componentMatrix';
 
 export interface BatchScenarioMatrixResult {
   schema_version: '1.0.0';

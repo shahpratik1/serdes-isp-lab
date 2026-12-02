@@ -95,9 +95,9 @@ export const SerdesAuditorTab: React.FC<SerdesAuditorTabProps> = ({ config, repo
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Top KPI Row */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <MetricTile
           label="SerDes Link Margin"
           value={`${marginVal.toFixed(1)} dB`}
@@ -125,14 +125,14 @@ export const SerdesAuditorTab: React.FC<SerdesAuditorTabProps> = ({ config, repo
       </div>
 
       {/* Interactive Lane/VC Topology SVG */}
-      <div className="rounded-md border border-slate-800 bg-[#0f172a] p-4">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="surface-card mt-6 rounded-md p-4">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-              <Layers className="h-4 w-4 text-sky-400" />
+            <h3 className="txt-primary flex items-center gap-2 text-sm font-semibold">
+              <Layers className="txt-accent h-4 w-4" />
               Interactive SerDes PHY &amp; MIPI CSI-2 Lane/VC Topology
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="txt-muted text-xs">
               Click any hardware block or link segment to inspect lane rates, virtual channel routing, and eye margin.
             </p>
           </div>
@@ -142,7 +142,7 @@ export const SerdesAuditorTab: React.FC<SerdesAuditorTabProps> = ({ config, repo
         <div className="overflow-x-auto">
           <svg
             viewBox="0 0 960 220"
-            className="w-full min-w-[700px] rounded border border-slate-800 bg-[#090d14]"
+            className="surface-scope w-full min-w-[700px] rounded"
           >
             <defs>
               <pattern id="serdesGrid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -341,11 +341,11 @@ export const SerdesAuditorTab: React.FC<SerdesAuditorTabProps> = ({ config, repo
           </svg>
         </div>
 
-        <div className="mt-3 rounded border border-slate-800 bg-[#090d14] px-4 py-2.5">
-          <div className="text-xs font-semibold text-sky-300 font-mono-tabular">
+        <div className="surface-inset mt-3 rounded px-4 py-2.5">
+          <div className="txt-accent text-xs font-semibold font-mono-tabular">
             {activeNodeDetail[selectedNode].title}
           </div>
-          <div className="mt-1 flex flex-wrap gap-x-6 gap-y-1 text-xs text-slate-300 font-mono-tabular">
+          <div className="txt-secondary mt-1 flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono-tabular">
             {activeNodeDetail[selectedNode].specs.map((sp) => (
               <span key={sp}>• {sp}</span>
             ))}
@@ -355,25 +355,25 @@ export const SerdesAuditorTab: React.FC<SerdesAuditorTabProps> = ({ config, repo
 
       {/* Multi-Camera Per-Link Chain Audit Table (when links[] present) */}
       {report.links && report.links.length > 0 && (
-        <div className="rounded-md border border-slate-800 bg-[#0f172a] p-4">
+        <div className="surface-card mt-6 rounded-md p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-                <Layers className="h-4 w-4 text-emerald-400" />
+              <h3 className="txt-primary flex items-center gap-2 text-sm font-semibold">
+                <Layers className="txt-ok h-4 w-4" />
                 Multi-Camera SerDes Aggregation Matrix ({report.links.length} Physical Links → {m.soc_receiver})
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="txt-muted text-xs">
                 Per-chain protocol validation, coax forward-channel throughput, link margin, thermal soak, and CSI-2 VC routing.
               </p>
             </div>
-            <span className="rounded border border-slate-700 bg-[#090d14] px-2 py-0.5 text-[11px] font-mono-tabular text-slate-300">
+            <span className="surface-inset txt-secondary rounded px-2 py-0.5 text-[11px] font-mono-tabular">
               Total Payload: {m.raw_pixel_rate_mbps} Mbps
             </span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                <tr className="border-theme txt-muted border-b text-[11px] uppercase tracking-wider">
                   <th className="py-2 pr-3">Camera / Link</th>
                   <th className="py-2 pr-3">SerDes Pair &amp; Protocol</th>
                   <th className="py-2 pr-3">CSI Port / VC</th>
@@ -383,42 +383,42 @@ export const SerdesAuditorTab: React.FC<SerdesAuditorTabProps> = ({ config, repo
                   <th className="py-2 text-right">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70 font-mono-tabular">
+              <tbody className="divide-y divide-slate-200/60 dark:divide-slate-800/70 font-mono-tabular">
                 {report.links.map((lk) => {
                   const vcMismatch = lk.tx_vc_id !== lk.rx_vc_id;
                   return (
-                    <tr key={lk.link_id} className="hover:bg-slate-900/50">
+                    <tr key={lk.link_id} className="surface-hover">
                       <td className="py-2 pr-3 font-sans">
-                        <div className="font-semibold text-slate-200">{lk.sensor}</div>
-                        <div className="text-[11px] text-slate-400">{lk.label}</div>
+                        <div className="txt-primary font-semibold">{lk.sensor}</div>
+                        <div className="txt-muted text-[11px]">{lk.label}</div>
                       </td>
-                      <td className="py-2 pr-3 text-slate-300">
+                      <td className="txt-secondary py-2 pr-3">
                         <div>
                           {lk.serializer} → {lk.deserializer}
                         </div>
-                        <div className="text-[10px] text-sky-400">{lk.protocol}</div>
+                        <div className="txt-accent text-[10px]">{lk.protocol}</div>
                       </td>
-                      <td className={`py-2 pr-3 ${vcMismatch ? 'text-rose-300 font-semibold' : 'text-slate-300'}`}>
+                      <td className={`py-2 pr-3 ${vcMismatch ? 'txt-crit font-semibold' : 'txt-secondary'}`}>
                         {lk.csi_port} · VC{lk.tx_vc_id}→VC{lk.rx_vc_id}
                       </td>
-                      <td className="py-2 pr-3 text-slate-300">
+                      <td className="txt-secondary py-2 pr-3">
                         {lk.raw_pixel_rate_mbps} / {lk.serdes_link_rate_mbps ?? '--'} Mbps
                       </td>
                       <td className="py-2 pr-3">
                         <span
                           className={
                             (lk.link_margin_db ?? 9) < 3
-                              ? 'text-rose-300 font-semibold'
+                              ? 'txt-crit font-semibold'
                               : (lk.link_margin_db ?? 9) < 5
-                                ? 'text-amber-300 font-semibold'
-                                : 'text-emerald-300'
+                                ? 'txt-warn font-semibold'
+                                : 'txt-ok'
                           }
                         >
                           {lk.link_margin_db?.toFixed(1) ?? '--'} dB
                         </span>{' '}
-                        <span className="text-slate-400">@ {lk.temperature_c ?? '--'}°C</span>
+                        <span className="txt-muted">@ {lk.temperature_c ?? '--'}°C</span>
                       </td>
-                      <td className="py-2 pr-3 text-slate-300">
+                      <td className="txt-secondary py-2 pr-3">
                         {lk.aeq_locked && !lk.aeq_oscillation ? 'LOCK' : 'OSC'} ({lk.aeq_retrain_count})
                       </td>
                       <td className="py-2 text-right">
@@ -434,34 +434,34 @@ export const SerdesAuditorTab: React.FC<SerdesAuditorTabProps> = ({ config, repo
       )}
 
       {/* I2C & Power Rails + Register & Metadata Diff */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-md border border-slate-800 bg-[#0f172a] p-4">
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-            <Zap className="h-4 w-4 text-amber-400" />
+      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="surface-card rounded-md p-4">
+          <h3 className="txt-primary flex items-center gap-2 text-sm font-semibold">
+            <Zap className="txt-warn h-4 w-4" />
             I2C Bring-Up Timing &amp; Power-Rail Sequence Audit
           </h3>
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                <tr className="border-theme txt-muted border-b text-[11px] uppercase tracking-wider">
                   <th className="py-2 pr-3">Check</th>
                   <th className="py-2 pr-3">Observed</th>
                   <th className="py-2 pr-3">Spec / Threshold</th>
                   <th className="py-2 text-right">Gate</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70 font-mono-tabular">
+              <tbody className="font-mono-tabular">
                 {report.i2c_checks.map((chk) => (
-                  <tr key={chk.name} className="hover:bg-slate-900/50">
-                    <td className="py-2 pr-3 font-sans text-slate-200">{chk.name}</td>
+                  <tr key={chk.name} className="surface-hover border-theme-muted border-b last:border-b-0">
+                    <td className="txt-primary py-2 pr-3 font-sans">{chk.name}</td>
                     <td
                       className={`py-2 pr-3 ${
-                        chk.status === 'FAIL' ? 'text-rose-300 font-semibold' : 'text-slate-300'
+                        chk.status === 'FAIL' ? 'txt-crit font-semibold' : 'txt-secondary'
                       }`}
                     >
                       {chk.observed}
                     </td>
-                    <td className="py-2 pr-3 text-slate-400">{chk.expected}</td>
+                    <td className="txt-muted py-2 pr-3">{chk.expected}</td>
                     <td className="py-2 text-right">
                       <StatusBadge status={chk.status} />
                     </td>
@@ -471,7 +471,7 @@ export const SerdesAuditorTab: React.FC<SerdesAuditorTabProps> = ({ config, repo
             </table>
           </div>
 
-          <h4 className="mt-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <h4 className="txt-muted mt-4 text-xs font-semibold uppercase tracking-wider">
             Power-Rail Sequence ({(config.power_rails ?? []).length} Rails)
           </h4>
           <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -484,18 +484,16 @@ export const SerdesAuditorTab: React.FC<SerdesAuditorTabProps> = ({ config, repo
               return (
                 <div
                   key={rail.rail}
-                  className={`rounded border p-2.5 text-xs font-mono-tabular ${
-                    railOk
-                      ? 'border-slate-800 bg-[#090d14]'
-                      : 'border-rose-500/40 bg-rose-950/15'
+                  className={`rounded p-2.5 text-xs font-mono-tabular ${
+                    railOk ? 'surface-inset' : 'pill-crit'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-slate-200">{rail.rail}</span>
-                    <span className="text-[10px] text-slate-400">slot #{rail.order_actual}</span>
+                    <span className="txt-primary font-semibold">{rail.rail}</span>
+                    <span className="txt-muted text-[10px]">slot #{rail.order_actual}</span>
                   </div>
-                  <div className="mt-1 text-slate-300">t_on = {rail.turn_on_ms.toFixed(1)} ms</div>
-                  <div className="text-[11px] text-slate-400">
+                  <div className="txt-secondary mt-1">t_on = {rail.turn_on_ms.toFixed(1)} ms</div>
+                  <div className="txt-muted text-[11px]">
                     min gap {rail.min_gap_after_prev_ms.toFixed(1)} ms
                   </div>
                 </div>
@@ -505,45 +503,43 @@ export const SerdesAuditorTab: React.FC<SerdesAuditorTabProps> = ({ config, repo
         </div>
 
         {/* Register & Metadata Diff Viewer */}
-        <div className="rounded-md border border-slate-800 bg-[#0f172a] p-4">
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-            <Cpu className="h-4 w-4 text-sky-400" />
+        <div className="surface-card rounded-md p-4">
+          <h3 className="txt-primary flex items-center gap-2 text-sm font-semibold">
+            <Cpu className="txt-accent h-4 w-4" />
             Register Readback &amp; Embedded Metadata Diff Viewer
           </h3>
 
           <div
-            className={`mt-3 rounded border p-3 ${
-              metaStatus === 'FAIL'
-                ? 'border-rose-500/40 bg-rose-950/15'
-                : 'border-slate-800 bg-[#090d14]'
+            className={`mt-3 rounded p-3 ${
+              metaStatus === 'FAIL' ? 'pill-crit' : 'surface-inset'
             }`}
           >
             <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-slate-200">
+              <span className="txt-primary font-medium">
                 CSI-2 Embedded Metadata Byte Offset &amp; Framing
               </span>
               <StatusBadge status={metaStatus} />
             </div>
             <div className="mt-2 grid grid-cols-2 gap-3 text-xs font-mono-tabular">
-              <div className="rounded border border-slate-800 bg-[#0f172a] p-2">
-                <div className="text-[10px] text-slate-400">EXPECTED OFFSET</div>
-                <div className="mt-0.5 text-sm font-semibold text-emerald-300">
+              <div className="surface-card rounded p-2">
+                <div className="txt-muted text-[10px]">EXPECTED OFFSET</div>
+                <div className="txt-ok mt-0.5 text-sm font-semibold">
                   {m.metadata_offset_bytes_expected ?? '--'} bytes
                 </div>
-                <div className="text-[10px] text-slate-400">
+                <div className="txt-muted text-[10px]">
                   Lines: {m.embedded_lines_top_expected ?? 0}T / {m.embedded_lines_bottom_expected ?? 0}B
                 </div>
               </div>
-              <div className="rounded border border-slate-800 bg-[#0f172a] p-2">
-                <div className="text-[10px] text-slate-400">CONFIGURED OFFSET</div>
+              <div className="surface-card rounded p-2">
+                <div className="txt-muted text-[10px]">CONFIGURED OFFSET</div>
                 <div
                   className={`mt-0.5 text-sm font-semibold ${
-                    metaStatus === 'FAIL' ? 'text-rose-300' : 'text-emerald-300'
+                    metaStatus === 'FAIL' ? 'txt-crit' : 'txt-ok'
                   }`}
                 >
                   {m.metadata_offset_bytes_configured ?? '--'} bytes
                 </div>
-                <div className="text-[10px] text-slate-400">
+                <div className="txt-muted text-[10px]">
                   Lines: {m.embedded_lines_top_configured ?? 0}T / {m.embedded_lines_bottom_configured ?? 0}B
                 </div>
               </div>
@@ -553,7 +549,7 @@ export const SerdesAuditorTab: React.FC<SerdesAuditorTabProps> = ({ config, repo
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                <tr className="border-theme txt-muted border-b text-[11px] uppercase tracking-wider">
                   <th className="py-2 pr-2">Device / Reg</th>
                   <th className="py-2 pr-2">Name</th>
                   <th className="py-2 pr-2">Expected</th>
@@ -561,18 +557,18 @@ export const SerdesAuditorTab: React.FC<SerdesAuditorTabProps> = ({ config, repo
                   <th className="py-2 text-right">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70 font-mono-tabular">
+              <tbody className="font-mono-tabular">
                 {(config.i2c?.register_readbacks ?? []).map((reg) => {
                   const ok = String(reg.actual).toLowerCase() === String(reg.expected).toLowerCase();
                   return (
-                    <tr key={`${reg.device}-${reg.reg}`} className="hover:bg-slate-900/50">
-                      <td className="py-2 pr-2 text-slate-200">
+                    <tr key={`${reg.device}-${reg.reg}`} className="surface-hover border-theme-muted border-b last:border-b-0">
+                      <td className="txt-primary py-2 pr-2">
                         <div>{reg.device}</div>
-                        <div className="text-[10px] text-slate-500">{reg.reg}</div>
+                        <div className="txt-faint text-[10px]">{reg.reg}</div>
                       </td>
-                      <td className="py-2 pr-2 text-slate-300">{reg.name ?? reg.reg}</td>
-                      <td className="py-2 pr-2 text-emerald-300">{String(reg.expected)}</td>
-                      <td className={`py-2 pr-2 ${ok ? 'text-slate-300' : 'text-rose-300 font-semibold'}`}>
+                      <td className="txt-secondary py-2 pr-2">{reg.name ?? reg.reg}</td>
+                      <td className="txt-ok py-2 pr-2">{String(reg.expected)}</td>
+                      <td className={`py-2 pr-2 ${ok ? 'txt-secondary' : 'txt-crit font-semibold'}`}>
                         {String(reg.actual)}
                       </td>
                       <td className="py-2 text-right">
@@ -588,9 +584,9 @@ export const SerdesAuditorTab: React.FC<SerdesAuditorTabProps> = ({ config, repo
       </div>
 
       {/* Findings */}
-      <div className="space-y-2.5">
-        <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-          <ShieldAlert className="h-4 w-4 text-slate-400" />
+      <div className="mt-6 space-y-2.5">
+        <h3 className="txt-muted flex items-center gap-2 text-xs font-semibold uppercase tracking-wider">
+          <ShieldAlert className="txt-muted h-4 w-4" />
           SerDes &amp; CSI-2 Diagnostic Findings ({report.findings.length})
         </h3>
         {report.findings.length === 0 ? (
