@@ -105,31 +105,31 @@ export function App() {
   }[] = [
     {
       id: 'matrix',
-      label: `0. Matrix & What-If Lab (${batchSummary.total_scenarios})`,
+      label: `0. Matrix & What-If (${batchSummary.total_scenarios})`,
       icon: LayoutGrid,
       badge: <StatusBadge status={batchSummary.overall_status} />,
     },
     {
       id: 'serdes',
-      label: '1. SerDes & CSI-2 Link Auditor',
+      label: '1. SerDes & CSI-2',
       icon: Cable,
       badge: <StatusBadge status={report.serdes_report.status} />,
     },
     {
       id: 'trace',
-      label: '2. Linux Media Trace & Cadence Profiler',
+      label: '2. Linux Media Trace',
       icon: Activity,
       badge: <StatusBadge status={report.trace_report.status} />,
     },
     {
       id: 'iq',
-      label: '3. ISP IQ Regression Gate',
+      label: '3. ISP IQ Gate',
       icon: SlidersHorizontal,
       badge: <StatusBadge status={report.iq_report.status} />,
     },
     {
       id: 'copilot',
-      label: '4. AI Triage & Supplier Escalation Copilot',
+      label: '4. AI Triage & Brief',
       icon: Bot,
       badge: <SeverityBadge severity={report.severity} />,
     },
@@ -284,7 +284,7 @@ export function App() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-xs font-medium transition ${
+                  className={`flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-3 text-xs font-medium transition ${
                     isActive
                       ? 'txt-accent border-sky-500 font-semibold'
                       : 'txt-muted hover:txt-primary border-transparent hover:border-slate-400/50'

@@ -198,7 +198,7 @@ export const SerdesAuditorTab: React.FC<SerdesAuditorTabProps> = ({ config, repo
                 />
               );
             })}
-            <text x="760" y="64" fill="#94a3b8" fontSize="10" fontFamily="monospace" textAnchor="middle">
+            <text x="760" y="50" fill="#94a3b8" fontSize="9.5" fontFamily="monospace" textAnchor="middle">
               {m.rx_lanes}L @ {m.rx_lane_rate_mbps}M
             </text>
 
@@ -298,8 +298,8 @@ export const SerdesAuditorTab: React.FC<SerdesAuditorTabProps> = ({ config, repo
               <text x="864" y="80" fill="#64748b" fontSize="10" fontFamily="monospace" textAnchor="middle">
                 SOC CSI-2 RX
               </text>
-              <text x="864" y="100" fill="#f1f5f9" fontSize="11" fontWeight="bold" fontFamily="monospace" textAnchor="middle">
-                {m.soc_receiver.slice(0, 17)}
+              <text x="864" y="100" fill="#f1f5f9" fontSize="10" fontWeight="bold" fontFamily="monospace" textAnchor="middle">
+                {m.soc_receiver.replace('NVIDIA ', '').slice(0, 21)}
               </text>
               <text x="864" y="120" fill="#38bdf8" fontSize="10" fontFamily="monospace" textAnchor="middle">
                 VC0..{Math.max(0, m.vc_count - 1)} | {m.bandwidth_utilization_pct.toFixed(1)}%

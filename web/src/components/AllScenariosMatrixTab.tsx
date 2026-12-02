@@ -201,13 +201,13 @@ export const AllScenariosMatrixTab: React.FC<AllScenariosMatrixTabProps> = ({
         <MetricTile
           label="Scenarios Evaluated"
           value={`${matrix.total_scenarios}`}
-          subvalue={`${coverage.by_component.length} tracked components across 6 stages`}
+          subvalue={`${coverage.by_component.length} components · 6 stages`}
           status={matrix.overall_status}
         />
         <MetricTile
           label="Passed Baselines"
           value={`${matrix.passed_count} / ${matrix.total_scenarios}`}
-          subvalue="Zero SerDes, V4L2, or ISP regressions"
+          subvalue="Zero SerDes, V4L2, or IQ issues"
           status={matrix.passed_count > 0 ? 'PASS' : 'WARN'}
         />
         <MetricTile
@@ -219,7 +219,7 @@ export const AllScenariosMatrixTab: React.FC<AllScenariosMatrixTabProps> = ({
         <MetricTile
           label="Critical / IQ Failures"
           value={`${matrix.failed_count}`}
-          subvalue="P0 hardware/trace or P1 IQ gate failures"
+          subvalue="P0 hardware/trace or P1 IQ gates"
           status={matrix.failed_count > 0 ? 'FAIL' : 'PASS'}
         />
       </div>
@@ -288,14 +288,24 @@ export const AllScenariosMatrixTab: React.FC<AllScenariosMatrixTabProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-theme txt-muted border-b text-[11px] uppercase tracking-wider">
-                    <th className="py-2 pr-3">Scenario</th>
+                  <tr className="border-theme txt-muted border-b text-[10.5px] uppercase tracking-wider">
+                    <th className="py-2 pr-2">Scenario</th>
                     {STAGE_ORDER.map((stage) => (
-                      <th key={stage} className="py-2 pr-3">
-                        {STAGE_LABELS[stage]}
+                      <th key={stage} className="py-2 pr-1.5">
+                        {stage === 'imager'
+                          ? 'Imager'
+                          : stage === 'serializer'
+                            ? 'Serializer'
+                            : stage === 'link'
+                              ? 'Link / PHY'
+                              : stage === 'deserializer'
+                                ? 'Deserializer'
+                                : stage === 'soc_capture'
+                                  ? 'SoC / V4L2'
+                                  : 'ISP'}
                       </th>
                     ))}
-                    <th className="py-2 pr-3">Verdict</th>
+                    <th className="py-2 pr-2">Verdict</th>
                     <th className="py-2 text-right">Open</th>
                   </tr>
                 </thead>
@@ -308,9 +318,9 @@ export const AllScenariosMatrixTab: React.FC<AllScenariosMatrixTabProps> = ({
                         className="surface-hover border-theme-muted border-b last:border-b-0"
                         style={isSelected ? { backgroundColor: 'var(--bg-accent-soft)' } : undefined}
                       >
-                        <td className="py-2.5 pr-3">
-                          <div className="txt-primary font-semibold">{bundle.shortTitle}</div>
-                          <div className="txt-faint text-[10px] font-mono-tabular">
+                        <td className="py-2 pr-2">
+                          <div className="txt-primary font-semibold whitespace-nowrap">{bundle.shortTitle}</div>
+                          <div className="txt-faint text-[10px] font-mono-tabular whitespace-nowrap">
                             {report.serdes_report.metrics.link_margin_db?.toFixed(1) ?? '--'} dB ·{' '}
                             {report.trace_report.metrics.dropped_frames}/{report.trace_report.metrics.total_frames} drops
                           </div>
@@ -326,19 +336,32 @@ export const AllScenariosMatrixTab: React.FC<AllScenariosMatrixTabProps> = ({
                               : st.status === 'WARN'
                                 ? 'pill-warn'
                                 : 'pill-ok';
+                          const multiLabel =
+                            stage === 'link'
+                              ? `${st.parts.length} PHYs`
+                              : stage === 'imager'
+                                ? `${st.parts.length} sensors`
+                                : stage === 'serializer'
+                                  ? `${st.parts.length} TX chips`
+                                  : `${st.parts.length} RX chips`;
+                          const shortSingle = firstPart
+                            .replace('NVIDIA Jetson Orin CSI-2', 'Jetson Orin')
+                            .replace('Linux V4L2 CSI-2 RX', 'Linux V4L2')
+                            .replace('Automotive ISP CSI-2 RX', 'Auto ISP RX')
+                            .replace(' (vb2-dma-contig)', '');
                           return (
-                            <td key={stage} className="py-2.5 pr-2">
+                            <td key={stage} className="py-2 pr-1.5">
                               <button
                                 onClick={() => setSelectedComponentKey(compKey)}
-                                className={`w-full rounded px-2 py-1.5 text-left transition ${pillCls} ${
+                                className={`w-full max-w-[138px] rounded px-1.5 py-1 text-left transition ${pillCls} ${
                                   activeComp ? 'ring-2 ring-sky-500' : 'hover:opacity-90'
                                 }`}
-                                title={`Click to view tests evaluated for ${firstPart}`}
+                                title={`Click to view tests evaluated for ${st.parts.join(', ')}`}
                               >
                                 <div className="truncate text-[10.5px] font-semibold">
-                                  {st.parts.length > 1 ? `${st.parts.length} parts (${st.parts[0].split(' ').pop()}…)` : firstPart}
+                                  {st.parts.length > 1 ? multiLabel : shortSingle}
                                 </div>
-                                <div className="mt-0.5 flex items-center justify-between text-[10px] font-mono-tabular">
+                                <div className="mt-0.5 flex items-center justify-between text-[9.5px] font-mono-tabular">
                                   <span>{st.status}</span>
                                   <span>{st.finding_count > 0 ? `${st.finding_count} err` : 'OK'}</span>
                                 </div>
@@ -346,18 +369,18 @@ export const AllScenariosMatrixTab: React.FC<AllScenariosMatrixTabProps> = ({
                             </td>
                           );
                         })}
-                        <td className="py-2.5 pr-3">
+                        <td className="py-2 pr-2">
                           <div className="flex items-center gap-1">
                             <StatusBadge status={report.overall_status} />
                             <SeverityBadge severity={report.severity} />
                           </div>
                         </td>
-                        <td className="py-2.5 text-right">
+                        <td className="py-2 text-right">
                           <button
                             onClick={() =>
                               onSelectScenario(bundle.id, domainToTab(report.primary_domain))
                             }
-                            className="theme-btn-primary inline-flex items-center gap-1 rounded px-2.5 py-1 text-[11px] font-semibold"
+                            className="theme-btn-primary inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold"
                           >
                             Open
                             <ArrowUpRight className="h-3 w-3" />
