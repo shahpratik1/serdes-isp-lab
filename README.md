@@ -114,9 +114,9 @@ core/.venv/bin/python -m serdes_isp.cli analyze \
   --format both \
   --output-dir out/
 
-# Evaluate all 7 scenarios and component attribution matrix
+# Evaluate all 7 scenarios and Imager x SerDes hardware matrix
 core/.venv/bin/python -m serdes_isp.cli analyze-all --fixtures-dir fixtures --format both --output-dir out/
-core/.venv/bin/python -m serdes_isp.cli matrix --fixtures-dir fixtures --format json --output-dir out/
+core/.venv/bin/python -m serdes_isp.cli matrix --bundle fixtures/scenario_1_gmsl_crc_drop --format json
 ```
 
 ---
