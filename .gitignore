@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Python
+.venv/
+core/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+core/*.egg-info/
+.pytest_cache/
+
+# Node / Vite / SerDesLens web build
+web/node_modules/
+web/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.vite/
+
+# Local output artifacts
+artifacts/
+out/

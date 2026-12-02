@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320">
+  <rect width="720" height="320" fill="#090d14" rx="8"/>
+  <rect x="1" y="1" width="718" height="318" fill="none" stroke="#1e293b" stroke-width="1" rx="8"/>
+  <text x="24" y="30" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="700">SCENARIO 3 · ISP IQ REGRESSION GATE · v2.4-rc2 vs v2.4-rc3</text>
+  <text x="24" y="48" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">OX08B40 + ASA-ML (7.9 dB PASS, 0 Drops) | Clip: 0.9%->8.6% | Shadow: -32.8dB | Delta-E: 6.4 | MTF50: -18.4%</text>
+  <line x1="60" y1="70" x2="60" y2="230" stroke="#334155" stroke-width="1"/>
+  <line x1="60" y1="230" x2="320" y2="230" stroke="#334155" stroke-width="1"/>
+  <polyline fill="none" stroke="#22c55e" stroke-width="2" points="60,230 76,194 92,169 108,151 125,137 141,126 157,117 173,110 190,103 206,98 222,93 238,90 255,86 271,83 287,80 303,78 320,75"/>
+  <polyline fill="none" stroke="#ef4444" stroke-width="2.5" points="60,230 76,200 92,180 108,162 125,147 141,132 157,118 173,105 190,93 206,80 222,70 238,70 255,70 271,70 287,70 303,70 320,70"/>
+  <text x="65" y="250" fill="#94a3b8" font-family="monospace" font-size="10">HDR Tonal Curve (Knee 0.68 -> 0.42 Clips Early)</text>
+  <rect x="380" y="85" width="24" height="145" fill="#1e293b"/>
+  <rect x="380" y="216" width="24" height="14" fill="#22c55e"/>
+  <rect x="412" y="85" width="24" height="145" fill="#1e293b"/>
+  <rect x="412" y="105" width="24" height="125" fill="#ef4444"/>
+  <text x="372" y="248" fill="#cbd5e1" font-family="monospace" font-size="10">Clip 8.6%</text>
+  <rect x="470" y="85" width="24" height="145" fill="#1e293b"/>
+  <rect x="470" y="190" width="24" height="40" fill="#22c55e"/>
+  <rect x="502" y="85" width="24" height="145" fill="#1e293b"/>
+  <rect x="502" y="110" width="24" height="120" fill="#ef4444"/>
+  <text x="464" y="248" fill="#cbd5e1" font-family="monospace" font-size="10">Delta-E 6.4</text>
+  <rect x="560" y="85" width="24" height="145" fill="#1e293b"/>
+  <rect x="560" y="115" width="24" height="115" fill="#22c55e"/>
+  <rect x="592" y="85" width="24" height="145" fill="#1e293b"/>
+  <rect x="592" y="140" width="24" height="90" fill="#f59e0b"/>
+  <text x="554" y="248" fill="#cbd5e1" font-family="monospace" font-size="10">MTF50 -18.4%</text>
+  <rect x="24" y="278" width="215" height="24" rx="4" fill="#451a03" stroke="#f59e0b"/>
+  <text x="34" y="294" fill="#fde68a" font-family="monospace" font-size="11">VERDICT: FAIL (P1 / isp_iq)</text>
+  <text x="255" y="294" fill="#cbd5e1" font-family="monospace" font-size="11">6 Param Diffs (ltm_gain, knee, hdr_ratio, awb_r/b, 3d_nr)</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320">
+  <rect width="720" height="320" fill="#090d14" rx="8"/>
+  <rect x="1" y="1" width="718" height="318" fill="none" stroke="#1e293b" stroke-width="1" rx="8"/>
+  <text x="24" y="30" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="700">SCENARIO 1 · GMSL2 105C THERMAL SOAK · LINK MARGIN &amp; CSI-2 ERRORS</text>
+  <text x="24" y="48" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">Sony IMX728 + MAX96717 -> MAX96724 | Link Margin: 2.1 dB (CRIT) | CRC: 14 | ECC: 47 | Drops: 4/120 (3.33%)</text>
+  <line x1="70" y1="60" x2="70" y2="240" stroke="#334155" stroke-width="1"/>
+  <line x1="70" y1="240" x2="650" y2="240" stroke="#334155" stroke-width="1"/>
+  <line x1="70" y1="127" x2="650" y2="127" stroke="#f59e0b" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="656" y="131" fill="#f59e0b" font-family="monospace" font-size="10">WARN 5.0 dB</text>
+  <line x1="70" y1="172" x2="650" y2="172" stroke="#ef4444" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="656" y="176" fill="#ef4444" font-family="monospace" font-size="10">CRIT 3.0 dB</text>
+  <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="70,87 142,101 214,119 286,135 358,155 430,175 502,186 574,193 646,193"/>
+  <circle cx="574" cy="192" r="5" fill="#ef4444"/>
+  <text x="510" y="214" fill="#fca5a5" font-family="monospace" font-size="11">2.1 dB @ 105C</text>
+  <rect x="220" y="210" width="10" height="30" fill="#ef4444" opacity="0.85"/>
+  <rect x="380" y="198" width="10" height="42" fill="#ef4444" opacity="0.85"/>
+  <rect x="490" y="190" width="10" height="50" fill="#ef4444" opacity="0.85"/>
+  <rect x="580" y="205" width="10" height="35" fill="#ef4444" opacity="0.85"/>
+  <text x="70" y="264" fill="#64748b" font-family="monospace" font-size="10">Frame 0</text>
+  <text x="340" y="264" fill="#64748b" font-family="monospace" font-size="10">Frame 60 (AEQ Oscillation)</text>
+  <text x="590" y="264" fill="#64748b" font-family="monospace" font-size="10">Frame 120</text>
+  <rect x="24" y="278" width="190" height="24" rx="4" fill="#450a0a" stroke="#ef4444"/>
+  <text x="34" y="294" fill="#fecaca" font-family="monospace" font-size="11">VERDICT: FAIL (P0 / serdes)</text>
+  <text x="234" y="294" fill="#cbd5e1" font-family="monospace" font-size="11">I2C Boot: 2.0ms (&lt;5.0ms) | Metadata Offset: 64B (exp 128B)</text>
+</svg>

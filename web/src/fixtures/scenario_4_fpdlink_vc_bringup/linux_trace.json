@@ -1,0 +1,1131 @@
+{
+  "scenario_id": "scenario_4_fpdlink_vc_bringup",
+  "target_fps": 30.0,
+  "nominal_latency_ms": 10.1,
+  "v4l2": {
+    "allocator": "vb2-dma-contig",
+    "dmabuf_ring_size": 4
+  },
+  "pcap_csi_summary": {
+    "csi_crc_errors": 0,
+    "csi_ecc_errors": 12,
+    "total_packets": 115200,
+    "virtual_channel": 0
+  },
+  "frames": [
+    {
+      "frame_id": 0,
+      "ts_ms": 0.09,
+      "vsync_jitter_ms": 0.18,
+      "latency_ms": 10.1,
+      "dmabuf_free_count": 2,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 1,
+      "ts_ms": 33.47,
+      "vsync_jitter_ms": 0.27,
+      "latency_ms": 10.17,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 2,
+      "ts_ms": 66.84,
+      "vsync_jitter_ms": 0.34,
+      "latency_ms": 10.24,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 3,
+      "ts_ms": 100.2,
+      "vsync_jitter_ms": 0.41,
+      "latency_ms": 10.31,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 4,
+      "ts_ms": 133.56,
+      "vsync_jitter_ms": 0.46,
+      "latency_ms": 10.36,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 5,
+      "ts_ms": 166.91,
+      "vsync_jitter_ms": 0.49,
+      "latency_ms": 10.4,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 6,
+      "ts_ms": 200.25,
+      "vsync_jitter_ms": 0.5,
+      "latency_ms": 10.43,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 7,
+      "ts_ms": 233.57,
+      "vsync_jitter_ms": 0.48,
+      "latency_ms": 10.45,
+      "dmabuf_free_count": 2,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 8,
+      "ts_ms": 266.89,
+      "vsync_jitter_ms": 0.45,
+      "latency_ms": 10.45,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 9,
+      "ts_ms": 300.19,
+      "vsync_jitter_ms": 0.39,
+      "latency_ms": 10.43,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 10,
+      "ts_ms": 333.49,
+      "vsync_jitter_ms": 0.32,
+      "latency_ms": 10.4,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 11,
+      "ts_ms": 366.78,
+      "vsync_jitter_ms": 0.23,
+      "latency_ms": 10.36,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 12,
+      "ts_ms": 400.1,
+      "vsync_jitter_ms": 0.21,
+      "latency_ms": 10.3,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 13,
+      "ts_ms": 433.48,
+      "vsync_jitter_ms": 0.3,
+      "latency_ms": 10.24,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 14,
+      "ts_ms": 466.85,
+      "vsync_jitter_ms": 0.37,
+      "latency_ms": 10.17,
+      "dmabuf_free_count": 2,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 15,
+      "ts_ms": 500.21,
+      "vsync_jitter_ms": 0.43,
+      "latency_ms": 10.1,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 16,
+      "ts_ms": 533.57,
+      "vsync_jitter_ms": 0.48,
+      "latency_ms": 10.02,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 17,
+      "ts_ms": 566.92,
+      "vsync_jitter_ms": 0.5,
+      "latency_ms": 9.95,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 18,
+      "ts_ms": 600.25,
+      "vsync_jitter_ms": 0.5,
+      "latency_ms": 9.89,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 19,
+      "ts_ms": 633.57,
+      "vsync_jitter_ms": 0.47,
+      "latency_ms": 9.84,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 20,
+      "ts_ms": 666.88,
+      "vsync_jitter_ms": 0.43,
+      "latency_ms": 9.79,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 21,
+      "ts_ms": 700.18,
+      "vsync_jitter_ms": 0.36,
+      "latency_ms": 9.77,
+      "dmabuf_free_count": 2,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 22,
+      "ts_ms": 733.33,
+      "vsync_jitter_ms": 0.29,
+      "latency_ms": 9.75,
+      "dmabuf_free_count": 3,
+      "dropped": true,
+      "drop_reason": "vc0_interleave_collision"
+    },
+    {
+      "frame_id": 23,
+      "ts_ms": 766.77,
+      "vsync_jitter_ms": 0.2,
+      "latency_ms": 9.75,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 24,
+      "ts_ms": 800.12,
+      "vsync_jitter_ms": 0.24,
+      "latency_ms": 9.77,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 25,
+      "ts_ms": 833.49,
+      "vsync_jitter_ms": 0.32,
+      "latency_ms": 9.8,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 26,
+      "ts_ms": 866.87,
+      "vsync_jitter_ms": 0.4,
+      "latency_ms": 9.84,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 27,
+      "ts_ms": 900.22,
+      "vsync_jitter_ms": 0.45,
+      "latency_ms": 9.9,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 28,
+      "ts_ms": 933.58,
+      "vsync_jitter_ms": 0.49,
+      "latency_ms": 9.96,
+      "dmabuf_free_count": 2,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 29,
+      "ts_ms": 966.92,
+      "vsync_jitter_ms": 0.5,
+      "latency_ms": 10.03,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 30,
+      "ts_ms": 1000.24,
+      "vsync_jitter_ms": 0.49,
+      "latency_ms": 10.11,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 31,
+      "ts_ms": 1033.56,
+      "vsync_jitter_ms": 0.46,
+      "latency_ms": 10.18,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 32,
+      "ts_ms": 1066.87,
+      "vsync_jitter_ms": 0.41,
+      "latency_ms": 10.25,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 33,
+      "ts_ms": 1100.17,
+      "vsync_jitter_ms": 0.34,
+      "latency_ms": 10.31,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 34,
+      "ts_ms": 1133.46,
+      "vsync_jitter_ms": 0.26,
+      "latency_ms": 10.36,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 35,
+      "ts_ms": 1166.76,
+      "vsync_jitter_ms": 0.19,
+      "latency_ms": 10.41,
+      "dmabuf_free_count": 2,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 36,
+      "ts_ms": 1200.13,
+      "vsync_jitter_ms": 0.27,
+      "latency_ms": 10.43,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 37,
+      "ts_ms": 1233.51,
+      "vsync_jitter_ms": 0.35,
+      "latency_ms": 10.45,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 38,
+      "ts_ms": 1266.88,
+      "vsync_jitter_ms": 0.42,
+      "latency_ms": 10.45,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 39,
+      "ts_ms": 1300.23,
+      "vsync_jitter_ms": 0.47,
+      "latency_ms": 10.43,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 40,
+      "ts_ms": 1333.58,
+      "vsync_jitter_ms": 0.49,
+      "latency_ms": 10.4,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 41,
+      "ts_ms": 1366.67,
+      "vsync_jitter_ms": 0.5,
+      "latency_ms": 10.35,
+      "dmabuf_free_count": 3,
+      "dropped": true,
+      "drop_reason": "vc0_interleave_collision"
+    },
+    {
+      "frame_id": 42,
+      "ts_ms": 1400.24,
+      "vsync_jitter_ms": 0.48,
+      "latency_ms": 10.3,
+      "dmabuf_free_count": 2,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 43,
+      "ts_ms": 1433.55,
+      "vsync_jitter_ms": 0.44,
+      "latency_ms": 10.23,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 44,
+      "ts_ms": 1466.86,
+      "vsync_jitter_ms": 0.38,
+      "latency_ms": 10.16,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 45,
+      "ts_ms": 1500.15,
+      "vsync_jitter_ms": 0.31,
+      "latency_ms": 10.09,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 46,
+      "ts_ms": 1533.45,
+      "vsync_jitter_ms": 0.23,
+      "latency_ms": 10.02,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 47,
+      "ts_ms": 1566.78,
+      "vsync_jitter_ms": 0.22,
+      "latency_ms": 9.95,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 48,
+      "ts_ms": 1600.15,
+      "vsync_jitter_ms": 0.3,
+      "latency_ms": 9.89,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 49,
+      "ts_ms": 1633.52,
+      "vsync_jitter_ms": 0.38,
+      "latency_ms": 9.83,
+      "dmabuf_free_count": 2,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 50,
+      "ts_ms": 1666.88,
+      "vsync_jitter_ms": 0.44,
+      "latency_ms": 9.79,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 51,
+      "ts_ms": 1700.24,
+      "vsync_jitter_ms": 0.48,
+      "latency_ms": 9.76,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 52,
+      "ts_ms": 1733.58,
+      "vsync_jitter_ms": 0.5,
+      "latency_ms": 9.75,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 53,
+      "ts_ms": 1766.91,
+      "vsync_jitter_ms": 0.5,
+      "latency_ms": 9.75,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 54,
+      "ts_ms": 1800.23,
+      "vsync_jitter_ms": 0.47,
+      "latency_ms": 9.77,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 55,
+      "ts_ms": 1833.54,
+      "vsync_jitter_ms": 0.42,
+      "latency_ms": 9.8,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 56,
+      "ts_ms": 1866.84,
+      "vsync_jitter_ms": 0.36,
+      "latency_ms": 9.85,
+      "dmabuf_free_count": 2,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 57,
+      "ts_ms": 1900.14,
+      "vsync_jitter_ms": 0.28,
+      "latency_ms": 9.9,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 58,
+      "ts_ms": 1933.43,
+      "vsync_jitter_ms": 0.2,
+      "latency_ms": 9.97,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 59,
+      "ts_ms": 1966.79,
+      "vsync_jitter_ms": 0.25,
+      "latency_ms": 10.04,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 60,
+      "ts_ms": 2000.0,
+      "vsync_jitter_ms": 0.33,
+      "latency_ms": 10.11,
+      "dmabuf_free_count": 3,
+      "dropped": true,
+      "drop_reason": "vc0_interleave_collision"
+    },
+    {
+      "frame_id": 61,
+      "ts_ms": 2033.53,
+      "vsync_jitter_ms": 0.4,
+      "latency_ms": 10.18,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 62,
+      "ts_ms": 2066.89,
+      "vsync_jitter_ms": 0.45,
+      "latency_ms": 10.25,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 63,
+      "ts_ms": 2100.24,
+      "vsync_jitter_ms": 0.49,
+      "latency_ms": 10.32,
+      "dmabuf_free_count": 2,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 64,
+      "ts_ms": 2133.58,
+      "vsync_jitter_ms": 0.5,
+      "latency_ms": 10.37,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 65,
+      "ts_ms": 2166.91,
+      "vsync_jitter_ms": 0.49,
+      "latency_ms": 10.41,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 66,
+      "ts_ms": 2200.22,
+      "vsync_jitter_ms": 0.45,
+      "latency_ms": 10.44,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 67,
+      "ts_ms": 2233.53,
+      "vsync_jitter_ms": 0.4,
+      "latency_ms": 10.45,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 68,
+      "ts_ms": 2266.83,
+      "vsync_jitter_ms": 0.33,
+      "latency_ms": 10.45,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 69,
+      "ts_ms": 2300.12,
+      "vsync_jitter_ms": 0.25,
+      "latency_ms": 10.43,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 70,
+      "ts_ms": 2333.43,
+      "vsync_jitter_ms": 0.2,
+      "latency_ms": 10.4,
+      "dmabuf_free_count": 2,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 71,
+      "ts_ms": 2366.8,
+      "vsync_jitter_ms": 0.28,
+      "latency_ms": 10.35,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 72,
+      "ts_ms": 2400.18,
+      "vsync_jitter_ms": 0.36,
+      "latency_ms": 10.29,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 73,
+      "ts_ms": 2433.54,
+      "vsync_jitter_ms": 0.42,
+      "latency_ms": 10.23,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 74,
+      "ts_ms": 2466.9,
+      "vsync_jitter_ms": 0.47,
+      "latency_ms": 10.16,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 75,
+      "ts_ms": 2500.25,
+      "vsync_jitter_ms": 0.5,
+      "latency_ms": 10.09,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 76,
+      "ts_ms": 2533.58,
+      "vsync_jitter_ms": 0.5,
+      "latency_ms": 10.01,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 77,
+      "ts_ms": 2566.9,
+      "vsync_jitter_ms": 0.48,
+      "latency_ms": 9.94,
+      "dmabuf_free_count": 2,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 78,
+      "ts_ms": 2600.22,
+      "vsync_jitter_ms": 0.44,
+      "latency_ms": 9.88,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 79,
+      "ts_ms": 2633.33,
+      "vsync_jitter_ms": 0.38,
+      "latency_ms": 9.83,
+      "dmabuf_free_count": 3,
+      "dropped": true,
+      "drop_reason": "vc0_interleave_collision"
+    },
+    {
+      "frame_id": 80,
+      "ts_ms": 2666.81,
+      "vsync_jitter_ms": 0.3,
+      "latency_ms": 9.79,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 81,
+      "ts_ms": 2700.11,
+      "vsync_jitter_ms": 0.22,
+      "latency_ms": 9.76,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 82,
+      "ts_ms": 2733.45,
+      "vsync_jitter_ms": 0.23,
+      "latency_ms": 9.75,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 83,
+      "ts_ms": 2766.82,
+      "vsync_jitter_ms": 0.31,
+      "latency_ms": 9.75,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 84,
+      "ts_ms": 2800.19,
+      "vsync_jitter_ms": 0.38,
+      "latency_ms": 9.77,
+      "dmabuf_free_count": 2,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 85,
+      "ts_ms": 2833.55,
+      "vsync_jitter_ms": 0.44,
+      "latency_ms": 9.81,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 86,
+      "ts_ms": 2866.9,
+      "vsync_jitter_ms": 0.48,
+      "latency_ms": 9.85,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 87,
+      "ts_ms": 2900.25,
+      "vsync_jitter_ms": 0.5,
+      "latency_ms": 9.91,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 88,
+      "ts_ms": 2933.58,
+      "vsync_jitter_ms": 0.49,
+      "latency_ms": 9.97,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 89,
+      "ts_ms": 2966.9,
+      "vsync_jitter_ms": 0.47,
+      "latency_ms": 10.04,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 90,
+      "ts_ms": 3000.21,
+      "vsync_jitter_ms": 0.42,
+      "latency_ms": 10.12,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 91,
+      "ts_ms": 3033.51,
+      "vsync_jitter_ms": 0.35,
+      "latency_ms": 10.19,
+      "dmabuf_free_count": 2,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 92,
+      "ts_ms": 3066.8,
+      "vsync_jitter_ms": 0.27,
+      "latency_ms": 10.26,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 93,
+      "ts_ms": 3100.09,
+      "vsync_jitter_ms": 0.19,
+      "latency_ms": 10.32,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 94,
+      "ts_ms": 3133.46,
+      "vsync_jitter_ms": 0.26,
+      "latency_ms": 10.37,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 95,
+      "ts_ms": 3166.83,
+      "vsync_jitter_ms": 0.34,
+      "latency_ms": 10.41,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 96,
+      "ts_ms": 3200.2,
+      "vsync_jitter_ms": 0.41,
+      "latency_ms": 10.44,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 97,
+      "ts_ms": 3233.56,
+      "vsync_jitter_ms": 0.46,
+      "latency_ms": 10.45,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 98,
+      "ts_ms": 3266.66,
+      "vsync_jitter_ms": 0.49,
+      "latency_ms": 10.45,
+      "dmabuf_free_count": 2,
+      "dropped": true,
+      "drop_reason": "vc0_interleave_collision"
+    },
+    {
+      "frame_id": 99,
+      "ts_ms": 3300.25,
+      "vsync_jitter_ms": 0.5,
+      "latency_ms": 10.43,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 100,
+      "ts_ms": 3333.57,
+      "vsync_jitter_ms": 0.49,
+      "latency_ms": 10.39,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 101,
+      "ts_ms": 3366.89,
+      "vsync_jitter_ms": 0.45,
+      "latency_ms": 10.35,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 102,
+      "ts_ms": 3400.19,
+      "vsync_jitter_ms": 0.39,
+      "latency_ms": 10.29,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 103,
+      "ts_ms": 3433.49,
+      "vsync_jitter_ms": 0.32,
+      "latency_ms": 10.22,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 104,
+      "ts_ms": 3466.78,
+      "vsync_jitter_ms": 0.24,
+      "latency_ms": 10.15,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 105,
+      "ts_ms": 3500.1,
+      "vsync_jitter_ms": 0.2,
+      "latency_ms": 10.08,
+      "dmabuf_free_count": 2,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 106,
+      "ts_ms": 3533.47,
+      "vsync_jitter_ms": 0.29,
+      "latency_ms": 10.01,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 107,
+      "ts_ms": 3566.84,
+      "vsync_jitter_ms": 0.36,
+      "latency_ms": 9.94,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 108,
+      "ts_ms": 3600.21,
+      "vsync_jitter_ms": 0.43,
+      "latency_ms": 9.88,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 109,
+      "ts_ms": 3633.56,
+      "vsync_jitter_ms": 0.47,
+      "latency_ms": 9.83,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 110,
+      "ts_ms": 3666.91,
+      "vsync_jitter_ms": 0.5,
+      "latency_ms": 9.79,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 111,
+      "ts_ms": 3700.0,
+      "vsync_jitter_ms": 0.5,
+      "latency_ms": 9.76,
+      "dmabuf_free_count": 3,
+      "dropped": true,
+      "drop_reason": "vc0_interleave_collision"
+    },
+    {
+      "frame_id": 112,
+      "ts_ms": 3733.57,
+      "vsync_jitter_ms": 0.48,
+      "latency_ms": 9.75,
+      "dmabuf_free_count": 2,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 113,
+      "ts_ms": 3766.88,
+      "vsync_jitter_ms": 0.43,
+      "latency_ms": 9.75,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 114,
+      "ts_ms": 3800.18,
+      "vsync_jitter_ms": 0.37,
+      "latency_ms": 9.77,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 115,
+      "ts_ms": 3833.47,
+      "vsync_jitter_ms": 0.29,
+      "latency_ms": 9.81,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 116,
+      "ts_ms": 3866.77,
+      "vsync_jitter_ms": 0.21,
+      "latency_ms": 9.86,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 117,
+      "ts_ms": 3900.12,
+      "vsync_jitter_ms": 0.24,
+      "latency_ms": 9.91,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 118,
+      "ts_ms": 3933.49,
+      "vsync_jitter_ms": 0.32,
+      "latency_ms": 9.98,
+      "dmabuf_free_count": 3,
+      "dropped": false,
+      "drop_reason": null
+    },
+    {
+      "frame_id": 119,
+      "ts_ms": 3966.86,
+      "vsync_jitter_ms": 0.39,
+      "latency_ms": 10.05,
+      "dmabuf_free_count": 2,
+      "dropped": false,
+      "drop_reason": null
+    }
+  ],
+  "events": [
+    {
+      "ts_ms": 733.3,
+      "type": "csi_error_vc_collision",
+      "cpu": 1,
+      "irq_delay_ms": 0.5,
+      "sched_latency_ms": 0.9,
+      "detail": "CSI0 received interleaved VC0 long packets from RX0/RX1 -> frame 22 discarded"
+    },
+    {
+      "ts_ms": 1366.7,
+      "type": "csi_error_vc_collision",
+      "cpu": 1,
+      "irq_delay_ms": 0.6,
+      "sched_latency_ms": 0.8,
+      "detail": "DS90UB960 CSI_VC_MAP=0x00 caused VC0 line-count mismatch -> frame 41 discarded"
+    },
+    {
+      "ts_ms": 2000.0,
+      "type": "csi_error_ecc_burst",
+      "cpu": 1,
+      "irq_delay_ms": 0.4,
+      "sched_latency_ms": 0.7,
+      "detail": "CSI-2 lane sync misalignment (4 TX vs 2 RX lanes) logged 12 ECC corrections"
+    },
+    {
+      "ts_ms": 3266.7,
+      "type": "csi_error_vc_collision",
+      "cpu": 1,
+      "irq_delay_ms": 0.5,
+      "sched_latency_ms": 0.9,
+      "detail": "Repeated VC0 header collision on CSI0 -> frames 98, 111 truncated"
+    }
+  ]
+}

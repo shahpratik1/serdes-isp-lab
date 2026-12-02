@@ -1,0 +1,142 @@
+{
+  "scenario_id": "scenario_1_gmsl_crc_drop",
+  "description": "Sony IMX728 + MAX96717 GMSL2 + MAX96724 -> Jetson Orin CSI-2 under 105C thermal soak",
+  "link_protocol": "GMSL2",
+  "serdes_link_rate_mbps": 6000,
+  "sensor": {
+    "part": "Sony IMX728",
+    "width": 3840,
+    "height": 2160,
+    "fps": 30,
+    "bpp": 12,
+    "format": "RAW12"
+  },
+  "serializer": {
+    "part": "MAX96717",
+    "protocol": "GMSL2",
+    "i2c_addr": "0x40"
+  },
+  "deserializer": {
+    "part": "MAX96724",
+    "protocol": "GMSL2",
+    "i2c_addr": "0x27"
+  },
+  "soc_receiver": {
+    "part": "NVIDIA Jetson Orin CSI-2",
+    "interface": "NVCSI-A"
+  },
+  "csi2": {
+    "phy_type": "D-PHY",
+    "tx_lanes": 4,
+    "rx_lanes": 4,
+    "tx_lane_rate_mbps": 1500,
+    "rx_lane_rate_mbps": 1500,
+    "protocol_overhead_factor": 1.2,
+    "virtual_channels": [
+      {
+        "stream_id": "imx728_front_wide",
+        "csi_port": "CSI0",
+        "tx_vc_id": 0,
+        "rx_vc_id": 0,
+        "data_type": "RAW12",
+        "width": 3840,
+        "height": 2160,
+        "fps": 30,
+        "bpp": 12
+      }
+    ],
+    "embedded_metadata": {
+      "embedded_lines_top": {
+        "expected": 2,
+        "configured": 2
+      },
+      "embedded_lines_bottom": {
+        "expected": 0,
+        "configured": 0
+      },
+      "metadata_offset_bytes": {
+        "expected": 128,
+        "configured": 64
+      }
+    }
+  },
+  "i2c": {
+    "reset_to_i2c_ms": 2.0,
+    "min_boot_delay_ms": 5.0,
+    "i2c_freq_khz": 400,
+    "max_i2c_freq_khz": 400,
+    "init_sequence": [
+      {
+        "op": "write",
+        "device": "MAX96724",
+        "reg": "0x0010",
+        "val": "0x80",
+        "is_soft_reset": true,
+        "sleep_ms": 5.0,
+        "comment": "Deserializer soft reset"
+      },
+      {
+        "op": "write",
+        "device": "MAX96717",
+        "reg": "0x0330",
+        "val": "0x04",
+        "comment": "Set 4-lane CSI-2 RX"
+      },
+      {
+        "op": "write",
+        "device": "MAX96724",
+        "reg": "0x040B",
+        "val": "0x07",
+        "comment": "Enable 4-lane D-PHY TX @ 1500 Mbps"
+      }
+    ],
+    "register_readbacks": [
+      {
+        "device": "MAX96717",
+        "reg": "0x0330",
+        "name": "CSI_RX_LANES",
+        "expected": "0x04",
+        "actual": "0x04"
+      },
+      {
+        "device": "MAX96724",
+        "reg": "0x040B",
+        "name": "CSI_TX_OUT_EN",
+        "expected": "0x07",
+        "actual": "0x07"
+      }
+    ]
+  },
+  "power_rails": [
+    {
+      "rail": "DOVDD_1V8",
+      "order_expected": 1,
+      "order_actual": 1,
+      "turn_on_ms": 0.0,
+      "min_gap_after_prev_ms": 0.0
+    },
+    {
+      "rail": "DVDD_1V2",
+      "order_expected": 2,
+      "order_actual": 2,
+      "turn_on_ms": 2.0,
+      "min_gap_after_prev_ms": 1.0
+    },
+    {
+      "rail": "AVDD_2V8",
+      "order_expected": 3,
+      "order_actual": 3,
+      "turn_on_ms": 4.5,
+      "min_gap_after_prev_ms": 1.0
+    }
+  ],
+  "link_health": {
+    "link_margin_db": 2.1,
+    "temperature_c": 105.0,
+    "thermal_warn_c": 95.0,
+    "aeq_locked": false,
+    "aeq_oscillation": true,
+    "aeq_retrain_count": 14,
+    "link_locked": true
+  }
+}

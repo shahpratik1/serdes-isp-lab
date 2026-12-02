@@ -1,0 +1,128 @@
+{
+  "scenario_id": "scenario_3_hdr_awb_regression",
+  "description": "OmniVision OX08B40 + ASA-ML link -> Automotive ISP with candidate v2.4-rc3 tuning",
+  "link_protocol": "ASA-ML",
+  "serdes_link_rate_mbps": 8000,
+  "sensor": {
+    "part": "OmniVision OX08B40",
+    "width": 3840,
+    "height": 2160,
+    "fps": 30,
+    "bpp": 12,
+    "format": "RAW12"
+  },
+  "serializer": {
+    "part": "ASA-ML TX8G",
+    "protocol": "ASA-ML",
+    "i2c_addr": "0x36"
+  },
+  "deserializer": {
+    "part": "ASA-ML RX8G",
+    "protocol": "ASA-ML",
+    "i2c_addr": "0x2A"
+  },
+  "soc_receiver": {
+    "part": "Automotive ISP CSI-2 RX",
+    "interface": "isp_csi0"
+  },
+  "csi2": {
+    "phy_type": "D-PHY",
+    "tx_lanes": 4,
+    "rx_lanes": 4,
+    "tx_lane_rate_mbps": 1500,
+    "rx_lane_rate_mbps": 1500,
+    "protocol_overhead_factor": 1.2,
+    "virtual_channels": [
+      {
+        "stream_id": "ox08b40_hdr_main",
+        "csi_port": "CSI0",
+        "tx_vc_id": 0,
+        "rx_vc_id": 0,
+        "data_type": "RAW12",
+        "width": 3840,
+        "height": 2160,
+        "fps": 30,
+        "bpp": 12
+      }
+    ],
+    "embedded_metadata": {
+      "embedded_lines_top": {
+        "expected": 2,
+        "configured": 2
+      },
+      "embedded_lines_bottom": {
+        "expected": 2,
+        "configured": 2
+      },
+      "metadata_offset_bytes": {
+        "expected": 128,
+        "configured": 128
+      }
+    }
+  },
+  "i2c": {
+    "reset_to_i2c_ms": 8.0,
+    "min_boot_delay_ms": 5.0,
+    "i2c_freq_khz": 400,
+    "max_i2c_freq_khz": 400,
+    "init_sequence": [
+      {
+        "op": "write",
+        "device": "OX08B40",
+        "reg": "0x0103",
+        "val": "0x01",
+        "is_soft_reset": true,
+        "sleep_ms": 5.0,
+        "comment": "Sensor software reset"
+      },
+      {
+        "op": "write",
+        "device": "OX08B40",
+        "reg": "0x3010",
+        "val": "0x04",
+        "comment": "Configure HDR 3-exposure MIPI output"
+      }
+    ],
+    "register_readbacks": [
+      {
+        "device": "OX08B40",
+        "reg": "0x3010",
+        "name": "MIPI_HDR_CTL",
+        "expected": "0x04",
+        "actual": "0x04"
+      }
+    ]
+  },
+  "power_rails": [
+    {
+      "rail": "DOVDD_1V8",
+      "order_expected": 1,
+      "order_actual": 1,
+      "turn_on_ms": 0.0,
+      "min_gap_after_prev_ms": 0.0
+    },
+    {
+      "rail": "DVDD_1V1",
+      "order_expected": 2,
+      "order_actual": 2,
+      "turn_on_ms": 2.0,
+      "min_gap_after_prev_ms": 1.0
+    },
+    {
+      "rail": "AVDD_2V8",
+      "order_expected": 3,
+      "order_actual": 3,
+      "turn_on_ms": 4.5,
+      "min_gap_after_prev_ms": 1.0
+    }
+  ],
+  "link_health": {
+    "link_margin_db": 7.9,
+    "temperature_c": 58.0,
+    "thermal_warn_c": 95.0,
+    "aeq_locked": true,
+    "aeq_oscillation": false,
+    "aeq_retrain_count": 0,
+    "link_locked": true
+  }
+}
