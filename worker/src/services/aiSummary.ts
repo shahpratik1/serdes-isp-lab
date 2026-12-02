@@ -4,17 +4,21 @@ import type {
   PlainEnglishDiagnosis,
 } from '../../../shared/diagnostics';
 
-const WORKERS_AI_MODEL = '@cf/google/gemma-4-26b-a4b-it';
+const WORKERS_AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 
 function extractWorkersAiText(aiRes: unknown): string {
   if (typeof aiRes === 'string') return aiRes.trim();
   if (aiRes && typeof aiRes === 'object') {
     const obj = aiRes as {
       response?: unknown;
+      result?: { response?: unknown };
       choices?: { message?: { content?: unknown }; text?: unknown }[];
     };
     if (typeof obj.response === 'string' && obj.response.trim()) {
       return obj.response.trim();
+    }
+    if (typeof obj.result?.response === 'string' && obj.result.response.trim()) {
+      return obj.result.response.trim();
     }
     const first = obj.choices?.[0];
     if (typeof first?.message?.content === 'string' && first.message.content.trim()) {
@@ -33,12 +37,24 @@ function buildGroundedPrompt(params: {
   deterministicMarkdown: string;
   userPrompt?: string;
 }): string {
+  const topFindings = [
+    ...params.report.serdes_report.findings,
+    ...params.report.trace_report.findings,
+    ...params.report.iq_report.findings,
+  ]
+    .slice(0, 6)
+    .map((f) => `- [${f.severity}] ${f.title}: ${f.message}`)
+    .join('\n');
+
   return [
-    'You are an automotive camera diagnostics assistant (GMSL2/3, FPD-Link III/IV, ASA-ML, MIPI CSI-2, Linux V4L2, Automotive ISP).',
-    'STRICT RULE: Never invent numbers, register addresses, or metrics. Only cite facts present in the verified JSON and report below.',
+    'Summarize this automotive camera diagnostic report in plain, crisp engineering bullets.',
+    'STRICT RULE: Never invent numbers, registers, or metrics. Only cite exact values below.',
     params.userPrompt ? `Focus request: ${params.userPrompt}` : '',
-    `Plain-English diagnosis: ${params.plainEnglish.headline} (${params.plainEnglish.whereItFailed}). ${params.plainEnglish.whatHappened}`,
-    `Deterministic Markdown Brief:\n${params.deterministicMarkdown}`,
+    `Scenario: ${params.report.scenario_id} | Overall: ${params.report.overall_status} (${params.report.severity}) | Primary domain: ${params.report.primary_domain}`,
+    `Where failed: ${params.plainEnglish.whereItFailed}`,
+    `Headline: ${params.plainEnglish.headline}`,
+    `Trigger findings:\n${topFindings || 'None (all checks passed)'}`,
+    `Next actions:\n${params.plainEnglish.nextSteps.map((s, i) => `${i + 1}. ${s}`).join('\n')}`,
   ]
     .filter(Boolean)
     .join('\n\n');
@@ -175,6 +191,14 @@ export async function generateEdgeAiSummary(params: {
           edgeColo: params.edgeColo,
         };
       }
+      return {
+        provider: 'deterministic-fallback',
+        model: 'deterministic-v1',
+        executiveSummary,
+        markdown: params.deterministicMarkdown,
+        notice: 'Workers AI returned an empty response — served deterministic brief cleanly.',
+        edgeColo: params.edgeColo,
+      };
     } catch (err) {
       return {
         provider: 'deterministic-fallback',

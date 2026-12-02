@@ -23,7 +23,7 @@ flowchart TB
         W_ENG["engine/ (SerDes, Trace, IQ, Matrix, Swap, PlainEnglish)"]
         W_SSE["POST /api/analyze/stream (Live SSE stages: init -> serdes -> trace -> iq -> complete)"]
         W_API["REST Endpoints (/api/health, /api/catalog, /api/scenarios, /api/matrix, /api/swap)"]
-        W_AI["POST /api/ai-summary (Optional Workers AI Gemma 4 / BYOK / deterministic fallback)"]
+        W_AI["POST /api/ai-summary (Optional Workers AI Llama 3.3 / BYOK / deterministic fallback)"]
     end
 
     subgraph ThinUI["Thin Guided Web UI (web/ on GitHub Pages)"]
@@ -69,7 +69,7 @@ Automotive camera bring-up and regression gating demand **reproducibility and ze
    - All verdicts (`PASS`, `WARN`, `FAIL`), severities (`NONE`, `P2`, `P1`, `P0`), bandwidth utilization %, link margin dB, dropped frame counts, latencies, and IQ deltas are computed algebraically from observed telemetry.
 2. **Optional Cloudflare Workers AI & BYOK Synthesis (`worker/src/services/aiSummary.ts`)**:
    - Only invoked when explicitly requested via `POST /api/ai-summary` (never required for diagnostics or CI).
-   - Uses `env.AI.run('@cf/google/gemma-4-26b-a4b-it', ..., { rejectIfBusy: true })` or an explicit user-supplied BYOK endpoint, grounded strictly on the already-verified JSON report.
+   - Uses `env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', ..., { rejectIfBusy: true })` or an explicit user-supplied BYOK endpoint, grounded strictly on the already-verified JSON report.
    - Falls back automatically to `deterministic-fallback` in local dev, offline networks, or capacity errors.
 
 ---
