@@ -47,6 +47,25 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Camera Twin unit tests
+        run: cd twin && npm test
+
+      - name: Regenerate Camera Twin bundles and re-check verdicts with the Python engine
+        run: |
+          node twin/bin/twin.mjs generate-all --out /tmp/twin-regen
+          python3 - <<'PY'
+          import json, subprocess, sys
+          manifest = json.load(open("fixtures_twin/manifest.json"))
+          for e in manifest:
+              out = subprocess.run(
+                  [sys.executable, "-m", "serdes_isp.cli", "analyze", "--bundle", f"/tmp/twin-regen/{e['id']}", "--format", "json"],
+                  check=True, capture_output=True, text=True).stdout
+              r = json.loads(out)
+              assert r["overall_status"] == e["expected_overall"], (e["id"], r["overall_status"])
+              assert r["primary_domain"] == e["expected_primary_domain"], (e["id"], r["primary_domain"])
+              print("ok", e["id"], r["overall_status"], r["primary_domain"])
+          PY
+
       - name: Install, typecheck, test in workerd, and build Cloudflare Worker
         run: |
           cd worker
@@ -75,6 +94,17 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
+
+  cpp-core:
+    name: C++17 reference core (sanitizers)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure, build and test with ASan and UBSan
+        run: |
+          cmake -S core/cpp -B build-cpp -DCMAKE_BUILD_TYPE=Debug
+          cmake --build build-cpp
+          ctest --test-dir build-cpp --output-on-failure
 
   deploy-pages:
     name: Deploy SerDesLens UI to GitHub Pages

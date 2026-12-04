@@ -1,0 +1,722 @@
+{
+  "scenario_id": "twin_5_untuned_isp_tungsten",
+  "baseline": {
+    "version": "twin-golden",
+    "params": {
+      "tone_mapping_knee": 0.7,
+      "ltm_gain": 1.35,
+      "exposure_hdr_ratio": 16,
+      "awb_r_gain": 0.953,
+      "awb_b_gain": 1.026,
+      "denoise_3d_strength": 0.5,
+      "sharpen_gain": 0.5,
+      "blc_enabled": 1,
+      "dpc_enabled": 1,
+      "lsc_strength": 1,
+      "demosaic_edge_directed": 1
+    },
+    "metrics": {
+      "highlight_clipping_pct": 0.06,
+      "shadow_noise_floor_db": -49.1,
+      "awb_delta_e": 2.14,
+      "edge_mtf50": 0.265
+    }
+  },
+  "candidate": {
+    "version": "twin-candidate",
+    "params": {
+      "tone_mapping_knee": 0.7,
+      "ltm_gain": 1.35,
+      "exposure_hdr_ratio": 16,
+      "awb_r_gain": 1,
+      "awb_b_gain": 1,
+      "denoise_3d_strength": 0,
+      "sharpen_gain": 0.5,
+      "blc_enabled": 0,
+      "dpc_enabled": 0,
+      "lsc_strength": 0,
+      "demosaic_edge_directed": 0
+    },
+    "metrics": {
+      "highlight_clipping_pct": 0,
+      "shadow_noise_floor_db": -31.1,
+      "awb_delta_e": 12.27,
+      "edge_mtf50": 0.177
+    }
+  },
+  "tonal_curve": [
+    {
+      "input": 0,
+      "baseline_output": 0,
+      "candidate_output": 0
+    },
+    {
+      "input": 0.0625,
+      "baseline_output": 0.2834,
+      "candidate_output": 0.3852
+    },
+    {
+      "input": 0.125,
+      "baseline_output": 0.3872,
+      "candidate_output": 0.4593
+    },
+    {
+      "input": 0.1875,
+      "baseline_output": 0.4711,
+      "candidate_output": 0.534
+    },
+    {
+      "input": 0.25,
+      "baseline_output": 0.5309,
+      "candidate_output": 0.5815
+    },
+    {
+      "input": 0.3125,
+      "baseline_output": 0.5942,
+      "candidate_output": 0.6257
+    },
+    {
+      "input": 0.375,
+      "baseline_output": 0.6382,
+      "candidate_output": 0.6625
+    },
+    {
+      "input": 0.4375,
+      "baseline_output": 0.6884,
+      "candidate_output": 0.7041
+    },
+    {
+      "input": 0.5,
+      "baseline_output": 0.7319,
+      "candidate_output": 0.7415
+    },
+    {
+      "input": 0.5625,
+      "baseline_output": 0.7689,
+      "candidate_output": 0.7712
+    },
+    {
+      "input": 0.625,
+      "baseline_output": 0.8053,
+      "candidate_output": 0.8038
+    },
+    {
+      "input": 0.6875,
+      "baseline_output": 0.8356,
+      "candidate_output": 0.8269
+    },
+    {
+      "input": 0.75,
+      "baseline_output": 0.8768,
+      "candidate_output": 0.8644
+    },
+    {
+      "input": 0.8125,
+      "baseline_output": 0.8996,
+      "candidate_output": 0.8825
+    },
+    {
+      "input": 0.875,
+      "baseline_output": 0.9323,
+      "candidate_output": 0.9102
+    },
+    {
+      "input": 0.9375,
+      "baseline_output": 0.9661,
+      "candidate_output": 0.9338
+    },
+    {
+      "input": 1,
+      "baseline_output": 0.9879,
+      "candidate_output": 0.948
+    }
+  ],
+  "histogram": [
+    {
+      "bin": "0-15",
+      "baseline_pct": 0,
+      "candidate_pct": 0
+    },
+    {
+      "bin": "16-31",
+      "baseline_pct": 2.9,
+      "candidate_pct": 0
+    },
+    {
+      "bin": "32-47",
+      "baseline_pct": 1.8,
+      "candidate_pct": 0
+    },
+    {
+      "bin": "48-63",
+      "baseline_pct": 2.9,
+      "candidate_pct": 0
+    },
+    {
+      "bin": "64-79",
+      "baseline_pct": 8.7,
+      "candidate_pct": 3.7
+    },
+    {
+      "bin": "80-95",
+      "baseline_pct": 5.1,
+      "candidate_pct": 9.7
+    },
+    {
+      "bin": "96-111",
+      "baseline_pct": 5.9,
+      "candidate_pct": 7
+    },
+    {
+      "bin": "112-127",
+      "baseline_pct": 34.8,
+      "candidate_pct": 23.4
+    },
+    {
+      "bin": "128-143",
+      "baseline_pct": 5.6,
+      "candidate_pct": 19.6
+    },
+    {
+      "bin": "144-159",
+      "baseline_pct": 5,
+      "candidate_pct": 8
+    },
+    {
+      "bin": "160-175",
+      "baseline_pct": 7.1,
+      "candidate_pct": 9.1
+    },
+    {
+      "bin": "176-191",
+      "baseline_pct": 3.3,
+      "candidate_pct": 5
+    },
+    {
+      "bin": "192-207",
+      "baseline_pct": 4.1,
+      "candidate_pct": 5.3
+    },
+    {
+      "bin": "208-223",
+      "baseline_pct": 1.7,
+      "candidate_pct": 4.4
+    },
+    {
+      "bin": "224-239",
+      "baseline_pct": 6,
+      "candidate_pct": 0.8
+    },
+    {
+      "bin": "240-255",
+      "baseline_pct": 5.3,
+      "candidate_pct": 3.9
+    }
+  ],
+  "macbeth_patches": [
+    {
+      "id": 1,
+      "name": "Dark skin",
+      "reference_rgb": [
+        115,
+        82,
+        68
+      ],
+      "baseline_rgb": [
+        114,
+        84,
+        71
+      ],
+      "candidate_rgb": [
+        121,
+        99,
+        87
+      ],
+      "baseline_delta_e": 1.31,
+      "candidate_delta_e": 6.91
+    },
+    {
+      "id": 2,
+      "name": "Light skin",
+      "reference_rgb": [
+        194,
+        150,
+        130
+      ],
+      "baseline_rgb": [
+        190,
+        151,
+        132
+      ],
+      "candidate_rgb": [
+        192,
+        149,
+        119
+      ],
+      "baseline_delta_e": 1.42,
+      "candidate_delta_e": 3.73
+    },
+    {
+      "id": 3,
+      "name": "Blue sky",
+      "reference_rgb": [
+        98,
+        122,
+        157
+      ],
+      "baseline_rgb": [
+        96,
+        123,
+        160
+      ],
+      "candidate_rgb": [
+        122,
+        127,
+        126
+      ],
+      "baseline_delta_e": 0.96,
+      "candidate_delta_e": 15.42
+    },
+    {
+      "id": 4,
+      "name": "Foliage",
+      "reference_rgb": [
+        87,
+        108,
+        67
+      ],
+      "baseline_rgb": [
+        86,
+        109,
+        70
+      ],
+      "candidate_rgb": [
+        114,
+        116,
+        92
+      ],
+      "baseline_delta_e": 0.96,
+      "candidate_delta_e": 9.73
+    },
+    {
+      "id": 5,
+      "name": "Blue flower",
+      "reference_rgb": [
+        133,
+        128,
+        177
+      ],
+      "baseline_rgb": [
+        130,
+        129,
+        181
+      ],
+      "candidate_rgb": [
+        152,
+        138,
+        139
+      ],
+      "baseline_delta_e": 1.44,
+      "candidate_delta_e": 17.25
+    },
+    {
+      "id": 6,
+      "name": "Bluish green",
+      "reference_rgb": [
+        103,
+        189,
+        170
+      ],
+      "baseline_rgb": [
+        101,
+        190,
+        173
+      ],
+      "candidate_rgb": [
+        136,
+        177,
+        144
+      ],
+      "baseline_delta_e": 1,
+      "candidate_delta_e": 9.69
+    },
+    {
+      "id": 7,
+      "name": "Orange",
+      "reference_rgb": [
+        214,
+        126,
+        44
+      ],
+      "baseline_rgb": [
+        210,
+        127,
+        46
+      ],
+      "candidate_rgb": [
+        202,
+        136,
+        95
+      ],
+      "baseline_delta_e": 1.19,
+      "candidate_delta_e": 8.6
+    },
+    {
+      "id": 8,
+      "name": "Purplish blue",
+      "reference_rgb": [
+        80,
+        91,
+        166
+      ],
+      "baseline_rgb": [
+        78,
+        92,
+        170
+      ],
+      "candidate_rgb": [
+        108,
+        110,
+        127
+      ],
+      "baseline_delta_e": 0.88,
+      "candidate_delta_e": 15.85
+    },
+    {
+      "id": 9,
+      "name": "Moderate red",
+      "reference_rgb": [
+        193,
+        90,
+        99
+      ],
+      "baseline_rgb": [
+        189,
+        91,
+        101
+      ],
+      "candidate_rgb": [
+        201,
+        124,
+        105
+      ],
+      "baseline_delta_e": 1.16,
+      "candidate_delta_e": 12.37
+    },
+    {
+      "id": 10,
+      "name": "Purple",
+      "reference_rgb": [
+        94,
+        60,
+        108
+      ],
+      "baseline_rgb": [
+        93,
+        62,
+        111
+      ],
+      "candidate_rgb": [
+        118,
+        96,
+        102
+      ],
+      "baseline_delta_e": 1.04,
+      "candidate_delta_e": 17.99
+    },
+    {
+      "id": 11,
+      "name": "Yellow green",
+      "reference_rgb": [
+        157,
+        188,
+        64
+      ],
+      "baseline_rgb": [
+        153,
+        189,
+        66
+      ],
+      "candidate_rgb": [
+        181,
+        182,
+        113
+      ],
+      "baseline_delta_e": 1.03,
+      "candidate_delta_e": 9.46
+    },
+    {
+      "id": 12,
+      "name": "Orange yellow",
+      "reference_rgb": [
+        224,
+        163,
+        46
+      ],
+      "baseline_rgb": [
+        219,
+        164,
+        47
+      ],
+      "candidate_rgb": [
+        239,
+        173,
+        108
+      ],
+      "baseline_delta_e": 1.47,
+      "candidate_delta_e": 9.75
+    },
+    {
+      "id": 13,
+      "name": "Blue",
+      "reference_rgb": [
+        56,
+        61,
+        150
+      ],
+      "baseline_rgb": [
+        57,
+        63,
+        153
+      ],
+      "candidate_rgb": [
+        91,
+        92,
+        114
+      ],
+      "baseline_delta_e": 0.75,
+      "candidate_delta_e": 17.24
+    },
+    {
+      "id": 14,
+      "name": "Green",
+      "reference_rgb": [
+        70,
+        148,
+        73
+      ],
+      "baseline_rgb": [
+        70,
+        149,
+        77
+      ],
+      "candidate_rgb": [
+        108,
+        141,
+        100
+      ],
+      "baseline_delta_e": 0.71,
+      "candidate_delta_e": 9.03
+    },
+    {
+      "id": 15,
+      "name": "Red",
+      "reference_rgb": [
+        175,
+        54,
+        60
+      ],
+      "baseline_rgb": [
+        171,
+        55,
+        62
+      ],
+      "candidate_rgb": [
+        187,
+        106,
+        90
+      ],
+      "baseline_delta_e": 1.08,
+      "candidate_delta_e": 14.14
+    },
+    {
+      "id": 16,
+      "name": "Yellow",
+      "reference_rgb": [
+        231,
+        199,
+        31
+      ],
+      "baseline_rgb": [
+        226,
+        200,
+        31
+      ],
+      "candidate_rgb": [
+        249,
+        200,
+        117
+      ],
+      "baseline_delta_e": 1.6,
+      "candidate_delta_e": 11.12
+    },
+    {
+      "id": 17,
+      "name": "Magenta",
+      "reference_rgb": [
+        187,
+        86,
+        149
+      ],
+      "baseline_rgb": [
+        183,
+        86,
+        152
+      ],
+      "candidate_rgb": [
+        204,
+        127,
+        128
+      ],
+      "baseline_delta_e": 1.36,
+      "candidate_delta_e": 18.82
+    },
+    {
+      "id": 18,
+      "name": "Cyan",
+      "reference_rgb": [
+        8,
+        133,
+        161
+      ],
+      "baseline_rgb": [
+        12,
+        134,
+        164
+      ],
+      "candidate_rgb": [
+        89,
+        139,
+        133
+      ],
+      "baseline_delta_e": 0.94,
+      "candidate_delta_e": 13.55
+    },
+    {
+      "id": 19,
+      "name": "White",
+      "reference_rgb": [
+        243,
+        243,
+        242
+      ],
+      "baseline_rgb": [
+        237,
+        244,
+        246
+      ],
+      "candidate_rgb": [
+        242,
+        220,
+        184
+      ],
+      "baseline_delta_e": 3.05,
+      "candidate_delta_e": 14.37
+    },
+    {
+      "id": 20,
+      "name": "Neutral 8",
+      "reference_rgb": [
+        200,
+        200,
+        200
+      ],
+      "baseline_rgb": [
+        195,
+        201,
+        203
+      ],
+      "candidate_rgb": [
+        213,
+        193,
+        163
+      ],
+      "baseline_delta_e": 2.69,
+      "candidate_delta_e": 12.76
+    },
+    {
+      "id": 21,
+      "name": "Neutral 6.5",
+      "reference_rgb": [
+        160,
+        160,
+        160
+      ],
+      "baseline_rgb": [
+        156,
+        161,
+        163
+      ],
+      "candidate_rgb": [
+        181,
+        164,
+        139
+      ],
+      "baseline_delta_e": 2.33,
+      "candidate_delta_e": 11.65
+    },
+    {
+      "id": 22,
+      "name": "Neutral 5",
+      "reference_rgb": [
+        122,
+        122,
+        121
+      ],
+      "baseline_rgb": [
+        120,
+        123,
+        123
+      ],
+      "candidate_rgb": [
+        148,
+        135,
+        116
+      ],
+      "baseline_delta_e": 1.78,
+      "candidate_delta_e": 10.72
+    },
+    {
+      "id": 23,
+      "name": "Neutral 3.5",
+      "reference_rgb": [
+        85,
+        85,
+        85
+      ],
+      "baseline_rgb": [
+        84,
+        86,
+        88
+      ],
+      "candidate_rgb": [
+        116,
+        108,
+        97
+      ],
+      "baseline_delta_e": 1.57,
+      "candidate_delta_e": 10.97
+    },
+    {
+      "id": 24,
+      "name": "Black",
+      "reference_rgb": [
+        52,
+        52,
+        52
+      ],
+      "baseline_rgb": [
+        53,
+        55,
+        55
+      ],
+      "candidate_rgb": [
+        92,
+        89,
+        82
+      ],
+      "baseline_delta_e": 1.43,
+      "candidate_delta_e": 13.18
+    }
+  ]
+}

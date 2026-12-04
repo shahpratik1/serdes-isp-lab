@@ -1,0 +1,41 @@
+{
+  "scenario_id": "twin_3_overtemp_fpdlink4",
+  "simulated": true,
+  "hardware": "fpdlink4",
+  "frames": 120,
+  "enabled_faults": [
+    "overtemp"
+  ],
+  "system_faults": [],
+  "dtcs": [
+    {
+      "code": "C1A010",
+      "name": "Frozen image",
+      "first_frame": 106,
+      "confirmed_frame": 108,
+      "healed_frame": null
+    },
+    {
+      "code": "C1A012",
+      "name": "Saturated image",
+      "first_frame": 105,
+      "confirmed_frame": 107,
+      "healed_frame": null
+    },
+    {
+      "code": "C1A013",
+      "name": "Blur / lens blockage",
+      "first_frame": 105,
+      "confirmed_frame": 107,
+      "healed_frame": null
+    },
+    {
+      "code": "C1A020",
+      "name": "Sensor over-temperature",
+      "first_frame": 105,
+      "confirmed_frame": 107,
+      "healed_frame": null
+    }
+  ],
+  "note": "All values are produced by a software model. They are not measurements from real hardware."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "camera-twin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Camera Twin: deterministic sensor + SerDes link + ISP simulator that emits serdes-isp-lab telemetry bundles",
+  "scripts": {
+    "test": "node test/run.mjs",
+    "generate": "node bin/twin.mjs generate-all --out ../fixtures_twin"
+  }
+}

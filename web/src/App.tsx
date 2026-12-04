@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Activity,
   Cloud,
+  FlaskConical,
   LayoutGrid,
   Loader2,
   Moon,
@@ -17,6 +18,7 @@ import {
   resolveInitialWorkerUrl,
   streamAnalyze,
 } from './api/workerClient';
+import { CameraTwinView } from './components/CameraTwinView';
 import { FleetMatrixView } from './components/FleetMatrixView';
 import { HardwareSwapperView } from './components/HardwareSwapperView';
 import { JsonCustomizerDrawer } from './components/JsonCustomizerDrawer';
@@ -36,7 +38,7 @@ import type {
   WorkerHealthResponse,
 } from './types/diagnostics';
 
-type AppView = 'live' | 'swap' | 'matrix';
+type AppView = 'live' | 'swap' | 'matrix' | 'twin';
 type ThemeMode = 'hybrid' | 'dark';
 
 export function App() {
@@ -248,13 +250,14 @@ export function App() {
             </div>
           </div>
 
-          {/* 3 Clean Top Navigation Views */}
+          {/* Top navigation views */}
           <nav className="flex items-center gap-1 rounded-xl bg-slate-800/90 p-1">
             {(
               [
                 { id: 'live', label: 'Live Check', icon: Zap },
                 { id: 'swap', label: 'Hardware Swapper', icon: SlidersHorizontal },
                 { id: 'matrix', label: 'Fleet Matrix', icon: LayoutGrid },
+                { id: 'twin', label: 'Camera Twin', icon: FlaskConical },
               ] as const
             ).map((tab) => {
               const Icon = tab.icon;
@@ -325,7 +328,16 @@ export function App() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-        {!health?.ok && connectingWorker ? (
+        {view === 'twin' ? (
+          <CameraTwinView
+            workerReady={Boolean(health?.ok)}
+            onAnalyze={(bundle) => {
+              setCustomOverride(bundle);
+              setView('live');
+              void runLiveStream(workerUrl, scenarioId, bundle);
+            }}
+          />
+        ) : !health?.ok && connectingWorker ? (
           <section className="surface-card mx-auto max-w-xl rounded-2xl p-8 text-center shadow-sm">
             <div className="pill-accent mx-auto flex h-12 w-12 items-center justify-center rounded-2xl">
               <Loader2 className="h-6 w-6 animate-spin" />

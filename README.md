@@ -25,6 +25,17 @@
 
 ---
 
+## Camera Twin (simulation)
+
+`twin/` adds a deterministic virtual camera ECU: sensor model, SerDes link with CRC, V4L2 queue behaviour, reference ISP and DTC debounce. It exports runs as the same three JSON documents as `fixtures/`, so the Python engine, the Worker and the UI analyse simulated faults exactly like captured ones. The web app has a **Camera Twin** tab that injects faults, shows image quality and DTCs, and sends the run to **Live Check**. Six generated scenarios live in `fixtures_twin/` and are verified by pytest, vitest and CI. All values are simulated. See [docs/CAMERA_TWIN.md](docs/CAMERA_TWIN.md).
+
+```bash
+node twin/bin/twin.mjs generate-all --out fixtures_twin
+cd twin && npm test
+```
+
+---
+
 ## Repository Layout
 
 ```text
@@ -47,6 +58,9 @@ serdes-isp-lab/
 │   ├── scenario_5_fpdlink4_margin_warn/
 │   ├── scenario_6_orin_multicam_healthy/
 │   └── scenario_7_orin_multicam_stress/
+├── fixtures_twin/             # 6 generated Camera Twin bundles + manifest of expected verdicts
+├── twin/                      # Camera Twin: sensor, SerDes CRC link, ISP, DTC simulator and bundle exporter
+├── docs/CAMERA_TWIN.md        # How simulation maps to engine telemetry
 ├── shared/
 │   └── diagnostics.ts         # Shared TypeScript domain & REST/SSE API contract
 ├── worker/                    # Cloudflare Worker edge backend (`cf` + @cloudflare/vite-plugin)
@@ -63,7 +77,8 @@ serdes-isp-lab/
 │   ├── src/api/workerClient.ts# Typed REST + SSE client with configurable Worker URL
 │   └── src/components/        # LiveCheckView, HardwareSwapperView, FleetMatrixView, Deep Dive
 ├── tests/
-│   └── test_engine.py         # Pytest suite covering Python engine, swap & matrix parity
+│   ├── test_engine.py         # Pytest suite covering Python engine, swap & matrix parity
+│   └── test_twin_fixtures.py  # Python engine verdicts on Camera Twin bundles
 ├── .agent/skills/serdes-triage/
 │   └── SKILL.md               # Deterministic-first automotive camera triage skill
 ├── docs/
