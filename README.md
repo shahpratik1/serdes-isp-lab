@@ -29,6 +29,17 @@ Every value produced by the Twin is **simulation output**. It is labelled as suc
 
 All of this happens in one UI with the same data model at every step. The Simulate view works with no Worker connection (fully offline). Analysis needs either the local Worker or the Python CLI path.
 
+## Camera Twin (simulation)
+
+`twin/` adds a deterministic virtual camera ECU: sensor model, SerDes link with CRC, V4L2 queue behaviour, reference ISP and DTC debounce. It exports runs as the same three JSON documents as `fixtures/`, so the Python engine, the Worker and the UI analyse simulated faults exactly like captured ones. The web app has a **Camera Twin** tab that injects faults, shows image quality and DTCs, and sends the run to **Live Check**. Six generated scenarios live in `fixtures_twin/` and are verified by pytest, vitest and CI. All values are simulated. See [docs/CAMERA_TWIN.md](docs/CAMERA_TWIN.md).
+
+```bash
+node twin/bin/twin.mjs generate-all --out fixtures_twin
+cd twin && npm test
+```
+
+---
+
 ## Repository Layout
 
 ```text

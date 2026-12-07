@@ -1,0 +1,135 @@
+{
+  "scenario_id": "twin_6_lowlight_highgain",
+  "description": "Camera Twin (simulated): FPD-Link IV: AR0823AT + DS90UB971 + DS90UB9702 (V4L2)",
+  "link_protocol": "FPD-Link IV",
+  "serdes_link_rate_mbps": 13500,
+  "sensor": {
+    "part": "Onsemi AR0823AT",
+    "width": 3840,
+    "height": 2160,
+    "fps": 30,
+    "bpp": 12,
+    "format": "RAW12"
+  },
+  "serializer": {
+    "part": "TI DS90UB971",
+    "protocol": "FPD-Link IV",
+    "i2c_addr": "0x1A"
+  },
+  "deserializer": {
+    "part": "TI DS90UB9702",
+    "protocol": "FPD-Link IV",
+    "i2c_addr": "0x30"
+  },
+  "soc_receiver": {
+    "part": "Linux V4L2 CSI-2 RX",
+    "interface": "csi2_rx1"
+  },
+  "csi2": {
+    "phy_type": "D-PHY",
+    "tx_lanes": 4,
+    "rx_lanes": 4,
+    "tx_lane_rate_mbps": 1500,
+    "rx_lane_rate_mbps": 1500,
+    "protocol_overhead_factor": 1.2,
+    "virtual_channels": [
+      {
+        "stream_id": "ar0823_fpd4_front",
+        "csi_port": "CSI1",
+        "tx_vc_id": 0,
+        "rx_vc_id": 0,
+        "data_type": "RAW12",
+        "width": 3840,
+        "height": 2160,
+        "fps": 30,
+        "bpp": 12
+      }
+    ],
+    "embedded_metadata": {
+      "embedded_lines_top": {
+        "expected": 2,
+        "configured": 2
+      },
+      "embedded_lines_bottom": {
+        "expected": 0,
+        "configured": 0
+      },
+      "metadata_offset_bytes": {
+        "expected": 128,
+        "configured": 128
+      }
+    }
+  },
+  "i2c": {
+    "reset_to_i2c_ms": 10,
+    "min_boot_delay_ms": 5,
+    "i2c_freq_khz": 400,
+    "max_i2c_freq_khz": 400,
+    "init_sequence": [
+      {
+        "op": "write",
+        "device": "DS90UB9702",
+        "reg": "0x01",
+        "val": "0x02",
+        "is_soft_reset": true,
+        "sleep_ms": 10,
+        "comment": "Deserializer digital reset"
+      },
+      {
+        "op": "write",
+        "device": "DS90UB9702",
+        "reg": "0x33",
+        "val": "0x03",
+        "comment": "Enable 4-lane D-PHY CSI-2 TX"
+      }
+    ],
+    "register_readbacks": [
+      {
+        "device": "DS90UB9702",
+        "reg": "0x33",
+        "name": "CSI_CTL",
+        "expected": "0x03",
+        "actual": "0x03"
+      },
+      {
+        "device": "DS90UB971",
+        "reg": "0x02",
+        "name": "GENERAL_CFG",
+        "expected": "0x73",
+        "actual": "0x73"
+      }
+    ]
+  },
+  "power_rails": [
+    {
+      "rail": "DOVDD_1V8",
+      "order_expected": 1,
+      "order_actual": 1,
+      "turn_on_ms": 0,
+      "min_gap_after_prev_ms": 0
+    },
+    {
+      "rail": "DVDD_1V2",
+      "order_expected": 2,
+      "order_actual": 2,
+      "turn_on_ms": 2,
+      "min_gap_after_prev_ms": 1
+    },
+    {
+      "rail": "AVDD_2V8",
+      "order_expected": 3,
+      "order_actual": 3,
+      "turn_on_ms": 4.5,
+      "min_gap_after_prev_ms": 1
+    }
+  ],
+  "link_health": {
+    "link_margin_db": 7.8,
+    "temperature_c": 40,
+    "thermal_warn_c": 95,
+    "aeq_locked": true,
+    "aeq_oscillation": false,
+    "aeq_retrain_count": 0,
+    "link_locked": true
+  }
+}

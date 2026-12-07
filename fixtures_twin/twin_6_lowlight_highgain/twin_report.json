@@ -1,0 +1,10 @@
+{
+  "scenario_id": "twin_6_lowlight_highgain",
+  "simulated": true,
+  "hardware": "fpdlink4",
+  "frames": 120,
+  "enabled_faults": [],
+  "system_faults": [],
+  "dtcs": [],
+  "note": "All values are produced by a software model. They are not measurements from real hardware."
+}

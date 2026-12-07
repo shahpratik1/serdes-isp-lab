@@ -1,0 +1,13 @@
+{
+  "scenario_id": "twin_4_dma_starvation",
+  "simulated": true,
+  "hardware": "gmsl2",
+  "frames": 120,
+  "enabled_faults": [],
+  "system_faults": [
+    "dmaStarve",
+    "irqStorm"
+  ],
+  "dtcs": [],
+  "note": "All values are produced by a software model. They are not measurements from real hardware."
+}

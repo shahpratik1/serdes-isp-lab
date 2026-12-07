@@ -1,0 +1,57 @@
+{
+  "scenario_id": "twin_2_emc_burst_gmsl2",
+  "simulated": true,
+  "hardware": "gmsl2",
+  "frames": 120,
+  "enabled_faults": [
+    "bitErrors",
+    "drops",
+    "linkLoss"
+  ],
+  "system_faults": [],
+  "dtcs": [
+    {
+      "code": "C1A001",
+      "name": "Serial link: lock lost",
+      "first_frame": 75,
+      "confirmed_frame": 77,
+      "healed_frame": 90
+    },
+    {
+      "code": "C1A002",
+      "name": "Serial link: line CRC errors",
+      "first_frame": 60,
+      "confirmed_frame": 62,
+      "healed_frame": 77
+    },
+    {
+      "code": "C1A003",
+      "name": "Frame counter gap (dropped frames)",
+      "first_frame": 50,
+      "confirmed_frame": 52,
+      "healed_frame": 58
+    },
+    {
+      "code": "C1A010",
+      "name": "Frozen image",
+      "first_frame": 76,
+      "confirmed_frame": 78,
+      "healed_frame": 90
+    },
+    {
+      "code": "C1A011",
+      "name": "Black image",
+      "first_frame": 75,
+      "confirmed_frame": 77,
+      "healed_frame": 90
+    },
+    {
+      "code": "C1A013",
+      "name": "Blur / lens blockage",
+      "first_frame": 75,
+      "confirmed_frame": 77,
+      "healed_frame": 90
+    }
+  ],
+  "note": "All values are produced by a software model. They are not measurements from real hardware."
+}
