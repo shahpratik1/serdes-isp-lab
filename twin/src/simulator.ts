@@ -567,7 +567,10 @@ export function simulate(config: TwinConfig): TwinResult {
     isp,
     dtc,
     overallStatus,
-    generatedAt: new Date().toISOString(),
+    // Deterministic generation stamp derived from the scenario id so repeated
+    // runs of the same config produce byte-identical metadata. This is
+    // simulation output; it intentionally never claims a real wall-clock time.
+    generatedAt: `1970-01-01T00:00:00Z=${config.scenarioId}`,
     recommendations,
     paramImpacts: [],
   };
