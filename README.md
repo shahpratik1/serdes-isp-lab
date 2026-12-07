@@ -1,27 +1,42 @@
-# serdes-isp-lab
+# SerDesLens
 
-**Automotive Camera SerDes Bring-Up, Embedded Linux Media Pipeline Diagnostics, and ISP Image Quality Regression Suite — powered by a Python CLI Core, a Cloudflare Worker Edge API, and the `SerDesLens` Web App.**
+**Automotive Camera SerDes Bring-Up, Embedded Linux Media Pipeline Diagnostics, and ISP Image Quality Regression Suite — one product, one codebase, one simulation source of truth.**
 
-[![CI & Deploy SerDesLens](https://github.com/shahpratik1/serdes-isp-lab/actions/workflows/ci-and-pages.yml/badge.svg)](https://github.com/shahpratik1/serdes-isp-lab/actions/workflows/ci-and-pages.yml)
+SerDesLens helps automotive vision, BSP, SerDes hardware, and ISP tuning teams isolate failures across the full camera pipeline — from **Image Sensor** -> **Serializer (TX)** -> **Coax/STP Link** -> **Deserializer (RX)** -> **SoC CSI-2 / Linux V4L2** -> **ISP IQ Pipeline** — and automatically attribute ownership for supplier escalations.
 
-`serdes-isp-lab` helps automotive vision, BSP, SerDes hardware, and ISP tuning teams isolate failures across the full camera pipeline — from **Image Sensor** -> **Serializer (TX)** -> **Coax/STP Link** -> **Deserializer (RX)** -> **SoC CSI-2 / Linux V4L2** -> **ISP IQ Pipeline** — and automatically attribute ownership for supplier escalations.
+## One Product, Three Modules
 
----
+| Module | Role |
+| --- | --- |
+| **Twin** (`twin/`) | Generates telemetry for a virtual camera ECU: sensor, SerDes link with CRC, V4L2 queue, ISP, DTC logic. Single typed simulation source. |
+| **Lab** (`core/`, `worker/`) | Deterministic analysis, attribution, supplier escalation brief. Python engine and Worker TypeScript engine give identical verdicts. |
+| **Studio** (`web/`) | One interface: simulate, inspect, analyse, export. Simulate -> Analyse -> Timing -> Compare -> Docs navigation. |
 
-## Live Architecture: Cloudflare Worker + Lightweight GitHub Pages UI
+The standalone CamLab project has been retired into this repository. Its simulation code now lives once under `twin/`; its views are merged into the Studio UI.
 
-- **Edge Compute & Fixtures on Cloudflare Workers (`worker/`)**: Deployed live at **`https://serdes-isp-api.11shahpratik.workers.dev`**. Serves all 7 canonical telemetry bundles, executes deterministic SerDes/Linux/ISP checks at the edge, streams live SSE stages (`POST /api/analyze/stream`), runs `Imager × SerDes` swaps (`POST /api/swap`), computes the fleet matrix (`GET /api/matrix`), and optionally generates executive triage summaries via **Cloudflare Workers AI** (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`).
-- **Thin Guided UI on GitHub Pages (`web/`)**: Live at **`https://shahpratik1.github.io/serdes-isp-lab/`** and pre-connected to the Cloudflare Worker edge backend. Opens directly to **Live Check**, a symptom-first interface with popping Server-Sent Events (SSE) scorecards, plain-English **Where It Failed** attribution, an interactive 6-stage hardware diagram, **Hardware Swapper**, and **Fleet Matrix** — while keeping raw CSR registers, V4L2 timelines, ISP curves, and JSON editors tucked neatly inside a collapsible **Engineering Deep Dive** section.
-- **Offline Python CLI & Pytest Core (`core/serdes_isp/`)**: Zero-dependency Python 3.11+ engine producing identical deterministic JSON reports and 5-section Markdown Supplier Escalation Briefs for CI/HIL gating.
+## Honesty Rule
 
----
+Every value produced by the Twin is **simulation output**. It is labelled as such in the UI, the docs, and every exported file. No measurements come from real hardware or from any employer.
 
-## Covered Automotive Camera Stack
+## The One End-to-End Flow
 
-- **SerDes Physical Links & Topology**: **GMSL2** (6 Gbps), **GMSL3** (12 Gbps), **FPD-Link III** (4.16 Gbps), **FPD-Link IV** (13.5 Gbps), and **ASA-ML** (up to 16 Gbps), including single-camera and **5-camera multi-SerDes Jetson Orin CSI-2 suites** (`links[]`).
-- **MIPI CSI-2 & I2C Bring-Up**: TX/RX lane count and lane-rate parity, aggregate bandwidth utilization vs. sensor pixel rate, Virtual Channel (`vc_id`) collisions and routing, embedded metadata line/byte offsets, `reset_to_i2c_ms` boot timing, I2C bus frequency limits, post-reset sleep checks, power-rail sequence validation, and register diffs.
-- **Embedded Linux Media Pipeline**: V4L2 (`vb2-dma-contig`) DMA-BUF ring starvation, frame drop detection (`frame_id` gaps and drop flags), VSync P95/max jitter, Perfetto/FTrace IRQ and scheduler wake latency spikes, and CSI-2 PCAP CRC/ECC correlation.
-- **ISP Image Quality (IQ) Gates**: Baseline vs. candidate comparison for HDR highlight clipping %, shadow noise floor dB, Macbeth ColorChecker AWB Delta-E, edge MTF50 sharpness delta %, tonal/histogram curves, and parameter diffs.
+1. **Set** a fault or tuning change in the Simulate view (Twin preset + parameter overrides).
+2. **Simulate** — the Twin generates frames, link health, ISP metrics, and DTC codes.
+3. **Analyse** — deterministic attribution, plain-English diagnosis, supplier escalation brief.
+4. **Time** — Perfetto-compatible trace and per-stage latency budget.
+5. **Compare** — run all Twin presets side by side (Hardware Swapper / Fleet Matrix).
+6. **Export** — bundle JSON, Markdown brief, and Perfetto trace, all marked simulated.
+
+All of this happens in one UI with the same data model at every step. The Simulate view works with no Worker connection (fully offline). Analysis needs either the local Worker or the Python CLI path.
+
+## Camera Twin (simulation)
+
+`twin/` adds a deterministic virtual camera ECU: sensor model, SerDes link with CRC, V4L2 queue behaviour, reference ISP and DTC debounce. It exports runs as the same three JSON documents as `fixtures/`, so the Python engine, the Worker and the UI analyse simulated faults exactly like captured ones. The web app has a **Camera Twin** tab that injects faults, shows image quality and DTCs, and sends the run to **Live Check**. Six generated scenarios live in `fixtures_twin/` and are verified by pytest, vitest and CI. All values are simulated. See [docs/CAMERA_TWIN.md](docs/CAMERA_TWIN.md).
+
+```bash
+node twin/bin/twin.mjs generate-all --out fixtures_twin
+cd twin && npm test
+```
 
 ---
 
@@ -29,7 +44,7 @@
 
 ```text
 serdes-isp-lab/
-├── core/                      # Zero-dependency Python 3.11+ deterministic CLI engine
+├── core/                      # Zero-dependency Python 3.11+ deterministic CLI engine (Lab)
 │   ├── pyproject.toml
 │   └── serdes_isp/
 │       ├── common.py          # Verdict enums, severity ranking, schema & Markdown builder
@@ -39,7 +54,19 @@ serdes-isp-lab/
 │       ├── triage.py          # Cross-domain root cause attribution & owner routing
 │       ├── matrix.py          # Fleet coverage matrix & Imager x SerDes swap simulator
 │       └── cli.py             # CLI (`analyze`, `analyze-all`, `matrix`)
-├── fixtures/                  # Single canonical source of 7 automotive scenario bundles
+├── twin/                      # Single typed simulation source (Twin)
+│   ├── src/
+│   │   ├── types.ts           # Twin types (TwinConfig, TwinResult, TwinPreset, ...)
+│   │   ├── simulator.ts       # Deterministic simulation engine
+│   │   ├── exporter.ts        # Bundle, Markdown brief, Perfetto trace exports
+│   │   └── index.ts           # Public API entry point
+│   ├── bin/twin.mjs           # Thin CLI wrapper
+│   ├── test/simulator.test.ts # Vitest suite (15 checks)
+│   ├── sweep.mjs              # PASS/WARN/FAIL sweep script
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── vitest.config.ts
+├── fixtures/                  # 7 canonical automotive scenario bundles (static JSON)
 │   ├── scenario_1_gmsl_crc_drop/
 │   ├── scenario_2_v4l2_dma_starvation/
 │   ├── scenario_3_hdr_awb_regression/
@@ -47,129 +74,120 @@ serdes-isp-lab/
 │   ├── scenario_5_fpdlink4_margin_warn/
 │   ├── scenario_6_orin_multicam_healthy/
 │   └── scenario_7_orin_multicam_stress/
+├── fixtures_twin/             # 6 Twin-generated scenarios + manifest.json
 ├── shared/
-│   └── diagnostics.ts         # Shared TypeScript domain & REST/SSE API contract
-├── worker/                    # Cloudflare Worker edge backend (`cf` + @cloudflare/vite-plugin)
-│   ├── cloudflare.config.ts   # Typed Worker config (`bindings.ai`, observability logs/traces)
-│   ├── vite.config.ts         # `@cloudflare/vite-plugin` build & local workerd dev server
-│   ├── vitest.config.ts       # `@cloudflare/vitest-plugin` runtime integration config
+│   └── diagnostics.ts         # Only schema between Twin, Python engine, Worker, and UI
+├── worker/                    # Cloudflare Worker edge API (Lab)
 │   ├── src/
-│   │   ├── data/fixtures.ts   # Imports canonical bundles directly from `../../fixtures/`
-│   │   ├── engine/            # Edge TypeScript diagnostic engine + `plainEnglish.ts`
-│   │   ├── services/aiSummary.ts # Optional Workers AI / BYOK with deterministic fallback
-│   │   └── index.ts           # HTTP + SSE router (`/api/health`, `/api/analyze/stream`, etc.)
-│   └── test/worker.test.ts    # Vitest tests running inside real `workerd`
-├── web/                       # Lightweight SerDesLens React UI (GitHub Pages: `base: './'`)
-│   ├── src/api/workerClient.ts# Typed REST + SSE client with configurable Worker URL
-│   └── src/components/        # LiveCheckView, HardwareSwapperView, FleetMatrixView, Deep Dive
+│   │   ├── data/fixtures.ts   # 7 scenario bundles
+│   │   ├── engine/            # TypeScript diagnostic engine (parity with Python)
+│   │   ├── services/aiSummary.ts # Optional Workers AI / BYOK, deterministic fallback
+│   │   └── index.ts           # HTTP + SSE router
+│   └── test/worker.test.ts    # Vitest suite (6 checks)
+├── web/                       # SerDesLens Studio UI (GitHub Pages)
+│   ├── src/
+│   │   ├── App.tsx            # Studio navigation (Simulate, Analyse, Timing, Compare, Docs)
+│   │   ├── api/twinClient.ts  # Twin simulation client
+│   │   ├── api/workerClient.ts# Worker REST + SSE client
+│   │   └── components/        # SimulateView, AnalyseView, TimingView, CompareView, DocsView, ...
+│   └── vite.config.ts         # Vite build with @serdeslens/twin alias
 ├── tests/
-│   └── test_engine.py         # Pytest suite covering Python engine, swap & matrix parity
-├── .agent/skills/serdes-triage/
-│   └── SKILL.md               # Deterministic-first automotive camera triage skill
+│   └── test_engine.py         # Pytest suite (32 checks)
 ├── docs/
-│   └── ARCHITECTURE.md        # Edge Worker + thin UI + deterministic-first architecture
-└── .github/workflows/
-    └── ci-and-pages.yml       # Python tests + Worker tests + GitHub Pages + Cloudflare deploy
+│   ├── ARCHITECTURE.md        # System architecture & design principles
+│   ├── CAMERA_TWIN.md         # Camera Twin documentation
+│   └── PASS_ENVELOPE.md       # PASS/WARN/FAIL envelope table from sweep script
+├── .github/workflows/
+│   └── ci-and-pages.yml       # Python tests + Worker tests + web build + Pages deploy
+└── .agent/skills/serdes-triage/
+    └── SKILL.md               # Deterministic-first automotive camera triage skill
 ```
-
----
 
 ## Quick Start: Local Development
 
-### 1. Run the Cloudflare Worker Locally (`http://127.0.0.1:8787`)
-
-Requires Node.js 22+:
+### 1. Python engine and tests
 
 ```bash
-cd worker
-npm install
-npm run typecheck
-npm run test          # Runs integration tests inside local workerd runtime
-npm run dev           # Starts Cloudflare Worker API on http://127.0.0.1:8787
+pip install -e ./core pytest
+pytest -v tests/
 ```
 
-### 2. Run the Thin Guided `SerDesLens` Web App (`http://localhost:5173`)
-
-In a second terminal:
+### 2. Twin
 
 ```bash
-cd web
-npm install
-npm run dev
+cd twin && npm test
+node bin/twin.mjs generate-all --out ../fixtures_twin
 ```
 
-When opened on `localhost`, `SerDesLens` automatically connects to `http://127.0.0.1:8787`. You can also switch between the **Hybrid Daylight** theme (default) and **Dark** theme in the top bar, or click the **Cloudflare Edge** status pill anytime to point the UI at any local or `*.workers.dev` endpoint (also configurable via `?api=https://...`).
-
-### 3. Run the Python CLI & `pytest` Suite
+### 3. Worker (Node 22.18 or newer)
 
 ```bash
-python3 -m venv core/.venv
-core/.venv/bin/pip install pytest
-core/.venv/bin/pip install -e ./core
-core/.venv/bin/pytest -v tests/
-
-# Single bundle JSON + Supplier Escalation Brief
-core/.venv/bin/python -m serdes_isp.cli analyze \
-  --bundle fixtures/scenario_1_gmsl_crc_drop \
-  --format both \
-  --output-dir out/
-
-# Evaluate all 7 scenarios and Imager x SerDes hardware matrix
-core/.venv/bin/python -m serdes_isp.cli analyze-all --fixtures-dir fixtures --format both --output-dir out/
-core/.venv/bin/python -m serdes_isp.cli matrix --bundle fixtures/scenario_1_gmsl_crc_drop --format json
+cd worker && npm ci && npm run typecheck && npm test
+npm run dev            # local Worker on port 8787
 ```
 
----
-
-## Deploying to Cloudflare Workers & GitHub Pages
-
-### Option A: Deploy the Worker from your machine with `cf` / `wrangler`
+### 4. Web (Studio UI)
 
 ```bash
-# Authenticate Cloudflare CLI (opens browser login)
-npx cf auth login
-
-# Build & deploy serdes-isp-api to <your-subdomain>.workers.dev
-cd worker
-npm run build
-npm run deploy
+cd web && npm ci && npm run dev
 ```
 
-Once deployed, you get an edge URL such as `https://serdes-isp-api.<your-subdomain>.workers.dev`:
-1. Paste it into the **Connect Cloudflare Worker** prompt on GitHub Pages (saved in `localStorage`), **or**
-2. Add it as a GitHub Repository Variable `VITE_WORKER_API_URL` (`Settings -> Secrets and variables -> Actions -> Variables`) so every GitHub Pages deploy automatically pre-connects to your Worker.
+Point the UI at the local Worker URL (`http://127.0.0.1:8787`), or run fully offline in Simulate mode. Analysis needs either the local Worker or a Python CLI path. A clear message appears when no engine is connected.
 
-### Option B: Automatic CI/CD Deployment via GitHub Actions
+## Architecture Rules
 
-[`.github/workflows/ci-and-pages.yml`](.github/workflows/ci-and-pages.yml) runs on every push to `main`:
-1. **`test-and-build`**: Runs `pytest -v tests/`, CLI smoke checks, `worker/` `typecheck` + `vitest` (`workerd`) + `vite build`, and builds `web/dist` (`base: './'`).
-2. **`deploy-pages`**: Publishes `web/dist` to GitHub Pages.
-3. **`deploy-worker`**: Automatically deploys `worker/dist/serdes_isp_api` when repository secret `CLOUDFLARE_API_TOKEN` (and optional `CLOUDFLARE_ACCOUNT_ID`) is configured under `Settings -> Secrets and variables -> Actions -> Secrets`.
+1. **One simulation source.** Sensor, ISP, metrics, SerDes, and diagnostics code exist once under `twin/` (typed TypeScript). The web app and Node CLI import it. Nothing else holds a copy.
+2. **One contract.** `shared/diagnostics.ts` is the only schema between Twin, Python engine, Worker, and UI. Extended with optional `simulated: true` and Twin metadata. Backwards compatible with the 7 existing fixtures.
+3. **Deterministic first.** Engines are rule-based and reproducible. AI summaries stay optional.
+4. **Parity.** The Python engine and the Worker TypeScript engine give the same verdict on every fixture, including Twin fixtures. Compare verdicts and rule ids, not bytes.
+5. **Local first.** Everything runs on a laptop without cloud accounts. Cloud deployment happens only after explicit user approval.
 
----
+## Test Results
+
+| Suite | Command | Result |
+| --- | --- | --- |
+| Python engine | `pytest -v tests/` | 32 passed |
+| Twin | `cd twin && npm test` | 15 passed |
+| Worker | `cd worker && npm test` | 6 passed |
+| Web build | `cd web && npm run build` | Passes |
+| Web typecheck | `cd web && npx tsc --noEmit` | Passes |
 
 ## Canonical Failure & Benchmark Scenarios (`fixtures/`)
 
-| Scenario ID | Hardware Stack | Expected Verdict | Primary Issue |
-| --- | --- | --- | --- |
-| `scenario_1_gmsl_crc_drop` | Sony IMX728 + MAX96717 GMSL2 + MAX96724 -> Jetson Orin | `FAIL` | 105C coax margin drop -> CSI-2 CRC bursts & frame drops |
-| `scenario_2_v4l2_dma_starvation` | Onsemi AR0823AT + TI DS90UB953 FPD-Link III + DS90UB960 -> V4L2 | `FAIL` | Scheduler/IRQ contention -> 18ms latency spikes & DMA starvation |
-| `scenario_3_hdr_awb_regression` | OV OX08B40 + ASA-ML 8G -> ISP `v2.4-rc3` | `FAIL` | HDR highlight clipping blowout, shadow noise & AWB drift |
-| `scenario_4_fpdlink_vc_bringup` | Dual Onsemi AR0823AT + DS90UB953 + DS90UB960 | `FAIL` | CSI-2 VC collision, metadata byte offset & I2C reset timing error |
-| `scenario_5_fpdlink4_margin_warn` | Onsemi AR0823AT + TI DS90UB971 FPD-Link IV + DS90UB9702 | `WARN` | Marginal 4.2 dB coax eye at 96.5C & elevated highlight warning |
-| `scenario_6_orin_multicam_healthy` | 5-Cam Jetson Orin AGX Suite (GMSL2/3 + FPD-Link III/IV) | `PASS` | Clean multi-SerDes baseline with 0 drops |
-| `scenario_7_orin_multicam_stress` | 5-Cam Jetson Orin AGX Suite under simultaneous faults | `FAIL` | Simultaneous GMSL2 CRC drops, FPD-Link IV I2C fault & DMA starvation |
+| Scenario ID | Expected Verdict | Primary Issue |
+| --- | --- | --- |
+| `scenario_1_gmsl_crc_drop` | `FAIL` | 105C coax margin drop -> CSI-2 CRC bursts & frame drops |
+| `scenario_2_v4l2_dma_starvation` | `FAIL` | Scheduler/IRQ contention -> 18ms latency spikes & DMA starvation |
+| `scenario_3_hdr_awb_regression` | `FAIL` | HDR highlight clipping blowout, shadow noise & AWB drift |
+| `scenario_4_fpdlink_vc_bringup` | `FAIL` | CSI-2 VC collision, metadata byte offset & I2C reset timing error |
+| `scenario_5_fpdlink4_margin_warn` | `WARN` | Marginal 4.2 dB coax eye at 96.5C & elevated highlight warning |
+| `scenario_6_orin_multicam_healthy` | `PASS` | Clean multi-SerDes baseline with 0 drops |
+| `scenario_7_orin_multicam_stress` | `FAIL` | Simultaneous GMSL2 CRC drops, FPD-Link IV I2C fault & DMA starvation |
 
----
+## Twin Presets
 
-## Customizing for a New Supplier or Camera Chain
+| Preset | Expected Status | Fault |
+| --- | --- | --- |
+| `healthy_d65` | `PASS` | none |
+| `fault_crc_drop` | `FAIL` | crc_drop |
+| `fault_dma_starvation` | `FAIL` | dma_starvation |
+| `fault_awb_regression` | `FAIL` | awb_regression |
+| `fault_link_margin` | `FAIL` | link_margin |
+| `fault_vc_collision` | `FAIL` | vc_collision |
 
-1. **Instant Interactive Test (Zero Code)**: Click **Upload / Edit Capture** in `SerDesLens` or open `Hardware Swapper` to change imagers, SerDes chips, SoC receivers, or raw telemetry JSON directly against the Worker API.
-2. **Add a Canonical Scenario**: Add a folder under `fixtures/<scenario_id>/` (`serdes_config.json`, `linux_trace.json`, `isp_params.json`, `telemetry_chart.svg`) and register it once in `worker/src/data/fixtures.ts` (`web/` imports nothing static from `fixtures/`).
-3. **Add Catalog Hardware**: Update `IMAGERS`, `SERIALIZERS`, `DESERIALIZERS`, `SERDES_PAIRS`, `SOC_RECEIVERS`, and `ISP_PROFILES` in `worker/src/engine/componentMatrix.ts` (and mirror in `core/serdes_isp/matrix.py` for CLI parity).
+## PASS Envelope
 
----
+See [`docs/PASS_ENVELOPE.md`](docs/PASS_ENVELOPE.md) for the full PASS/WARN/FAIL envelope table produced by `twin/sweep.mjs` (2160 sweep points across illuminant, brightness, gain, ISP tuning, and temperature).
 
-## Agent Triage Skill
+## Deployment
 
-See [`.agent/skills/serdes-triage/SKILL.md`](.agent/skills/serdes-triage/SKILL.md) for the deterministic-first diagnostic protocol across SerDes/CSI-2/I2C bring-up, Linux V4L2/DMA-BUF/Perfetto/FTrace profiling, ISP IQ gates, and structured Supplier Escalation Briefs.
+- **GitHub Pages** deploys `web/dist` through the existing workflow. Check the Vite `base` setting, the Worker URL variable `VITE_WORKER_API_URL`, and CORS origins for the Pages URL.
+- **Cloudflare Worker** deploys through the existing workflow when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets are set.
+- Do not push to main, open pull requests, or deploy without explicit approval. Work on a branch.
+
+## Docs for Everyone
+
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — system architecture diagram and design principles.
+- [`docs/CAMERA_TWIN.md`](docs/CAMERA_TWIN.md) — Camera Twin documentation.
+- [`docs/PASS_ENVELOPE.md`](docs/PASS_ENVELOPE.md) — PASS/WARN/FAIL envelope table.
+- Supplier onboarding checklist, code-review guidelines, and interview map are under `docs/`, linked from this README.

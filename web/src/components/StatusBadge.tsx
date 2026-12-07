@@ -8,9 +8,10 @@ import type {
 } from '../types/diagnostics';
 
 export const StatusBadge: React.FC<{
-  status: VerdictStatus;
+  status: VerdictStatus | 'OK';
   size?: 'sm' | 'md';
 }> = ({ status, size = 'sm' }) => {
+  const verdict = status === 'OK' ? 'PASS' : status;
   const styles: Record<VerdictStatus, string> = {
     PASS: 'pill-ok',
     WARN: 'pill-warn',
@@ -21,15 +22,15 @@ export const StatusBadge: React.FC<{
     WARN: AlertTriangle,
     FAIL: XCircle,
   };
-  const Icon = Icons[status];
+  const Icon = Icons[verdict];
   const pad = size === 'md' ? 'px-2.5 py-1 text-xs' : 'px-2 py-0.5 text-[11px]';
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded font-mono-tabular font-semibold tracking-wider uppercase ${pad} ${styles[status]}`}
+      className={`inline-flex items-center gap-1.5 rounded font-mono-tabular font-semibold tracking-wider uppercase ${pad} ${styles[verdict]}`}
     >
       <Icon className={size === 'md' ? 'h-3.5 w-3.5' : 'h-3 w-3'} />
-      {status}
+      {verdict}
     </span>
   );
 };

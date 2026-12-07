@@ -1,262 +1,72 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 import {
   Activity,
-  Cloud,
-  LayoutGrid,
-  Loader2,
-  Moon,
-  SlidersHorizontal,
-  Sun,
+  BookOpen,
+  Layers,
   Zap,
+  Camera,
+  Link,
+  Settings,
+  Cpu,
+  Film,
 } from 'lucide-react';
-import {
-  checkWorkerHealth,
-  fetchCatalog,
-  fetchScenarios,
-  persistWorkerUrl,
-  resolveInitialWorkerUrl,
-  streamAnalyze,
-} from './api/workerClient';
-import { FleetMatrixView } from './components/FleetMatrixView';
-import { HardwareSwapperView } from './components/HardwareSwapperView';
-import { JsonCustomizerDrawer } from './components/JsonCustomizerDrawer';
-import { LiveCheckView } from './components/LiveCheckView';
-import { WorkerSettingsModal } from './components/WorkerSettingsModal';
-import type {
-  AnalyzeResponsePayload,
-  HardwareCatalogPayload,
-  IqReport,
-  IspParamsBundle,
-  LinuxTraceLog,
-  ScenarioCatalogSummary,
-  ScenarioId,
-  SerdesConfig,
-  SerdesReport,
-  TraceReport,
-  WorkerHealthResponse,
-} from './types/diagnostics';
+import { PipelineWizard } from './components/PipelineWizard';
+import { SimulateView } from './components/SimulateView';
+import { ResultsView } from './components/ResultsView';
+import { DocsView } from './components/DocsView';
+import type { TwinResult } from './api/twinClient';
 
-type AppView = 'live' | 'swap' | 'matrix';
-type ThemeMode = 'hybrid' | 'dark';
+type StudioView = 'pipeline' | 'simulate' | 'results' | 'docs';
 
 export function App() {
-  const [theme, setTheme] = useState<ThemeMode>(() => {
-    try {
-      const saved = localStorage.getItem('serdeslens.theme');
-      return saved === 'dark' ? 'dark' : 'hybrid';
-    } catch {
-      return 'hybrid';
-    }
-  });
+  const [view, setView] = useState<StudioView>('pipeline');
+  const [twinResult, setTwinResult] = useState<TwinResult | null>(null);
 
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    try {
-      localStorage.setItem('serdeslens.theme', theme);
-    } catch {
-      // Ignore storage failures
-    }
-  }, [theme]);
-
-  const [view, setView] = useState<AppView>('live');
-  const [workerUrl, setWorkerUrl] = useState<string>(() => resolveInitialWorkerUrl());
-  const [connectingWorker, setConnectingWorker] = useState<boolean>(() => Boolean(workerUrl));
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const [inlineUrlDraft, setInlineUrlDraft] = useState(workerUrl);
-
-  const [health, setHealth] = useState<WorkerHealthResponse | null>(null);
-  const [connectionError, setConnectionError] = useState<string | null>(null);
-  const [scenarios, setScenarios] = useState<ScenarioCatalogSummary[]>([]);
-  const [catalog, setCatalog] = useState<HardwareCatalogPayload | null>(null);
-
-  const [scenarioId, setScenarioId] = useState<ScenarioId>('scenario_1_gmsl_crc_drop');
-  const [customOverride, setCustomOverride] = useState<{
-    serdes: SerdesConfig;
-    trace: LinuxTraceLog;
-    isp: IspParamsBundle;
-  } | null>(null);
-  const [drawerOpen, setDrawerOpen] = useState(false);
-
-  const [streaming, setStreaming] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [progressLabel, setProgressLabel] = useState('Waiting for Cloudflare Worker...');
-  const [edgeColo, setEdgeColo] = useState<string | null>(null);
-  const [serdesReport, setSerdesReport] = useState<SerdesReport | null>(null);
-  const [traceReport, setTraceReport] = useState<TraceReport | null>(null);
-  const [iqReport, setIqReport] = useState<IqReport | null>(null);
-  const [analysisResult, setAnalysisResult] = useState<AnalyzeResponsePayload | null>(null);
-  const [streamError, setStreamError] = useState<string | null>(null);
-
-  const abortRef = useRef<AbortController | null>(null);
-  const connectSeqRef = useRef(0);
-
-  const runLiveStream = useCallback(
-    async (
-      targetUrl: string,
-      targetScenarioId: ScenarioId,
-      override?: { serdes: SerdesConfig; trace: LinuxTraceLog; isp: IspParamsBundle } | null
-    ) => {
-      if (!targetUrl) return;
-      abortRef.current?.abort();
-      const controller = new AbortController();
-      abortRef.current = controller;
-
-      setStreaming(true);
-      setProgress(5);
-      setProgressLabel('Connecting to Cloudflare Worker edge...');
-      setStreamError(null);
-      setSerdesReport(null);
-      setTraceReport(null);
-      setIqReport(null);
-      setAnalysisResult(null);
-
-      try {
-        await streamAnalyze(
-          targetUrl,
-          override
-            ? {
-                scenarioId: targetScenarioId,
-                serdes: override.serdes,
-                trace: override.trace,
-                isp: override.isp,
-              }
-            : { scenarioId: targetScenarioId },
-          (evt) => {
-            if (evt.step === 'init') {
-              setProgress(evt.progress);
-              setProgressLabel(evt.label);
-              setEdgeColo(evt.edgeColo);
-            } else if (evt.step === 'serdes') {
-              setProgress(evt.progress);
-              setProgressLabel(evt.label);
-              setSerdesReport(evt.serdesReport);
-            } else if (evt.step === 'trace') {
-              setProgress(evt.progress);
-              setProgressLabel(evt.label);
-              setTraceReport(evt.traceReport);
-            } else if (evt.step === 'iq') {
-              setProgress(evt.progress);
-              setProgressLabel(evt.label);
-              setIqReport(evt.iqReport);
-            } else if (evt.step === 'complete') {
-              setProgress(100);
-              setProgressLabel(evt.label);
-              setAnalysisResult(evt.result);
-              setEdgeColo(evt.result.edgeColo);
-            } else if (evt.step === 'error') {
-              setStreamError(evt.error);
-            }
-          },
-          controller.signal
-        );
-      } catch (err) {
-        if ((err as Error).name !== 'AbortError') {
-          setStreamError(err instanceof Error ? err.message : 'Live stream interrupted');
-          setProgressLabel('Check interrupted — check Cloudflare Worker connection');
-        }
-      } finally {
-        if (abortRef.current === controller) {
-          setStreaming(false);
-        }
-      }
-    },
-    []
-  );
-
-  const connectWorker = useCallback(
-    async (rawUrl: string) => {
-      const seq = ++connectSeqRef.current;
-      const normalized = persistWorkerUrl(rawUrl);
-      setWorkerUrl(normalized);
-      setInlineUrlDraft(normalized);
-      if (!normalized) {
-        setConnectingWorker(false);
-        setHealth(null);
-        setConnectionError('Enter a Cloudflare Worker URL to run live checks.');
-        return;
-      }
-
-      setConnectingWorker(true);
-      try {
-        setConnectionError(null);
-        const [h, scList, cat] = await Promise.all([
-          checkWorkerHealth(normalized),
-          fetchScenarios(normalized),
-          fetchCatalog(normalized),
-        ]);
-        if (seq !== connectSeqRef.current) return;
-        setHealth(h);
-        setScenarios(scList);
-        setCatalog(cat);
-        setEdgeColo(h.edgeColo);
-        void runLiveStream(normalized, scenarioId, customOverride);
-      } catch (err) {
-        if (seq !== connectSeqRef.current) return;
-        setHealth(null);
-        setConnectionError(
-          err instanceof Error ? err.message : 'Unable to reach Cloudflare Worker.'
-        );
-      } finally {
-        if (seq === connectSeqRef.current) {
-          setConnectingWorker(false);
-        }
-      }
-    },
-    [scenarioId, customOverride, runLiveStream]
-  );
-
-  useEffect(() => {
-    if (workerUrl) {
-      void connectWorker(workerUrl);
-    }
-    return () => abortRef.current?.abort();
-    // Initial mount bootstrap only
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  const handleAnalyse = useCallback((result: TwinResult) => {
+    setTwinResult(result);
+    setView('results');
+  }, []);
+  const handleResultChange = useCallback((result: TwinResult | null) => {
+    setTwinResult(result);
   }, []);
 
-  const handleSelectScenario = (nextId: ScenarioId) => {
-    setScenarioId(nextId);
-    setCustomOverride(null);
-    setView('live');
-    void runLiveStream(workerUrl, nextId, null);
-  };
+  const navItems: { id: StudioView; label: string; icon: React.ElementType }[] = [
+    { id: 'pipeline', label: 'Pipeline', icon: Film },
+    { id: 'simulate', label: 'Simulate', icon: Zap },
+    { id: 'results', label: 'Results', icon: Activity },
+    { id: 'docs', label: 'Docs', icon: BookOpen },
+  ];
 
-  const activeConfigs = customOverride ?? analysisResult?.configs;
-  const activeScenarioSummary = scenarios.find((s) => s.id === scenarioId);
+  const PIPELINE_STAGES: { id: string; label: string; icon: React.ElementType; desc: string }[] = [
+    { id: 'lens', label: 'Lens', icon: Camera, desc: 'Optics & Focus' },
+    { id: 'imager', label: 'Image Sensor', icon: Zap, desc: 'Photon to Electron' },
+    { id: 'serializer', label: 'Serializer', icon: Layers, desc: 'Parallel to Serial' },
+    { id: 'link', label: 'SerDes Link', icon: Link, desc: 'GMSL / FPD-Link / ASA-ML' },
+    { id: 'deserializer', label: 'Deserializer', icon: Layers, desc: 'Serial to Parallel' },
+    { id: 'soc_capture', label: 'SoC CSI-2', icon: Cpu, desc: 'MIPI CSI-2 Receiver' },
+    { id: 'isp', label: 'ISP Pipeline', icon: Settings, desc: 'Image Processing' },
+  ];
 
   return (
     <div className="surface-canvas min-h-screen">
-      {/* Dark Header Anchor */}
-      <header className="sticky top-0 z-30 border-b border-slate-800 bg-slate-900 text-slate-100 shadow-sm">
+      <header className="sticky top-0 z-30 border-b border-border-muted bg-surface/95 backdrop-blur text-primary shadow-sm">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/20 text-sky-400">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600">
               <Activity className="h-5 w-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-sm font-bold tracking-tight text-white sm:text-base">
-                  SerDesLens
-                </h1>
-                <span className="rounded-full border border-sky-500/30 bg-sky-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-sky-300">
-                  Edge Diagnostics
-                </span>
-              </div>
-              <p className="text-[11px] text-slate-400">
-                Automotive Camera Bring-Up · Live SSE Streaming via Cloudflare Workers
+              <h1 className="text-sm font-bold tracking-tight text-primary sm:text-base">
+                SerDesLens
+              </h1>
+              <p className="text-[11px] text-muted">
+                Camera Bring-Up · SerDes · ISP · Diagnostics — Simulated
               </p>
             </div>
           </div>
 
-          {/* 3 Clean Top Navigation Views */}
-          <nav className="flex items-center gap-1 rounded-xl bg-slate-800/90 p-1">
-            {(
-              [
-                { id: 'live', label: 'Live Check', icon: Zap },
-                { id: 'swap', label: 'Hardware Swapper', icon: SlidersHorizontal },
-                { id: 'matrix', label: 'Fleet Matrix', icon: LayoutGrid },
-              ] as const
-            ).map((tab) => {
+          <nav className="flex items-center gap-1 rounded-lg border border-border-muted bg-surface-alt p-1">
+            {navItems.map((tab) => {
               const Icon = tab.icon;
               const active = view === tab.id;
               return (
@@ -264,10 +74,10 @@ export function App() {
                   key={tab.id}
                   type="button"
                   onClick={() => setView(tab.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition ${
                     active
-                      ? 'bg-sky-600 text-white shadow-sm'
-                      : 'text-slate-300 hover:bg-slate-700/70 hover:text-white'
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'text-muted hover:text-primary hover:bg-surface'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -277,197 +87,80 @@ export function App() {
             })}
           </nav>
 
-          {/* Edge Status & Theme Toggle */}
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setSettingsOpen(true)}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
-                health?.ok
-                  ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
-                  : connectingWorker
-                    ? 'border-sky-500/40 bg-sky-500/15 text-sky-200 hover:bg-sky-500/25'
-                    : 'border-amber-500/40 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25'
-              }`}
-            >
-              {connectingWorker && !health?.ok ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              ) : (
-                <Cloud className="h-3.5 w-3.5" />
-              )}
-              {health?.ok
-                ? `Cloudflare Edge · ${health.edgeColo}`
-                : connectingWorker
-                  ? 'Connecting Edge...'
-                  : 'Connect Cloudflare Worker'}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setTheme((t) => (t === 'hybrid' ? 'dark' : 'hybrid'))}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs text-slate-200 transition hover:bg-slate-700"
-              title="Toggle Hybrid Daylight / Dark Bench Theme"
-            >
-              {theme === 'hybrid' ? (
-                <>
-                  <Sun className="h-3.5 w-3.5 text-amber-400" />
-                  <span>Daylight</span>
-                </>
-              ) : (
-                <>
-                  <Moon className="h-3.5 w-3.5 text-sky-400" />
-                  <span>Dark</span>
-                </>
-              )}
-            </button>
+          <div className="text-[10px] text-faint font-mono uppercase tracking-wider">
+            Studio · Single UI
           </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-        {!health?.ok && connectingWorker ? (
-          <section className="surface-card mx-auto max-w-xl rounded-2xl p-8 text-center shadow-sm">
-            <div className="pill-accent mx-auto flex h-12 w-12 items-center justify-center rounded-2xl">
-              <Loader2 className="h-6 w-6 animate-spin" />
-            </div>
-            <h2 className="mt-4 text-lg font-bold text-[var(--text-primary)]">
-              Connecting to Cloudflare Edge...
-            </h2>
-            <p className="mt-2 font-mono text-xs text-[var(--text-secondary)]">
-              {workerUrl}
+        {/* Camera Pipeline Flow Chain */}
+        <section className="mb-6">
+          <div className="flex items-center justify-between mb-2">
+            <h3 className="text-xs font-semibold text-muted uppercase tracking-wider">
+              Camera Pipeline Flow Chain
+            </h3>
+            <p className="text-[10px] text-muted">
+              Light → Lens → Sensor → SerDes → CSI-2 → ISP → Analysis
             </p>
-            <p className="mt-2 text-xs text-[var(--text-muted)]">
-              Loading camera bench catalog and hardware combinations from the live Worker API.
-            </p>
-          </section>
-        ) : !health?.ok ? (
-          <section className="surface-card mx-auto max-w-2xl rounded-2xl p-6 text-center shadow-sm">
-            <div className="pill-accent mx-auto flex h-12 w-12 items-center justify-center rounded-2xl">
-              <Cloud className="h-6 w-6" />
-            </div>
-            <h2 className="mt-4 text-lg font-bold text-[var(--text-primary)]">
-              Connect Your Cloudflare Worker Backend
-            </h2>
-            <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-              GitHub Pages now hosts a thin, fast UI without bundling large telemetry datasets or diagnostic engines. Point this UI to your local dev Worker (<code>http://127.0.0.1:8787</code>) or your deployed <code>workers.dev</code> URL to stream live results.
-            </p>
-
-            {connectionError && (
-              <div className="mt-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs text-amber-600 dark:text-amber-300">
-                {connectionError}
+          </div>
+          <div className="flex items-center gap-1 overflow-x-auto pb-4">
+            {PIPELINE_STAGES.map((stage, i) => (
+              <div
+                key={stage.id}
+                className={`flex flex-col items-center gap-1.5 ${
+                  i < PIPELINE_STAGES.length - 1 ? 'flex-shrink-0' : ''
+                }`}
+              >
+                <div className={`flex items-center justify-center w-10 h-10 rounded-full border ${
+                  view === 'simulate'
+                    ? 'border-blue-500 bg-blue-500/10 text-blue-600'
+                    : 'border-border-muted bg-surface text-muted'
+                }`}>
+                  <stage.icon className="h-4 w-4" />
+                </div>
+                <span className="text-[10px] font-mono font-medium text-muted">
+                  {stage.label}
+                </span>
+                <span className="text-[9px] text-faint font-mono">
+                  {stage.desc}
+                </span>
+                {i < PIPELINE_STAGES.length - 1 && (
+                  <div className="w-3 h-0.5 bg-border-muted mx-1 mt-4" />
+                )}
               </div>
-            )}
+            ))}
+          </div>
+        </section>
 
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                void connectWorker(inlineUrlDraft);
-              }}
-              className="mt-5 flex flex-col gap-2 sm:flex-row"
-            >
-              <input
-                type="url"
-                value={inlineUrlDraft}
-                onChange={(e) => setInlineUrlDraft(e.target.value)}
-                placeholder="https://serdes-isp-api.<your-subdomain>.workers.dev"
-                className="theme-input flex-1 rounded-xl px-3.5 py-2.5 font-mono text-xs"
-                required
-              />
-              <button
-                type="submit"
-                className="rounded-xl bg-sky-600 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-sky-700"
-              >
-                Connect Edge API
-              </button>
-            </form>
-
-            <div className="mt-4 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setSettingsOpen(true)}
-                className="text-xs font-medium text-sky-500 hover:underline"
-              >
-                View Worker Setup & Deploy Commands
-              </button>
-            </div>
-          </section>
-        ) : (
-          <>
-            {view === 'live' && (
-              <LiveCheckView
-                workerUrl={workerUrl}
-                scenarios={scenarios}
-                activeScenarioId={scenarioId}
-                onSelectScenario={handleSelectScenario}
-                onRunCheck={(override) =>
-                  void runLiveStream(workerUrl, scenarioId, override ?? customOverride)
-                }
-                onOpenJsonDrawer={() => setDrawerOpen(true)}
-                onOpenSwapper={(id) => {
-                  setScenarioId(id);
-                  setView('swap');
-                }}
-                isCustomized={Boolean(customOverride)}
-                streaming={streaming}
-                progress={progress}
-                progressLabel={progressLabel}
-                edgeColo={edgeColo}
-                serdesReport={serdesReport}
-                traceReport={traceReport}
-                iqReport={iqReport}
-                analysisResult={analysisResult}
-                streamError={streamError}
-              />
-            )}
-
-            {view === 'swap' && (
-              <HardwareSwapperView
-                workerUrl={workerUrl}
-                scenarios={scenarios}
-                catalog={catalog}
-                initialScenarioId={scenarioId}
-                onInspectScenario={handleSelectScenario}
-              />
-            )}
-
-            {view === 'matrix' && (
-              <FleetMatrixView
-                workerUrl={workerUrl}
-                onInspectScenario={handleSelectScenario}
-              />
-            )}
-          </>
-        )}
+        <div hidden={view !== 'pipeline'}>
+          <PipelineWizard activeResult={twinResult} onAnalyse={handleAnalyse} />
+        </div>
+        <div hidden={view !== 'simulate'}>
+          <SimulateView
+            activeResult={twinResult}
+            onAnalyse={handleAnalyse}
+            onResultChange={handleResultChange}
+          />
+        </div>
+        <div hidden={view !== 'results'}>
+          <ResultsView result={twinResult} onResultChange={handleResultChange} />
+        </div>
+        <div hidden={view !== 'docs'}>
+          <DocsView />
+        </div>
       </main>
 
-      <WorkerSettingsModal
-        open={settingsOpen}
-        onClose={() => setSettingsOpen(false)}
-        workerUrl={workerUrl}
-        health={health}
-        error={connectionError}
-        onSaveUrl={connectWorker}
-      />
-
-      {activeConfigs && (
-        <JsonCustomizerDrawer
-          open={drawerOpen}
-          onClose={() => setDrawerOpen(false)}
-          scenarioLabel={activeScenarioSummary?.label ?? scenarioId}
-          isCustomized={Boolean(customOverride)}
-          serdes={activeConfigs.serdes}
-          trace={activeConfigs.trace}
-          isp={activeConfigs.isp}
-          onApply={(next) => {
-            setCustomOverride(next);
-            void runLiveStream(workerUrl, scenarioId, next);
-          }}
-          onReset={() => {
-            setCustomOverride(null);
-            void runLiveStream(workerUrl, scenarioId, null);
-          }}
-        />
-      )}
+      <footer className="border-t border-border-muted bg-surface px-4 py-4 text-[10px] text-muted">
+        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <span>
+            All Twin data is simulation output. Not real hardware measurement.
+          </span>
+          <span className="flex items-center gap-1">
+            <Layers className="h-3 w-3" /> One source · one contract · one UI
+          </span>
+        </div>
+      </footer>
     </div>
   );
 }

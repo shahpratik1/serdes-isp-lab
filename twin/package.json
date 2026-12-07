@@ -1,0 +1,24 @@
+{
+  "name": "@serdeslens/twin",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SerDesLens Twin — single typed simulation source for virtual camera ECU telemetry",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^2.0.0"
+  }
+}

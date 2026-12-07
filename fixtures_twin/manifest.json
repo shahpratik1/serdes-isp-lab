@@ -1,0 +1,38 @@
+[
+  {
+    "id": "twin_1_healthy_gmsl2",
+    "title": "Healthy GMSL2 baseline",
+    "expected_overall": "PASS",
+    "expected_primary_domain": "none"
+  },
+  {
+    "id": "twin_2_emc_burst_gmsl2",
+    "title": "EMC burst and link lock loss",
+    "expected_overall": "FAIL",
+    "expected_primary_domain": "media_trace"
+  },
+  {
+    "id": "twin_3_overtemp_fpdlink4",
+    "title": "Thermal soak on FPD-Link IV",
+    "expected_overall": "FAIL",
+    "expected_primary_domain": "serdes"
+  },
+  {
+    "id": "twin_4_dma_starvation",
+    "title": "V4L2 consumer stall and IRQ storm",
+    "expected_overall": "FAIL",
+    "expected_primary_domain": "media_trace"
+  },
+  {
+    "id": "twin_5_untuned_isp_tungsten",
+    "title": "Untuned ISP under tungsten light",
+    "expected_overall": "FAIL",
+    "expected_primary_domain": "isp_iq"
+  },
+  {
+    "id": "twin_6_lowlight_highgain",
+    "title": "Night scene with high analogue gain",
+    "expected_overall": "FAIL",
+    "expected_primary_domain": "isp_iq"
+  }
+]
