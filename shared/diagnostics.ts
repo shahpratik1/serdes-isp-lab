@@ -775,3 +775,15 @@ export interface WorkerHealthResponse {
   scenarioCount: number;
   timestamp: string;
 }
+
+/**
+ * Twin metadata attached to every exported Twin bundle, Markdown brief,
+ * and Perfetto trace. Marks all Twin output as simulated.
+ */
+export interface TwinMetadata {
+  simulated: boolean;
+  source: string;
+  generated_at: string;
+  preset?: string;
+  run_id?: string;
+}

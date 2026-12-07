@@ -1,0 +1,6268 @@
+[
+  {
+    "cat": "twin.metadata",
+    "name": "simulation_notice",
+    "ph": "i",
+    "ts": 0,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "notice": "SIMULATED DATA — All values below are output from the SerDesLens Twin virtual camera ECU simulator. No measurements come from real hardware or any employer.",
+      "scenario_id": "fault_vc_collision (D65, gain 1x, 55C)",
+      "simulated": true,
+      "source": "SerDesLens Twin (virtual camera ECU)",
+      "generated_at": "2026-12-04T17:45:53.551Z"
+    }
+  },
+  {
+    "cat": "twin",
+    "name": "process_name",
+    "ph": "M",
+    "ts": 0,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "name": "twin-camera-ecu"
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 0,
+    "dur": 14000,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 0,
+      "dropped": true
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 3000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 5000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 16667,
+    "dur": 14050,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 1,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 17167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.05
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 19667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 21667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 33333,
+    "dur": 14100,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 2,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 33833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.1
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 36333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 38333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 50000,
+    "dur": 14150,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 3,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 50500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.15
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 53000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 55000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 66667,
+    "dur": 14190,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 4,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 67167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.19
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 69667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 71667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 83333,
+    "dur": 14240,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 5,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 83833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.24
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 86333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 88333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 100000,
+    "dur": 14280,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 6,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 100500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.28
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 103000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 105000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 116667,
+    "dur": 14320,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 7,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 117167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.32
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 119667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 121667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 133333,
+    "dur": 14360,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 8,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 133833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.36
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 136333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 138333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 150000,
+    "dur": 14390,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 9,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 150500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.39
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 153000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 155000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 166667,
+    "dur": 14420,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 10,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 167167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.42
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 169667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 171667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 183333,
+    "dur": 14450,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 11,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 183833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.45
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 186333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 188333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 200000,
+    "dur": 14470,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 12,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 200500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.47
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 203000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 205000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 216667,
+    "dur": 14480,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 13,
+      "dropped": true
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 217167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.48
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 219667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 221667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 233333,
+    "dur": 14490,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 14,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 233833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.49
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 236333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 238333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 250000,
+    "dur": 14500,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 15,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 250500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.5
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 253000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 255000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 266667,
+    "dur": 14500,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 16,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 267167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.5
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 269667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 271667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 283333,
+    "dur": 14500,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 17,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 283833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.5
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 286333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 288333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 300000,
+    "dur": 14490,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 18,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 300500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.49
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 303000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 305000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 316667,
+    "dur": 14470,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 19,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 317167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.47
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 319667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 321667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 333333,
+    "dur": 14450,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 20,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 333833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.45
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 336333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 338333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 350000,
+    "dur": 14430,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 21,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 350500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.43
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 353000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 355000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 366667,
+    "dur": 14400,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 22,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 367167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.4
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 369667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 371667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 383333,
+    "dur": 14370,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 23,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 383833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.37
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 386333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 388333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 400000,
+    "dur": 14340,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 24,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 400500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.34
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 403000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 405000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 416667,
+    "dur": 14300,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 25,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 417167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.3
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 419667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 421667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 433333,
+    "dur": 14260,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 26,
+      "dropped": true
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 433833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.26
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 436333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 438333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 450000,
+    "dur": 14210,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 27,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 450500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.21
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 453000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 455000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 466667,
+    "dur": 14170,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 28,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 467167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.17
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 469667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 471667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 483333,
+    "dur": 14120,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 29,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 483833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.12
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 486333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 488333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 500000,
+    "dur": 14070,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 30,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 500500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.07
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 503000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 505000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 516667,
+    "dur": 14020,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 31,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 517167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.02
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 519667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 521667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 533333,
+    "dur": 13970,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 32,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 533833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.97
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 536333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 538333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 550000,
+    "dur": 13920,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 33,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 550500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.92
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 553000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 555000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 566667,
+    "dur": 13870,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 34,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 567167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.87
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 569667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 571667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 583333,
+    "dur": 13820,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 35,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 583833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.82
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 586333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 588333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 600000,
+    "dur": 13780,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 36,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 600500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.78
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 603000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 605000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 616667,
+    "dur": 13740,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 37,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 617167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.74
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 619667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 621667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 633333,
+    "dur": 13690,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 38,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 633833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.69
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 636333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 638333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 650000,
+    "dur": 13660,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 39,
+      "dropped": true
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 650500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.66
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 653000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 655000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 666667,
+    "dur": 13620,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 40,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 667167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.62
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 669667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 671667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 683333,
+    "dur": 13590,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 41,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 683833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.59
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 686333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 688333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 700000,
+    "dur": 13560,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 42,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 700500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.56
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 703000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 705000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 716667,
+    "dur": 13540,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 43,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 717167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.54
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 719667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 721667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 733333,
+    "dur": 13520,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 44,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 733833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.52
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 736333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 738333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 750000,
+    "dur": 13510,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 45,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 750500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.51
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 753000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 755000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 766667,
+    "dur": 13500,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 46,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 767167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.5
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 769667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 771667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 783333,
+    "dur": 13500,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 47,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 783833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.5
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 786333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 788333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 800000,
+    "dur": 13500,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 48,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 800500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.5
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 803000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 805000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 816667,
+    "dur": 13510,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 49,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 817167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.51
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 819667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 821667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 833333,
+    "dur": 13520,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 50,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 833833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.52
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 836333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 838333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 850000,
+    "dur": 13540,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 51,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 850500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.54
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 853000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 855000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 866667,
+    "dur": 13560,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 52,
+      "dropped": true
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 867167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.56
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 869667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 871667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 883333,
+    "dur": 13580,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 53,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 883833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.58
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 886333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 888333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 900000,
+    "dur": 13610,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 54,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 900500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.61
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 903000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 905000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 916667,
+    "dur": 13650,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 55,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 917167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.65
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 919667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 921667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 933333,
+    "dur": 13680,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 56,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 933833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.68
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 936333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 938333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 950000,
+    "dur": 13720,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 57,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 950500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.72
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 953000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 955000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 966667,
+    "dur": 13770,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 58,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 967167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.77
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 969667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 971667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 983333,
+    "dur": 13810,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 59,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 983833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.81
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 986333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 988333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1000000,
+    "dur": 13860,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 60,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1000500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.86
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1003000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1005000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1016667,
+    "dur": 13910,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 61,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1017167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.91
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1019667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1021667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1033333,
+    "dur": 13960,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 62,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1033833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.96
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1036333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1038333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1050000,
+    "dur": 14010,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 63,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1050500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.01
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1053000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1055000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1066667,
+    "dur": 14060,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 64,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1067167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.06
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1069667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1071667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1083333,
+    "dur": 14110,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 65,
+      "dropped": true
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1083833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.11
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1086333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1088333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1100000,
+    "dur": 14160,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 66,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1100500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.16
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1103000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1105000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1116667,
+    "dur": 14200,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 67,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1117167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.2
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1119667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1121667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1133333,
+    "dur": 14250,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 68,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1133833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.25
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1136333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1138333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1150000,
+    "dur": 14290,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 69,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1150500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.29
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1153000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1155000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1166667,
+    "dur": 14330,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 70,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1167167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.33
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1169667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1171667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1183333,
+    "dur": 14360,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 71,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1183833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.36
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1186333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1188333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1200000,
+    "dur": 14400,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 72,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1200500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.4
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1203000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1205000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1216667,
+    "dur": 14430,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 73,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1217167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.43
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1219667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1221667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1233333,
+    "dur": 14450,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 74,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1233833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.45
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1236333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1238333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1250000,
+    "dur": 14470,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 75,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1250500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.47
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1253000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1255000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1266667,
+    "dur": 14480,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 76,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1267167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.48
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1269667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1271667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1283333,
+    "dur": 14490,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 77,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1283833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.49
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1286333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1288333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1300000,
+    "dur": 14500,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 78,
+      "dropped": true
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1300500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.5
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1303000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1305000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1316667,
+    "dur": 14500,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 79,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1317167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.5
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1319667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1321667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1333333,
+    "dur": 14490,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 80,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1333833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.49
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1336333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1338333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1350000,
+    "dur": 14480,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 81,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1350500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.48
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1353000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1355000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1366667,
+    "dur": 14470,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 82,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1367167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.47
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1369667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1371667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1383333,
+    "dur": 14450,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 83,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1383833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.45
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1386333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1388333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1400000,
+    "dur": 14430,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 84,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1400500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.43
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1403000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1405000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1416667,
+    "dur": 14400,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 85,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1417167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.4
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1419667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1421667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1433333,
+    "dur": 14370,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 86,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1433833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.37
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1436333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1438333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1450000,
+    "dur": 14330,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 87,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1450500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.33
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1453000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1455000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1466667,
+    "dur": 14290,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 88,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1467167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.29
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1469667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1471667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1483333,
+    "dur": 14250,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 89,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1483833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.25
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1486333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1488333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1500000,
+    "dur": 14210,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 90,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1500500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.21
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1503000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1505000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1516667,
+    "dur": 14160,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 91,
+      "dropped": true
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1517167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.16
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1519667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1521667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1533333,
+    "dur": 14110,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 92,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1533833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.11
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1536333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1538333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1550000,
+    "dur": 14060,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 93,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1550500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.06
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1553000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1555000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1566667,
+    "dur": 14010,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 94,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1567167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 14.01
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1569667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1571667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1583333,
+    "dur": 13960,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 95,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1583833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.96
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1586333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1588333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1600000,
+    "dur": 13910,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 96,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1600500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.91
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1603000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1605000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1616667,
+    "dur": 13860,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 97,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1617167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.86
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1619667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1621667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1633333,
+    "dur": 13820,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 98,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1633833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.82
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1636333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1638333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1650000,
+    "dur": 13770,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 99,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1650500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.77
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1653000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1655000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1666667,
+    "dur": 13730,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 100,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1667167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.73
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1669667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1671667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1683333,
+    "dur": 13690,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 101,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1683833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.69
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1686333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1688333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1700000,
+    "dur": 13650,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 102,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1700500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.65
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1703000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1705000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1716667,
+    "dur": 13620,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 103,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1717167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.62
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1719667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1721667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1733333,
+    "dur": 13590,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 104,
+      "dropped": true
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1733833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.59
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1736333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1738333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1750000,
+    "dur": 13560,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 105,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1750500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.56
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1753000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1755000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1766667,
+    "dur": 13540,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 106,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1767167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.54
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1769667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1771667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1783333,
+    "dur": 13520,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 107,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1783833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.52
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1786333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1788333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1800000,
+    "dur": 13510,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 108,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1800500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.51
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1803000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1805000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1816667,
+    "dur": 13500,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 109,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1817167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.5
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1819667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1821667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1833333,
+    "dur": 13500,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 110,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1833833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.5
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1836333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1838333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1850000,
+    "dur": 13500,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 111,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1850500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.5
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1853000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1855000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1866667,
+    "dur": 13510,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 112,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1867167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.51
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1869667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1871667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1883333,
+    "dur": 13520,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 113,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1883833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.52
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1886333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1888333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1900000,
+    "dur": 13540,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 114,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1900500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.54
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1903000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1905000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1916667,
+    "dur": 13560,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 115,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1917167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.56
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1919667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1921667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1933333,
+    "dur": 13590,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 116,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1933833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.59
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1936333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1938333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1950000,
+    "dur": 13620,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 117,
+      "dropped": true
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1950500,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.62
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1953000,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1955000,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1966667,
+    "dur": 13650,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 118,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1967167,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.65
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1969667,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1971667,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  },
+  {
+    "cat": "sensor",
+    "name": "frame_capture",
+    "ph": "X",
+    "ts": 1983333,
+    "dur": 13690,
+    "pid": 1001,
+    "tid": 1002,
+    "args": {
+      "frame_id": 119,
+      "dropped": false
+    }
+  },
+  {
+    "cat": "isp",
+    "name": "isp_pipeline",
+    "ph": "X",
+    "ts": 1983833,
+    "dur": 4000,
+    "pid": 1001,
+    "tid": 1005,
+    "args": {
+      "payload_bytes": 2194387,
+      "latency_ms": 13.69
+    }
+  },
+  {
+    "cat": "serdes",
+    "name": "link_transfer",
+    "ph": "X",
+    "ts": 1986333,
+    "dur": 2000,
+    "pid": 1001,
+    "tid": 1003,
+    "args": {
+      "crc_errors": 0,
+      "ecc_errors": 0,
+      "bandwidth_mbps": 1053.3
+    }
+  },
+  {
+    "cat": "v4l2",
+    "name": "vb2_dqbuf",
+    "ph": "X",
+    "ts": 1988333,
+    "dur": 1500,
+    "pid": 1001,
+    "tid": 1004,
+    "args": {
+      "dmabuf_free_count": 3
+    }
+  }
+]

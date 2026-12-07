@@ -42,6 +42,25 @@ jobs:
             python3 -m serdes_isp.cli analyze --bundle "$bundle" --format both --output-dir /tmp/serdes-ci-out
           done
 
+      - name: Install Twin dependencies and run Twin tests
+        run: |
+          cd twin
+          npm ci
+          npm test
+
+      - name: Run Twin sweep script and verify PASS envelope
+        run: |
+          cd twin
+          node sweep.mjs
+          test -f ../docs/PASS_ENVELOPE.md
+          test -f sweep_results.csv
+        run: |
+          python3 -m serdes_isp.cli analyze-all --fixtures-dir fixtures --format both --output-dir /tmp/serdes-ci-out
+          python3 -m serdes_isp.cli matrix --bundle fixtures/scenario_1_gmsl_crc_drop --format json > /tmp/serdes-ci-out/matrix.json
+          for bundle in fixtures/scenario_*; do
+            python3 -m serdes_isp.cli analyze --bundle "$bundle" --format both --output-dir /tmp/serdes-ci-out
+          done
+
       - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
