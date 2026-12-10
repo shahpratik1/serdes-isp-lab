@@ -5,7 +5,7 @@ import type {
   IspParamDiff,
   IspParamsBundle,
   VerdictStatus,
-} from '../../../shared/diagnostics';
+} from '../diagnostics';
 
 const OWNER_ISP = 'ISP Tuning & Imaging Pipeline Team';
 

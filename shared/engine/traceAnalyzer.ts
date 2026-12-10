@@ -4,10 +4,26 @@ import type {
   LinuxTraceLog,
   TraceReport,
   VerdictStatus,
-} from '../../../shared/diagnostics';
+} from '../diagnostics';
 
 const OWNER_KERNEL = 'Embedded Linux BSP / V4L2 Media & RT Kernel Team';
 const OWNER_SERDES = 'SerDes / Physical Link & CSI-2 Receiver Team';
+
+function maxArray(values: number[]): number {
+  let maxVal = -Infinity;
+  for (const v of values) {
+    if (v > maxVal) maxVal = v;
+  }
+  return maxVal;
+}
+
+function minArray(values: number[]): number {
+  let minVal = Infinity;
+  for (const v of values) {
+    if (v < minVal) minVal = v;
+  }
+  return minVal;
+}
 
 function roundNum(val: number, digits = 2): number {
   const factor = 10 ** digits;
@@ -92,7 +108,7 @@ export function analyzeLinuxTrace(trace: LinuxTraceLog): TraceReport {
     .filter((f) => f.dropped !== true && f.vsync_jitter_ms !== undefined)
     .map((f) => Math.abs(f.vsync_jitter_ms));
   const vsyncJitterP95 = roundNum(percentile(validJitters, 95), 2);
-  const vsyncJitterMax = roundNum(validJitters.length > 0 ? Math.max(...validJitters) : 0, 2);
+  const vsyncJitterMax = roundNum(validJitters.length > 0 ? maxArray(validJitters) : 0, 2);
 
   if (vsyncJitterP95 > 3.0 || vsyncJitterMax > 6.0) {
     findings.push({
@@ -129,7 +145,7 @@ export function analyzeLinuxTrace(trace: LinuxTraceLog): TraceReport {
   ];
   const minDmabufFree =
     freeCounts.length > 0
-      ? Math.min(...freeCounts)
+      ? minArray(freeCounts)
       : (trace.min_dmabuf_free_count ?? dmabufRingSize);
   const explicitStarvations = events.filter(
     (e) => e.type?.toLowerCase() === 'dmabuf_starvation'
@@ -178,7 +194,7 @@ export function analyzeLinuxTrace(trace: LinuxTraceLog): TraceReport {
       ? roundNum(validLatencies.reduce((a, b) => a + b, 0) / validLatencies.length, 2)
       : 0;
   const latencyP95 = roundNum(percentile(validLatencies, 95), 2);
-  const latencyMax = roundNum(validLatencies.length > 0 ? Math.max(...validLatencies) : 0, 2);
+  const latencyMax = roundNum(validLatencies.length > 0 ? maxArray(validLatencies) : 0, 2);
   const baselineLatency =
     trace.nominal_latency_ms ?? trace.baseline_latency_ms ?? roundNum(percentile(validLatencies, 50), 2);
   const maxSpike = roundNum(latencyMax - baselineLatency, 2);
@@ -220,8 +236,8 @@ export function analyzeLinuxTrace(trace: LinuxTraceLog): TraceReport {
     ...events.filter((e) => e.sched_latency_ms !== undefined).map((e) => e.sched_latency_ms as number),
     ...frames.filter((f) => f.sched_latency_ms !== undefined).map((f) => f.sched_latency_ms as number),
   ];
-  const maxIrqDelay = roundNum(irqDelays.length > 0 ? Math.max(...irqDelays) : 0, 2);
-  const maxSchedLatency = roundNum(schedLatencies.length > 0 ? Math.max(...schedLatencies) : 0, 2);
+  const maxIrqDelay = roundNum(irqDelays.length > 0 ? maxArray(irqDelays) : 0, 2);
+  const maxSchedLatency = roundNum(schedLatencies.length > 0 ? maxArray(schedLatencies) : 0, 2);
 
   const contendedCpus = Array.from(
     new Set(

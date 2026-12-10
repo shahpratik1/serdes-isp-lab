@@ -11,7 +11,7 @@ import type {
   TraceReport,
   TriageSynthesis,
   VerdictStatus,
-} from '../../../shared/diagnostics';
+} from '../diagnostics';
 
 const DOMAIN_OWNER_MAP: Record<DiagnosticDomain, string> = {
   serdes: 'SerDes / Camera Module Hardware & Link Bring-up Team',

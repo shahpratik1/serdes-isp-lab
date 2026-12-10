@@ -67,6 +67,29 @@ function buildDeterministicExecutiveSummary(
   return `${plainEnglish.statusLabel}: ${plainEnglish.headline} at ${plainEnglish.whereItFailed}. ${plainEnglish.whatHappened} Recommended owner: ${report.triage_synthesis.escalation_owner}.`;
 }
 
+function validateByokEndpointUrl(rawUrl: string): URL | null {
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol !== 'https:') return null;
+    const host = parsed.hostname.toLowerCase();
+    if (
+      host === 'localhost' ||
+      host.endsWith('.local') ||
+      host.endsWith('.internal') ||
+      /^127\.|^10\.|^192\.168\.|^169\.254\.|^0\.|^172\.(1[6-9]|2\d|3[0-1])\./.test(host) ||
+      host === '::1' ||
+      host.startsWith('fe80:') ||
+      host.startsWith('fc') ||
+      host.startsWith('fd')
+    ) {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 export async function generateEdgeAiSummary(params: {
   envAi?: Ai;
   edgeColo: string;
@@ -85,11 +108,23 @@ export async function generateEdgeAiSummary(params: {
 
   // 1. Optional explicit BYOK OpenAI-compatible proxy request
   if (params.byok?.apiKey.trim() && params.byok?.endpointUrl.trim()) {
+    const validatedUrl = validateByokEndpointUrl(params.byok.endpointUrl);
+    if (!validatedUrl) {
+      return {
+        provider: 'deterministic-fallback',
+        model: 'deterministic-v1',
+        executiveSummary,
+        markdown: params.deterministicMarkdown,
+        notice: 'BYOK endpoint must be a public HTTPS URL — used verified deterministic brief instead.',
+        edgeColo: params.edgeColo,
+      };
+    }
+
     const model = params.byok.model.trim() || 'meta/llama-3.3-70b-instruct';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10_000);
     try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 10_000);
-      const response = await fetch(params.byok.endpointUrl.trim(), {
+      const response = await fetch(validatedUrl.toString(), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -113,7 +148,6 @@ export async function generateEdgeAiSummary(params: {
         }),
         signal: controller.signal,
       });
-      clearTimeout(timeout);
       if (response.ok) {
         const data = (await response.json()) as {
           choices?: { message?: { content?: string } }[];
@@ -146,6 +180,8 @@ export async function generateEdgeAiSummary(params: {
         notice: `BYOK call failed (${err instanceof Error ? err.message : 'network error'}) — used verified deterministic brief instead.`,
         edgeColo: params.edgeColo,
       };
+    } finally {
+      clearTimeout(timeout);
     }
   }
 

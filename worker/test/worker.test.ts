@@ -99,7 +99,7 @@ describe('serdes-isp-api Worker endpoints', () => {
       body: JSON.stringify({
         scenarioId: 'scenario_4_fpdlink_vc_bringup',
         imagerId: 'IMX728',
-        serdesPairId: 'GMSL2_96717_96724',
+        serdesPairId: 'MAX96717_GMSL2',
       }),
     });
     expect(swapRes.status).toBe(200);
@@ -108,7 +108,143 @@ describe('serdes-isp-api Worker endpoints', () => {
     const sensorNode = swap.swappedConfigs.serdes.sensor;
     const sensorPart = typeof sensorNode === 'string' ? sensorNode : sensorNode?.part;
     expect(sensorPart).toBe('Sony IMX728');
+    expect(swap.swappedConfigs.serdes.link_protocol).toBe('GMSL2');
     expect(swap.variantMatrix.cells.length).toBeGreaterThan(0);
+  });
+
+  it('saves, lists, validates, and deletes custom presets and benchmark runs', async () => {
+    const createRes = await exports.default.fetch('http://localhost/api/presets', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'Tunnel-Exit Tuned LTM',
+        author: 'Principal Eng',
+        osTarget: 'autosar_adaptive',
+        config: {
+          seed: 42,
+          imager: {
+            imagerId: 'IMX728',
+            sceneId: 'tunnel-exit-hdr',
+            sensorWidth: 3840,
+            sensorHeight: 2160,
+            targetFps: 30,
+            bayerPattern: 'RGGB',
+            rawBitDepth: 12,
+            hdrMode: 'Dual-Gain-LOFIC',
+            dynamicRangeDb: 120,
+            exposureMs: 11.2,
+            analogGainDb: 6,
+            readNoiseE: 2.1,
+            shotNoiseFactor: 1.0,
+          },
+          serdes: {
+            serdesPairId: 'MAX96717_GMSL2',
+            socId: 'ORIN_NVCSI',
+            protocol: 'GMSL2',
+            csiLanes: 4,
+            csiLaneRateMbps: 1500,
+            virtualChannel: 0,
+            capacityMbps: 6000,
+            berExponent: -8,
+            burstErrorRate: 0,
+            packetDropProb: 0,
+            lockLossProb: 0,
+            timingJitterMs: 0.3,
+            dmaQueueDepth: 8,
+            holdLastOnDrop: true,
+            eccCapable: true,
+          },
+          isp: {
+            blcOffset: 0.015,
+            lscStrength: 0.4,
+            awbRGain: 1.15,
+            awbGGain: 1.0,
+            awbBGain: 1.1,
+            demosaicMode: 'edge-aware',
+            ccmSaturation: 1.1,
+            ccmWarmth: 0,
+            denoiseSpatial: 0.25,
+            denoiseTemporal: 0.2,
+            sharpenStrength: 0.6,
+            ltmStrength: 0.72,
+            highlightKnee: 0.75,
+            humanGamma: 2.2,
+            machineHdrPreserve: 0.9,
+            machineGamma: 1.12,
+            machineEdgeBoost: 0.4,
+          },
+        },
+      }),
+    });
+    expect(createRes.status).toBe(201);
+    const created = (await createRes.json()) as {
+      storageMode: string;
+      preset: { id: string; name: string };
+    };
+    expect(created.preset.id).toBe('tunnel-exit-tuned-ltm');
+    expect(['kv', 'ephemeral-isolate']).toContain(created.storageMode);
+
+    const listRes = await exports.default.fetch('http://localhost/api/presets');
+    expect(listRes.status).toBe(200);
+    const listed = (await listRes.json()) as { presets: Array<{ id: string }> };
+    expect(listed.presets.some((p) => p.id === 'tunnel-exit-tuned-ltm')).toBe(true);
+
+    const shareGet = await exports.default.fetch('http://localhost/api/presets/tunnel-exit-tuned-ltm');
+    expect(shareGet.status).toBe(200);
+    expect(shareGet.headers.get('Cross-Origin-Resource-Policy')).toBe('cross-origin');
+    const sharedBody = (await shareGet.json()) as { preset: { id: string } };
+    expect(sharedBody.preset.id).toBe('tunnel-exit-tuned-ltm');
+
+    const delRes = await exports.default.fetch(
+      'http://localhost/api/presets/tunnel-exit-tuned-ltm',
+      { method: 'DELETE' }
+    );
+    expect(delRes.status).toBe(200);
+
+    const shareAfterDelete = await exports.default.fetch('http://localhost/api/presets/tunnel-exit-tuned-ltm');
+    expect(shareAfterDelete.status).toBe(404);
+
+    const badPreset = await exports.default.fetch('http://localhost/api/presets', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Broken Preset' }),
+    });
+    expect(badPreset.status).toBe(400);
+
+    const benchRes = await exports.default.fetch('http://localhost/api/benchmarks', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        presetName: 'Night Rain Benchmark',
+        report: {
+          scenarioId: 'night-rain-high-gain',
+          title: 'Night Rain',
+          passed: true,
+          executedFrames: 16,
+          droppedFrames: 0,
+          dropRatePct: 0,
+          lockLossFrames: 0,
+          totalCrcErrors: 0,
+          totalEccCorrected: 1,
+          maxLatencyMs: 14.2,
+          p95LatencyMs: 13.8,
+          avgEdgeMtf50: 0.28,
+          avgHumanClipPct: 1.1,
+          avgMachineClipPct: 0.3,
+          worstShadowNoiseDb: -40.2,
+          avgBoxStabilityPct: 95.2,
+          avgAwbDeltaE: 1.8,
+          assertions: [],
+          lastTelemetry: {},
+          timestampIso: new Date().toISOString(),
+        },
+      }),
+    });
+    expect(benchRes.status).toBe(201);
+    const benchListRes = await exports.default.fetch('http://localhost/api/benchmarks');
+    expect(benchListRes.status).toBe(200);
+    const benchList = (await benchListRes.json()) as { benchmarks: Array<{ scenarioId: string }> };
+    expect(benchList.benchmarks.some((b) => b.scenarioId === 'night-rain-high-gain')).toBe(true);
   });
 
   it('falls back cleanly on POST /api/ai-summary and rejects malformed payloads with 400', async () => {
@@ -133,5 +269,28 @@ describe('serdes-isp-api Worker endpoints', () => {
       headers: { Origin: 'https://evil-untrusted.example.com' },
     });
     expect(blockedCors.status).toBe(403);
+
+    const blockedPreflight = await exports.default.fetch('http://localhost/api/analyze', {
+      method: 'OPTIONS',
+      headers: { Origin: 'https://evil-untrusted.example.com' },
+    });
+    expect(blockedPreflight.status).toBe(403);
+
+    const protoLookup = await exports.default.fetch('http://localhost/api/scenarios/constructor');
+    expect(protoLookup.status).toBe(404);
+
+    const ssrfBlocked = await exports.default.fetch('http://localhost/api/ai-summary', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        scenarioId: 'scenario_1_gmsl_crc_drop',
+        useWorkersAi: false,
+        byokEndpoint: 'http://127.0.0.1:8787/internal',
+        byokApiKey: 'test-key-ignored',
+      }),
+    });
+    expect(ssrfBlocked.status).toBe(200);
+    const ssrfJson = (await ssrfBlocked.json()) as AiSummaryResponsePayload;
+    expect(ssrfJson.provider).toBe('deterministic-fallback');
   });
 });

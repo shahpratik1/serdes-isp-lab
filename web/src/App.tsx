@@ -2,6 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Activity,
   Cloud,
+  Cpu,
+  FlaskConical,
+  Layers,
   LayoutGrid,
   Loader2,
   Moon,
@@ -9,6 +12,8 @@ import {
   Sun,
   Zap,
 } from 'lucide-react';
+import { createDefaultWorkbenchConfig } from '../../shared/workbench';
+import { getLocalHardwareCatalog } from './api/localDiagnostics';
 import {
   checkWorkerHealth,
   fetchCatalog,
@@ -21,9 +26,13 @@ import { FleetMatrixView } from './components/FleetMatrixView';
 import { HardwareSwapperView } from './components/HardwareSwapperView';
 import { JsonCustomizerDrawer } from './components/JsonCustomizerDrawer';
 import { LiveCheckView } from './components/LiveCheckView';
+import { PlatformMappingView } from './components/PlatformMappingView';
+import { ScenarioRunnerView } from './components/ScenarioRunnerView';
+import { StudioWorkbenchView } from './components/StudioWorkbenchView';
 import { WorkerSettingsModal } from './components/WorkerSettingsModal';
 import type {
   AnalyzeResponsePayload,
+  DualVisionTelemetrySnapshot,
   HardwareCatalogPayload,
   IqReport,
   IspParamsBundle,
@@ -33,10 +42,11 @@ import type {
   SerdesConfig,
   SerdesReport,
   TraceReport,
+  WorkbenchPipelineConfig,
   WorkerHealthResponse,
 } from './types/diagnostics';
 
-type AppView = 'live' | 'swap' | 'matrix';
+type AppView = 'studio' | 'scenarios' | 'platforms' | 'live' | 'swap' | 'matrix';
 type ThemeMode = 'hybrid' | 'dark';
 
 export function App() {
@@ -58,7 +68,11 @@ export function App() {
     }
   }, [theme]);
 
-  const [view, setView] = useState<AppView>('live');
+  const [view, setView] = useState<AppView>('studio');
+  const [workbenchConfig, setWorkbenchConfig] = useState<WorkbenchPipelineConfig>(() =>
+    createDefaultWorkbenchConfig()
+  );
+  const [liveTelemetry, setLiveTelemetry] = useState<DualVisionTelemetrySnapshot | null>(null);
   const [workerUrl, setWorkerUrl] = useState<string>(() => resolveInitialWorkerUrl());
   const [connectingWorker, setConnectingWorker] = useState<boolean>(() => Boolean(workerUrl));
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -67,7 +81,9 @@ export function App() {
   const [health, setHealth] = useState<WorkerHealthResponse | null>(null);
   const [connectionError, setConnectionError] = useState<string | null>(null);
   const [scenarios, setScenarios] = useState<ScenarioCatalogSummary[]>([]);
-  const [catalog, setCatalog] = useState<HardwareCatalogPayload | null>(null);
+  const [catalog, setCatalog] = useState<HardwareCatalogPayload | null>(() =>
+    getLocalHardwareCatalog()
+  );
 
   const [scenarioId, setScenarioId] = useState<ScenarioId>('scenario_1_gmsl_crc_drop');
   const [customOverride, setCustomOverride] = useState<{
@@ -164,12 +180,13 @@ export function App() {
   );
 
   const connectWorker = useCallback(
-    async (rawUrl: string) => {
+    async (rawUrl: string, persistChoice = true) => {
       const seq = ++connectSeqRef.current;
-      const normalized = persistWorkerUrl(rawUrl);
+      const normalized = persistChoice ? persistWorkerUrl(rawUrl) : rawUrl.trim().replace(/\/+$/, '');
       setWorkerUrl(normalized);
       setInlineUrlDraft(normalized);
       if (!normalized) {
+        abortRef.current?.abort();
         setConnectingWorker(false);
         setHealth(null);
         setConnectionError('Enter a Cloudflare Worker URL to run live checks.');
@@ -207,7 +224,7 @@ export function App() {
 
   useEffect(() => {
     if (workerUrl) {
-      void connectWorker(workerUrl);
+      void connectWorker(workerUrl, false);
     }
     return () => abortRef.current?.abort();
     // Initial mount bootstrap only
@@ -248,13 +265,16 @@ export function App() {
             </div>
           </div>
 
-          {/* 3 Clean Top Navigation Views */}
-          <nav className="flex items-center gap-1 rounded-xl bg-slate-800/90 p-1">
+          {/* Top Navigation Views */}
+          <nav className="flex flex-wrap items-center gap-1 rounded-xl bg-slate-800/90 p-1">
             {(
               [
-                { id: 'live', label: 'Live Check', icon: Zap },
-                { id: 'swap', label: 'Hardware Swapper', icon: SlidersHorizontal },
-                { id: 'matrix', label: 'Fleet Matrix', icon: LayoutGrid },
+                { id: 'studio', label: 'Dual-Vision Studio', icon: Cpu },
+                { id: 'scenarios', label: 'Scenario Runner', icon: FlaskConical },
+                { id: 'platforms', label: 'AUTOSAR / Android / QNX', icon: Layers },
+                { id: 'live', label: 'Edge Triage', icon: Zap },
+                { id: 'swap', label: 'Swapper', icon: SlidersHorizontal },
+                { id: 'matrix', label: 'Matrix', icon: LayoutGrid },
               ] as const
             ).map((tab) => {
               const Icon = tab.icon;
@@ -325,7 +345,30 @@ export function App() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-        {!health?.ok && connectingWorker ? (
+        {view === 'studio' && (
+          <StudioWorkbenchView
+            config={workbenchConfig}
+            onChangeConfig={setWorkbenchConfig}
+            onTelemetryUpdate={setLiveTelemetry}
+            workerUrl={workerUrl}
+          />
+        )}
+
+        {view === 'scenarios' && (
+          <ScenarioRunnerView
+            workerUrl={workerUrl}
+            onApplyConfigToStudio={(nextCfg) => {
+              setWorkbenchConfig(nextCfg);
+              setView('studio');
+            }}
+          />
+        )}
+
+        {view === 'platforms' && (
+          <PlatformMappingView config={workbenchConfig} liveTelemetry={liveTelemetry} />
+        )}
+
+        {(view === 'live' || view === 'swap' || view === 'matrix') && !health?.ok && connectingWorker ? (
           <section className="surface-card mx-auto max-w-xl rounded-2xl p-8 text-center shadow-sm">
             <div className="pill-accent mx-auto flex h-12 w-12 items-center justify-center rounded-2xl">
               <Loader2 className="h-6 w-6 animate-spin" />
@@ -340,7 +383,7 @@ export function App() {
               Loading camera bench catalog and hardware combinations from the live Worker API.
             </p>
           </section>
-        ) : !health?.ok ? (
+        ) : (view === 'live' || view === 'swap' || view === 'matrix') && !health?.ok ? (
           <section className="surface-card mx-auto max-w-2xl rounded-2xl p-6 text-center shadow-sm">
             <div className="pill-accent mx-auto flex h-12 w-12 items-center justify-center rounded-2xl">
               <Cloud className="h-6 w-6" />
@@ -349,7 +392,7 @@ export function App() {
               Connect Your Cloudflare Worker Backend
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-              GitHub Pages now hosts a thin, fast UI without bundling large telemetry datasets or diagnostic engines. Point this UI to your local dev Worker (<code>http://127.0.0.1:8787</code>) or your deployed <code>workers.dev</code> URL to stream live results.
+              Dual-Vision Studio, Scenario Runner, and Platform Mapping run offline in Web Workers + WASM. Connect your local Worker (<code>http://127.0.0.1:8787</code>) or deployed <code>workers.dev</code> URL for Edge SSE Triage and Workers AI.
             </p>
 
             {connectionError && (
@@ -391,7 +434,7 @@ export function App() {
               </button>
             </div>
           </section>
-        ) : (
+        ) : (view === 'live' || view === 'swap' || view === 'matrix') ? (
           <>
             {view === 'live' && (
               <LiveCheckView
@@ -437,7 +480,7 @@ export function App() {
               />
             )}
           </>
-        )}
+        ) : null}
       </main>
 
       <WorkerSettingsModal

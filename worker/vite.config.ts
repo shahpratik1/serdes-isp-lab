@@ -1,31 +1,38 @@
 import { cloudflare } from '@cloudflare/vite-plugin';
 import { defineConfig } from 'vite';
+import {
+  COMPATIBILITY_DATE,
+  COMPATIBILITY_FLAGS,
+  DEFAULT_ALLOWED_ORIGINS,
+  OBS_LOGS_SAMPLE_RATE,
+  OBS_TRACES_SAMPLE_RATE,
+  WORKER_NAME,
+} from './src/sharedConfig.ts';
 
 export default defineConfig({
   plugins: [
     cloudflare({
       remoteBindings: false,
       config: {
-        name: 'serdes-isp-api',
+        name: WORKER_NAME,
         main: './src/index.ts',
-        compatibility_date: '2026-11-30',
-        compatibility_flags: ['nodejs_compat'],
+        compatibility_date: COMPATIBILITY_DATE,
+        compatibility_flags: COMPATIBILITY_FLAGS,
         ai: {
           binding: 'AI',
         },
         vars: {
-          ALLOWED_ORIGINS:
-            'https://shahpratik1.github.io,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173',
+          ALLOWED_ORIGINS: DEFAULT_ALLOWED_ORIGINS,
         },
         observability: {
           enabled: true,
           logs: {
             enabled: true,
-            head_sampling_rate: 1,
+            head_sampling_rate: OBS_LOGS_SAMPLE_RATE,
           },
           traces: {
             enabled: true,
-            head_sampling_rate: 0.1,
+            head_sampling_rate: OBS_TRACES_SAMPLE_RATE,
           },
         },
       },

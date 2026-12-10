@@ -4,7 +4,7 @@ import type {
   PipelineStage,
   PlainEnglishDiagnosis,
   StageAttribution,
-} from '../../../shared/diagnostics';
+} from '../diagnostics';
 import { STAGE_ORDER } from './componentMatrix';
 
 function topFindings(report: FullAnalysisReport): DiagnosticFinding[] {

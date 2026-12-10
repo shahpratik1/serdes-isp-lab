@@ -15,6 +15,17 @@ interface MediaTraceProfilerTabProps {
   telemetrySvg: string;
 }
 
+function sanitizeSvgDataUri(rawSvg: string): string | null {
+  const trimmed = rawSvg.trim();
+  if (!trimmed.toLowerCase().includes('<svg')) return null;
+  const cleaned = trimmed
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/javascript\s*:/gi, '');
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(cleaned)}`;
+}
+
 export const MediaTraceProfilerTab: React.FC<MediaTraceProfilerTabProps> = ({
   trace,
   report,
@@ -338,12 +349,22 @@ export const MediaTraceProfilerTab: React.FC<MediaTraceProfilerTabProps> = ({
           </button>
         </div>
 
-        {showRawSvg && (
-          <div
-            className="surface-scope mt-3 overflow-x-auto rounded p-3"
-            dangerouslySetInnerHTML={{ __html: telemetrySvg }}
-          />
-        )}
+        {showRawSvg && (() => {
+          const safeSrc = sanitizeSvgDataUri(telemetrySvg);
+          return (
+            <div className="surface-scope mt-3 overflow-x-auto rounded p-3">
+              {safeSrc ? (
+                <img
+                  src={safeSrc}
+                  alt="Bundled telemetry waveform chart"
+                  className="h-auto max-w-full rounded"
+                />
+              ) : (
+                <p className="text-xs text-amber-500">Invalid or unsafe SVG telemetry asset.</p>
+              )}
+            </div>
+          );
+        })()}
 
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-left text-xs">

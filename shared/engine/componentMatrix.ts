@@ -7,7 +7,7 @@ import type {
   ScenarioBundle,
   SerdesConfig,
   VerdictStatus,
-} from '../../../shared/diagnostics';
+} from '../diagnostics';
 import { evaluateIspIq } from './iqEvaluator';
 import { validateSerdesConfig } from './serdesValidator';
 import { analyzeLinuxTrace } from './traceAnalyzer';
@@ -106,15 +106,24 @@ export const RULE_TO_STAGE: Record<string, PipelineStage> = {
   pipeline_latency_spike_critical: 'soc_capture',
   pipeline_latency_spike_warning: 'soc_capture',
   irq_delay_contention: 'soc_capture',
-  sched_latency_contention: 'soc_capture',
+  scheduler_wakeup_contention: 'soc_capture',
   csi_crc_errors_detected: 'soc_capture',
   csi_ecc_error_burst: 'soc_capture',
   csi_ecc_errors_present: 'soc_capture',
   hdr_highlight_clipping_regression: 'isp',
+  hdr_highlight_clipping_warning: 'isp',
   shadow_noise_floor_regression: 'isp',
+  shadow_noise_floor_warning: 'isp',
   awb_delta_e_regression: 'isp',
+  awb_delta_e_warning: 'isp',
   edge_mtf50_regression: 'isp',
+  edge_mtf50_warning: 'isp',
 };
+
+export const DEFAULT_SWAP_SELECTIONS = {
+  serdesPairId: 'MAX96717_GMSL2',
+  socId: 'ORIN_NVCSI',
+} as const;
 
 export interface ImagerSpec {
   id: string;

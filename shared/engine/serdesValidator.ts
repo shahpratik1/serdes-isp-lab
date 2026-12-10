@@ -8,7 +8,7 @@ import type {
   SerdesLinkSummary,
   SerdesReport,
   VerdictStatus,
-} from '../../../shared/diagnostics';
+} from '../diagnostics';
 
 const PROTOCOL_SPECS: Record<
   string,

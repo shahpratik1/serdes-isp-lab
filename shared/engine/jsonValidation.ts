@@ -1,4 +1,4 @@
-import type { IspParamsBundle, LinuxTraceLog, SerdesConfig } from '../../../shared/diagnostics';
+import type { IspParamsBundle, LinuxTraceLog, SerdesConfig } from '../diagnostics';
 
 export interface ValidationResult<T> {
   ok: boolean;

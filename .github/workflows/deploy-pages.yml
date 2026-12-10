@@ -1,0 +1,145 @@
+name: Deploy GitHub Pages (WASM + Web + Tests)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-python:
+    name: Python Diagnostic Engine & CLI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python diagnostic engine and pytest
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+          pip install -e ./core
+
+      - name: Compile-check Python modules and run pytest
+        run: |
+          python -m compileall -q core/serdes_isp tests
+          pytest -v tests/
+
+      - name: Verify CLI deterministic analysis and matrix outputs
+        run: |
+          mkdir -p "$RUNNER_TEMP/serdes-ci-out"
+          python3 -m serdes_isp.cli analyze-all --fixtures-dir fixtures --format both --output-dir "$RUNNER_TEMP/serdes-ci-out"
+          python3 -m serdes_isp.cli matrix --bundle fixtures/scenario_1_gmsl_crc_drop --format json > "$RUNNER_TEMP/serdes-ci-out/matrix.json"
+
+  build-and-test-wasm:
+    name: Build & Test AssemblyScript WASM Kernels
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install AssemblyScript toolchain, compile WASM, and run ABI tests
+        run: |
+          cd wasm
+          npm ci
+          npm run build
+          npm test
+
+  test-and-build-web:
+    name: Lint, Typecheck, Test & Build Web Workbench (Subpath + Root)
+    needs: build-and-test-wasm
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install WASM toolchain & Web dependencies
+        run: |
+          cd wasm && npm ci
+          cd ../web && npm ci
+
+      - name: Lint, typecheck, and run unit/coverage tests
+        run: |
+          cd web
+          npm run lint
+          npm run typecheck
+          npm run test:coverage
+
+      - name: Verify root build (VITE_BASE_PATH=/)
+        env:
+          VITE_BASE_PATH: /
+          VITE_CF_WORKER_URL: ${{ secrets.VITE_CF_WORKER_URL || vars.VITE_CF_WORKER_URL || (github.repository == 'shahpratik1/serdes-isp-lab' && 'https://serdes-isp-api.11shahpratik.workers.dev' || '') }}
+        run: |
+          cd web
+          npm run build
+          test -f dist/wasm/serdes_pipeline.wasm
+          grep -q 'src="/assets/' dist/index.html
+
+      - name: Build GitHub Pages subpath bundle (VITE_BASE_PATH=/serdes-isp-lab/)
+        env:
+          VITE_BASE_PATH: /serdes-isp-lab/
+          VITE_CF_WORKER_URL: ${{ secrets.VITE_CF_WORKER_URL || vars.VITE_CF_WORKER_URL || (github.repository == 'shahpratik1/serdes-isp-lab' && 'https://serdes-isp-api.11shahpratik.workers.dev' || '') }}
+        run: |
+          cd web
+          npm run build
+          test -f dist/wasm/serdes_pipeline.wasm
+          test -f dist/_headers
+          grep -q '/serdes-isp-lab/assets/' dist/index.html
+          if grep -E 'src="/assets/|href="/assets/' dist/index.html; then
+            echo "ERROR: Hardcoded root /assets/ reference found in subpath dist/index.html"
+            exit 1
+          fi
+          if grep -rn '"/assets/' dist/assets/*.js; then
+            echo "ERROR: Hardcoded root /assets/ string found in subpath JS bundle"
+            exit 1
+          fi
+
+      - name: Upload GitHub Pages artifact
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy-pages:
+    name: Deploy SerDesLens to GitHub Pages
+    needs: [test-python, build-and-test-wasm, test-and-build-web]
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

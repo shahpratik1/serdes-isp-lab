@@ -4,7 +4,7 @@ import type {
   LinuxTraceLog,
   ScenarioBundle,
   SerdesConfig,
-} from '../../../shared/diagnostics';
+} from '../diagnostics';
 import { validateSerdesConfig } from './serdesValidator';
 import { analyzeLinuxTrace } from './traceAnalyzer';
 import { evaluateIspIq } from './iqEvaluator';
@@ -19,6 +19,7 @@ export {
   synthesizeTriage,
 } from './escalationBrief';
 export {
+  DEFAULT_SWAP_SELECTIONS,
   DESERIALIZERS,
   IMAGERS,
   ISP_PROFILES,
@@ -35,6 +36,8 @@ export {
   evaluateVariantMatrix,
   simulateComponentSwap,
 } from './componentMatrix';
+export { buildPlainEnglishDiagnosis } from './plainEnglish';
+export { WORKBENCH_SCENARIOS, evaluateScenarioAssertions } from './scenarioRunner';
 export type {
   ComponentCoverageItem,
   ComponentSwapOptions,

@@ -1,0 +1,16 @@
+{
+  "name": "serdes-isp-wasm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-allocation AssemblyScript WASM kernels for automotive Bayer synthesis, SerDes fault injection, ISP tuning, and Dual-Vision transform",
+  "scripts": {
+    "build": "node scripts/build-wasm.mjs",
+    "test": "vitest run",
+    "clean": "rm -rf build"
+  },
+  "devDependencies": {
+    "assemblyscript": "^0.27.31",
+    "vitest": "^3.0.7"
+  }
+}

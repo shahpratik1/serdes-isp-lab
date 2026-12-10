@@ -1,6 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { AlertCircle, Check, RotateCcw, Upload, X } from 'lucide-react';
+import {
+  parseAndValidateIsp,
+  parseAndValidateSerdes,
+  parseAndValidateTrace,
+} from '../../../shared/engine/jsonValidation';
 import type { IspParamsBundle, LinuxTraceLog, SerdesConfig } from '../types/diagnostics';
+
+const MAX_JSON_FILE_BYTES = 2 * 1024 * 1024;
 
 interface JsonCustomizerDrawerProps {
   open: boolean;
@@ -19,21 +26,6 @@ interface JsonCustomizerDrawerProps {
 }
 
 type JsonTab = 'serdes' | 'trace' | 'isp';
-
-function parseJsonObject<T>(raw: string, label: string): { ok: true; data: T } | { ok: false; error: string } {
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
-      return { ok: false, error: `${label} JSON root must be an object.` };
-    }
-    return { ok: true, data: parsed as T };
-  } catch (err) {
-    return {
-      ok: false,
-      error: `${label} JSON syntax error: ${err instanceof Error ? err.message : 'parse error'}`,
-    };
-  }
-}
 
 export const JsonCustomizerDrawer: React.FC<JsonCustomizerDrawerProps> = ({
   open,
@@ -65,7 +57,12 @@ export const JsonCustomizerDrawer: React.FC<JsonCustomizerDrawerProps> = ({
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
+    if (file.size > MAX_JSON_FILE_BYTES) {
+      setErrorMsg('JSON file must be 2 MB or smaller.');
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       const content = String(reader.result ?? '');
@@ -75,26 +72,25 @@ export const JsonCustomizerDrawer: React.FC<JsonCustomizerDrawerProps> = ({
       setErrorMsg(null);
     };
     reader.readAsText(file);
-    e.target.value = '';
   };
 
   const handleApply = () => {
-    const sRes = parseJsonObject<SerdesConfig>(serdesText, 'SerDes');
-    if (!sRes.ok) {
+    const sRes = parseAndValidateSerdes(serdesText);
+    if (!sRes.ok || !sRes.data) {
       setActiveTab('serdes');
-      setErrorMsg(sRes.error);
+      setErrorMsg(sRes.error ?? 'Invalid SerDes JSON');
       return;
     }
-    const tRes = parseJsonObject<LinuxTraceLog>(traceText, 'Linux Trace');
-    if (!tRes.ok) {
+    const tRes = parseAndValidateTrace(traceText);
+    if (!tRes.ok || !tRes.data) {
       setActiveTab('trace');
-      setErrorMsg(tRes.error);
+      setErrorMsg(tRes.error ?? 'Invalid Linux Trace JSON');
       return;
     }
-    const iRes = parseJsonObject<IspParamsBundle>(ispText, 'ISP Params');
-    if (!iRes.ok) {
+    const iRes = parseAndValidateIsp(ispText);
+    if (!iRes.ok || !iRes.data) {
       setActiveTab('isp');
-      setErrorMsg(iRes.error);
+      setErrorMsg(iRes.error ?? 'Invalid ISP Params JSON');
       return;
     }
     setErrorMsg(null);

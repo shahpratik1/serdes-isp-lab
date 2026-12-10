@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Cloud, RefreshCw, SlidersHorizontal } from 'lucide-react';
+import { DEFAULT_SWAP_SELECTIONS } from '../../../shared/engine/componentMatrix';
 import { simulateSwap } from '../api/workerClient';
 import type {
   HardwareCatalogPayload,
@@ -26,8 +27,8 @@ export const HardwareSwapperView: React.FC<HardwareSwapperViewProps> = ({
 }) => {
   const [scenarioId, setScenarioId] = useState<ScenarioId>(initialScenarioId);
   const [imagerId, setImagerId] = useState('IMX728');
-  const [serdesPairId, setSerdesPairId] = useState('GMSL2_96717_96724');
-  const [socId, setSocId] = useState('ORIN_CSI2');
+  const [serdesPairId, setSerdesPairId] = useState<string>(DEFAULT_SWAP_SELECTIONS.serdesPairId);
+  const [socId, setSocId] = useState<string>(DEFAULT_SWAP_SELECTIONS.socId);
   const [ispProfileId, setIspProfileId] = useState('scenario_default');
 
   const [result, setResult] = useState<SwapResponsePayload | null>(null);

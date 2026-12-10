@@ -1,0 +1,27 @@
+name = "serdes-preset-worker"
+main = "src/index.ts"
+compatibility_date = "2026-12-09"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+invocation_logs = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.1
+
+[vars]
+ALLOWED_ORIGINS = "https://shahpratik1.github.io,https://serdes-isp-lab.pages.dev,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173"
+
+# Optional persistent KV store for presets, share links & benchmark runs:
+# 1. Run: npx wrangler kv namespace create PRESET_STORE
+# 2. Uncomment below and replace with your namespace ID (or configure CI secret replacement):
+# [[kv_namespaces]]
+# binding = "PRESET_STORE"
+# id = "<your-kv-namespace-id>"

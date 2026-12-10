@@ -103,14 +103,20 @@ RULE_TO_STAGE: dict[str, str] = {
     "pipeline_latency_spike_critical": "soc_capture",
     "pipeline_latency_spike_warning": "soc_capture",
     "irq_delay_contention": "soc_capture",
-    "sched_latency_contention": "soc_capture",
+    "scheduler_wakeup_contention": "soc_capture",
     "csi_crc_errors_detected": "soc_capture",
     "csi_ecc_error_burst": "soc_capture",
     "csi_ecc_errors_present": "soc_capture",
     "hdr_highlight_clipping_regression": "isp",
+    "hdr_highlight_clipping_warning": "isp",
     "shadow_noise_floor_regression": "isp",
+    "shadow_noise_floor_warning": "isp",
     "awb_delta_e_regression": "isp",
+    "awb_delta_e_warning": "isp",
     "edge_mtf50_regression": "isp",
+    "edge_mtf50_warning": "isp",
+    "aeq_lock_instability": "link",
+    "thermal_soak_warning": "link",
 }
 
 IMAGERS: dict[str, dict[str, Any]] = {

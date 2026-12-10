@@ -772,6 +772,7 @@ export interface WorkerHealthResponse {
   version: string;
   edgeColo: string;
   aiBindingConfigured: boolean;
+  presetStorageMode?: 'kv' | 'ephemeral-isolate';
   scenarioCount: number;
   timestamp: string;
 }

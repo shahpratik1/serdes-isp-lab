@@ -19,7 +19,8 @@ web/dist/
 # Cloudflare Worker / cf / Vite dev build
 worker/node_modules/
 worker/dist/
-worker/.wrangler/
+.wrangler/
+**/.wrangler/
 worker/.cloudflare/
 .dev.vars*
 .env*
@@ -33,3 +34,14 @@ yarn-error.log*
 # Local output artifacts
 artifacts/
 out/
+
+# WASM build outputs
+wasm/node_modules/
+wasm/build/
+web/public/wasm/
+
+# Test coverage reports
+web/coverage/
+worker/coverage/
+workers/*/node_modules/
+workers/*/dist/

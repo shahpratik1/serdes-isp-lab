@@ -197,5 +197,6 @@ export const SCENARIO_SUMMARIES: ScenarioCatalogSummary[] = SCENARIO_LIST.map((b
 });
 
 export function getScenarioBundle(id: string): ScenarioBundle | undefined {
+  if (!Object.hasOwn(SCENARIO_BUNDLES, id)) return undefined;
   return SCENARIO_BUNDLES[id as ScenarioId];
 }

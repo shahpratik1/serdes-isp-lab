@@ -1,27 +1,31 @@
 # serdes-isp-lab
 
-**Automotive Camera SerDes Bring-Up, Embedded Linux Media Pipeline Diagnostics, and ISP Image Quality Regression Suite — powered by a Python CLI Core, a Cloudflare Worker Edge API, and the `SerDesLens` Web App.**
+**Principal Engineer Camera-Pipeline Workbench (`SerDesLens`) + Automotive SerDes, Embedded Linux V4L2, Dual-Vision ISP & Edge Triage Suite.**
 
-[![CI & Deploy SerDesLens](https://github.com/shahpratik1/serdes-isp-lab/actions/workflows/ci-and-pages.yml/badge.svg)](https://github.com/shahpratik1/serdes-isp-lab/actions/workflows/ci-and-pages.yml)
+[![Deploy GitHub Pages](https://github.com/shahpratik1/serdes-isp-lab/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/shahpratik1/serdes-isp-lab/actions/workflows/deploy-pages.yml)
+[![Deploy Cloudflare Workers](https://github.com/shahpratik1/serdes-isp-lab/actions/workflows/deploy-cloudflare.yml/badge.svg)](https://github.com/shahpratik1/serdes-isp-lab/actions/workflows/deploy-cloudflare.yml)
 
-`serdes-isp-lab` helps automotive vision, BSP, SerDes hardware, and ISP tuning teams isolate failures across the full camera pipeline — from **Image Sensor** -> **Serializer (TX)** -> **Coax/STP Link** -> **Deserializer (RX)** -> **SoC CSI-2 / Linux V4L2** -> **ISP IQ Pipeline** — and automatically attribute ownership for supplier escalations.
-
----
-
-## Live Architecture: Cloudflare Worker + Lightweight GitHub Pages UI
-
-- **Edge Compute & Fixtures on Cloudflare Workers (`worker/`)**: Deployed live at **`https://serdes-isp-api.11shahpratik.workers.dev`**. Serves all 7 canonical telemetry bundles, executes deterministic SerDes/Linux/ISP checks at the edge, streams live SSE stages (`POST /api/analyze/stream`), runs `Imager × SerDes` swaps (`POST /api/swap`), computes the fleet matrix (`GET /api/matrix`), and optionally generates executive triage summaries via **Cloudflare Workers AI** (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`).
-- **Thin Guided UI on GitHub Pages (`web/`)**: Live at **`https://shahpratik1.github.io/serdes-isp-lab/`** and pre-connected to the Cloudflare Worker edge backend. Opens directly to **Live Check**, a symptom-first interface with popping Server-Sent Events (SSE) scorecards, plain-English **Where It Failed** attribution, an interactive 6-stage hardware diagram, **Hardware Swapper**, and **Fleet Matrix** — while keeping raw CSR registers, V4L2 timelines, ISP curves, and JSON editors tucked neatly inside a collapsible **Engineering Deep Dive** section.
-- **Offline Python CLI & Pytest Core (`core/serdes_isp/`)**: Zero-dependency Python 3.11+ engine producing identical deterministic JSON reports and 5-section Markdown Supplier Escalation Briefs for CI/HIL gating.
+Live GitHub Pages Workbench (subpath `/serdes-isp-lab/`): **https://shahpratik1.github.io/serdes-isp-lab/**  
+Live Cloudflare Pages Workbench (root `/`): **https://serdes-isp-lab.pages.dev/**  
+Live Cloudflare Diagnostic Worker API: **https://serdes-isp-api.11shahpratik.workers.dev**  
+Live Cloudflare Preset & Benchmark Worker API: **https://serdes-preset-worker.11shahpratik.workers.dev**
 
 ---
 
-## Covered Automotive Camera Stack
+## End-to-End Capabilities
 
-- **SerDes Physical Links & Topology**: **GMSL2** (6 Gbps), **GMSL3** (12 Gbps), **FPD-Link III** (4.16 Gbps), **FPD-Link IV** (13.5 Gbps), and **ASA-ML** (up to 16 Gbps), including single-camera and **5-camera multi-SerDes Jetson Orin CSI-2 suites** (`links[]`).
-- **MIPI CSI-2 & I2C Bring-Up**: TX/RX lane count and lane-rate parity, aggregate bandwidth utilization vs. sensor pixel rate, Virtual Channel (`vc_id`) collisions and routing, embedded metadata line/byte offsets, `reset_to_i2c_ms` boot timing, I2C bus frequency limits, post-reset sleep checks, power-rail sequence validation, and register diffs.
-- **Embedded Linux Media Pipeline**: V4L2 (`vb2-dma-contig`) DMA-BUF ring starvation, frame drop detection (`frame_id` gaps and drop flags), VSync P95/max jitter, Perfetto/FTrace IRQ and scheduler wake latency spikes, and CSI-2 PCAP CRC/ECC correlation.
-- **ISP Image Quality (IQ) Gates**: Baseline vs. candidate comparison for HDR highlight clipping %, shadow noise floor dB, Macbeth ColorChecker AWB Delta-E, edge MTF50 sharpness delta %, tonal/histogram curves, and parameter diffs.
+1. **Dual-Vision Studio (Chrome Web Workers + AssemblyScript WASM)**:
+   - Interactive full-chain simulation: **Imager** (Sony IMX728 / Onsemi AR0823AT / OV OX08B40 / IMX623 / AR0233AT, RAW10–16, LOFIC/DOL HDR, exposure, gain, read/shot noise, custom image upload) → **SerDes Link & Fault Injector** (GMSL2/3, FPD-Link III/IV, ASA-ML, BER, burst CRC line tears, packet drops, lock-loss events, VSync jitter, DMA ring depth) → **ISP Pipeline** (BLC, radial LSC, AWB, gradient demosaic, 3×3 CCM, spatial + temporal 3DNR, sharpen, LTM/gamma) → **Parallel Post-ISP Dual-Vision Fork**:
+     - **Human Vision Canvas**: Perceptual tone mapping & sRGB gamma for cabin HMI / surround-view display.
+     - **Machine Vision Canvas**: Linear/log HDR preservation + Sobel edge gradients + synthetic ADAS ROI confidence & bounding-box stability overlays.
+   - Zero-copy `Transferable` ping-pong `ArrayBuffer` transport across Web Workers with **no `SharedArrayBuffer` / COOP-COEP requirement**, keeping GitHub Pages deployment 100% static.
+2. **Deterministic Scenario Runner & Cloudflare Edge Preset Storage**:
+   - Evaluates quantitative pass/fail assertions across built-in automotive edge cases (`tunnel-exit-hdr-glare`, `night-rain-high-gain`, `serdes-burst-crc-drop`, `camera-sync-jitter`) inside WASM Workers.
+   - Syncs custom presets & benchmark runs with Cloudflare KV (`PRESET_STORE`) on `worker/` (or standalone template [`workers/serdes-preset-worker/`](workers/serdes-preset-worker/README.md)) and falls back cleanly to browser `localStorage` + JSON export/import when offline.
+3. **Target Platform Alignment (AUTOSAR Adaptive · Android Automotive · QNX Neutrino)**:
+   - Interactive stage-by-stage timing budget, zero-copy buffer pool, memory isolation, and fault-reaction hook mapping (`ara::com` / `ara::phm` deadline supervision, AIDL Camera HAL / `AHardwareBuffer`, QNX APS / `shm_open` / ASIL-D SMMU boundaries).
+4. **Live Edge Triage, Hardware Swapper, Fleet Matrix & Python CLI Core**:
+   - Preserves the 7 canonical [`fixtures/`](fixtures/) fault bundles, SSE progressive analysis (`POST /api/analyze/stream`), Cloudflare Workers AI / BYOK escalation summaries, [`core/serdes_isp/`](core/serdes_isp/cli.py) CLI tools, and [`.agent/skills/serdes-triage/SKILL.md`](.agent/skills/serdes-triage/SKILL.md).
 
 ---
 
@@ -29,147 +33,100 @@
 
 ```text
 serdes-isp-lab/
-├── core/                      # Zero-dependency Python 3.11+ deterministic CLI engine
-│   ├── pyproject.toml
-│   └── serdes_isp/
-│       ├── common.py          # Verdict enums, severity ranking, schema & Markdown builder
-│       ├── serdes_validator.py# GMSL2/3, FPD-Link III/IV, ASA-ML, CSI-2 & I2C rules
-│       ├── trace_analyzer.py  # V4L2, DMA-BUF, IRQ/sched latency & CSI-2 CRC correlation
-│       ├── iq_evaluator.py    # HDR highlight clipping, shadow noise, AWB Delta-E, MTF50
-│       ├── triage.py          # Cross-domain root cause attribution & owner routing
-│       ├── matrix.py          # Fleet coverage matrix & Imager x SerDes swap simulator
-│       └── cli.py             # CLI (`analyze`, `analyze-all`, `matrix`)
-├── fixtures/                  # Single canonical source of 7 automotive scenario bundles
-│   ├── scenario_1_gmsl_crc_drop/
-│   ├── scenario_2_v4l2_dma_starvation/
-│   ├── scenario_3_hdr_awb_regression/
-│   ├── scenario_4_fpdlink_vc_bringup/
-│   ├── scenario_5_fpdlink4_margin_warn/
-│   ├── scenario_6_orin_multicam_healthy/
-│   └── scenario_7_orin_multicam_stress/
-├── shared/
-│   └── diagnostics.ts         # Shared TypeScript domain & REST/SSE API contract
-├── worker/                    # Cloudflare Worker edge backend (`cf` + @cloudflare/vite-plugin)
-│   ├── cloudflare.config.ts   # Typed Worker config (`bindings.ai`, observability logs/traces)
-│   ├── vite.config.ts         # `@cloudflare/vite-plugin` build & local workerd dev server
-│   ├── vitest.config.ts       # `@cloudflare/vitest-plugin` runtime integration config
-│   ├── src/
-│   │   ├── data/fixtures.ts   # Imports canonical bundles directly from `../../fixtures/`
-│   │   ├── engine/            # Edge TypeScript diagnostic engine + `plainEnglish.ts`
-│   │   ├── services/aiSummary.ts # Optional Workers AI / BYOK with deterministic fallback
-│   │   └── index.ts           # HTTP + SSE router (`/api/health`, `/api/analyze/stream`, etc.)
-│   └── test/worker.test.ts    # Vitest tests running inside real `workerd`
-├── web/                       # Lightweight SerDesLens React UI (GitHub Pages: `base: './'`)
-│   ├── src/api/workerClient.ts# Typed REST + SSE client with configurable Worker URL
-│   └── src/components/        # LiveCheckView, HardwareSwapperView, FleetMatrixView, Deep Dive
-├── tests/
-│   └── test_engine.py         # Pytest suite covering Python engine, swap & matrix parity
-├── .agent/skills/serdes-triage/
-│   └── SKILL.md               # Deterministic-first automotive camera triage skill
-├── docs/
-│   └── ARCHITECTURE.md        # Edge Worker + thin UI + deterministic-first architecture
+├── wasm/                       # AssemblyScript static-arena WASM kernels & binary ABI tests
+├── shared/                     # Shared TS contracts, engine analyzers, scenario runner, OS mapping & presets
+├── web/                        # Thin Vite + React + Tailwind workbench UI + Web Worker Transferable host
+├── worker/                     # Cloudflare Worker API (`serdes-isp-api`: SSE triage, swap, AI & KV/memory presets)
+├── workers/serdes-preset-worker/ # Standalone deployable Cloudflare KV preset & benchmark Worker template
+├── core/                       # Zero-dependency Python 3.11+ deterministic CLI engine
+├── fixtures/                   # 7 canonical automotive fault bundles (GMSL2/3, FPD-Link III/IV, ASA-ML)
+├── tests/                      # Pytest suite verifying Python CLI & SerDes/Linux/IQ rules
+├── docs/ARCHITECTURE.md        # Architecture diagrams, Transferable ABI & deterministic boundary
 └── .github/workflows/
-    └── ci-and-pages.yml       # Python tests + Worker tests + GitHub Pages + Cloudflare deploy
+    ├── deploy-pages.yml          # Python, WASM, Web tests + Subpath GitHub Pages deploy
+    └── deploy-cloudflare.yml     # Worker tests/dry-run + wrangler-action Edge deploy
 ```
 
 ---
 
-## Quick Start: Local Development
+## Automated Production Deployment (GitHub Pages + Cloudflare)
 
-### 1. Run the Cloudflare Worker Locally (`http://127.0.0.1:8787`)
+### 1. Enable GitHub Pages (GitHub Actions Source)
+1. Open **Settings → Pages** in your GitHub repository.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Pushes to `main` (or manual runs of **Deploy GitHub Pages**) compile `serdes_pipeline.wasm`, run Python/WASM/Web verification, build `web/dist/` with `VITE_BASE_PATH=/serdes-isp-lab/`, verify zero hardcoded `/assets/` paths, and publish cleanly without requiring `SharedArrayBuffer` or COOP/COEP headers.
 
-Requires Node.js 22+:
+### 2. Configure GitHub Repository Secrets & Variables (Cloudflare + Worker Wiring)
+Add the following in **Settings → Secrets and variables → Actions**:
 
+| Name | Kind | Purpose |
+| --- | --- | --- |
+| `CLOUDFLARE_API_TOKEN` | **Secret** | Cloudflare API token with **Workers Scripts Edit** (and optional KV/AI permissions) for `.github/workflows/deploy-cloudflare.yml` |
+| `CLOUDFLARE_ACCOUNT_ID` | **Secret** | Your 32-character Cloudflare Account ID (found in Cloudflare Dashboard → Workers & Pages) |
+| `VITE_CF_WORKER_URL` | **Secret** (or **Variable**) | Deployed Worker URL (e.g. `https://serdes-preset-worker.<subdomain>.workers.dev` or `https://serdes-isp-api.<subdomain>.workers.dev`) baked into the static Web build |
+| `PRESET_KV_NAMESPACE_ID` | **Variable** (optional) | Cloudflare KV Namespace ID for persistent `PRESET_STORE`; when unset, `workers/serdes-preset-worker` cleanly uses bounded isolate storage |
+
+> **Graceful Skip & Offline Behavior:** If `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID` is not set yet, `deploy-cloudflare.yml` still runs lint, typecheck, and all Worker tests, then skips live deployment without failing CI. If `VITE_CF_WORKER_URL` is unset or unreachable, the frontend automatically operates 100% locally via Web Workers + WASM + browser `localStorage` and bundled presets.
+
+### 3. Cloudflare Pages (Optional Root Deployment)
+If deploying the static frontend to **Cloudflare Pages** (root `/` instead of `/serdes-isp-lab/`):
+- **Build command:** `cd wasm && npm ci && npm run build && cd ../web && npm ci && VITE_BASE_PATH=/ npm run build`
+- **Build output directory:** `web/dist`
+- `web/public/_headers` automatically applies `application/wasm` caching and optional `COOP: same-origin` / `COEP: credentialless` headers, paired with `Cross-Origin-Resource-Policy: cross-origin` on our Worker responses.
+
+---
+
+## Local Build, Test & Subpath Preview Commands
+
+### 1. Build & Test WASM Kernels
 ```bash
-cd worker
+cd wasm
 npm install
-npm run typecheck
-npm run test          # Runs integration tests inside local workerd runtime
-npm run dev           # Starts Cloudflare Worker API on http://127.0.0.1:8787
+npm run build   # Builds wasm/build/serdes_pipeline.wasm & stages web/public/wasm/serdes_pipeline.wasm
+npm test        # Verifies zero-alloc static arena ABI, SerDes faults & Scenario Runner in WASM
 ```
 
-### 2. Run the Thin Guided `SerDesLens` Web App (`http://localhost:5173`)
-
-In a second terminal:
-
+### 2. Test Root (`/`), Subpath (`/serdes-isp-lab/`), & Coverage in Web Workbench
 ```bash
 cd web
 npm install
+npm run lint
+npm run typecheck
+npm run test:coverage
+
+# Root build (local preview & Cloudflare Pages root)
+VITE_BASE_PATH=/ npm run build
+npm run preview -- --port 4173
+
+# GitHub Pages subpath build + local subpath preview test
+VITE_BASE_PATH=/serdes-isp-lab/ npm run build
+npm run preview -- --port 4173 --base /serdes-isp-lab/
+# Open http://localhost:4173/serdes-isp-lab/ (with or without trailing slash)
+```
+
+### 3. Cloudflare Preset & Diagnostic Workers
+```bash
+# Preset & benchmark Worker (wrangler.toml + optional KV binding)
+cd workers/serdes-preset-worker
+npm install
+npm run lint && npm run typecheck && npm test
+npm run dry-run
+# Optional KV setup:
+# npx wrangler kv namespace create PRESET_STORE
+# npx wrangler deploy
+
+# Combined SSE diagnostic + Workers AI + Preset Worker (http://127.0.0.1:8787)
+cd ../../worker
+npm install
+npm run lint && npm run typecheck && npm run test && npm run build
 npm run dev
 ```
 
-When opened on `localhost`, `SerDesLens` automatically connects to `http://127.0.0.1:8787`. You can also switch between the **Hybrid Daylight** theme (default) and **Dark** theme in the top bar, or click the **Cloudflare Edge** status pill anytime to point the UI at any local or `*.workers.dev` endpoint (also configurable via `?api=https://...`).
-
-### 3. Run the Python CLI & `pytest` Suite
-
+### 4. Python Diagnostic Engine & CLI
 ```bash
 python3 -m venv core/.venv
 core/.venv/bin/pip install pytest
 core/.venv/bin/pip install -e ./core
 core/.venv/bin/pytest -v tests/
-
-# Single bundle JSON + Supplier Escalation Brief
-core/.venv/bin/python -m serdes_isp.cli analyze \
-  --bundle fixtures/scenario_1_gmsl_crc_drop \
-  --format both \
-  --output-dir out/
-
-# Evaluate all 7 scenarios and Imager x SerDes hardware matrix
-core/.venv/bin/python -m serdes_isp.cli analyze-all --fixtures-dir fixtures --format both --output-dir out/
-core/.venv/bin/python -m serdes_isp.cli matrix --bundle fixtures/scenario_1_gmsl_crc_drop --format json
+core/.venv/bin/python -m serdes_isp.cli analyze --bundle fixtures/scenario_1_gmsl_crc_drop --format both
 ```
-
----
-
-## Deploying to Cloudflare Workers & GitHub Pages
-
-### Option A: Deploy the Worker from your machine with `cf` / `wrangler`
-
-```bash
-# Authenticate Cloudflare CLI (opens browser login)
-npx cf auth login
-
-# Build & deploy serdes-isp-api to <your-subdomain>.workers.dev
-cd worker
-npm run build
-npm run deploy
-```
-
-Once deployed, you get an edge URL such as `https://serdes-isp-api.<your-subdomain>.workers.dev`:
-1. Paste it into the **Connect Cloudflare Worker** prompt on GitHub Pages (saved in `localStorage`), **or**
-2. Add it as a GitHub Repository Variable `VITE_WORKER_API_URL` (`Settings -> Secrets and variables -> Actions -> Variables`) so every GitHub Pages deploy automatically pre-connects to your Worker.
-
-### Option B: Automatic CI/CD Deployment via GitHub Actions
-
-[`.github/workflows/ci-and-pages.yml`](.github/workflows/ci-and-pages.yml) runs on every push to `main`:
-1. **`test-and-build`**: Runs `pytest -v tests/`, CLI smoke checks, `worker/` `typecheck` + `vitest` (`workerd`) + `vite build`, and builds `web/dist` (`base: './'`).
-2. **`deploy-pages`**: Publishes `web/dist` to GitHub Pages.
-3. **`deploy-worker`**: Automatically deploys `worker/dist/serdes_isp_api` when repository secret `CLOUDFLARE_API_TOKEN` (and optional `CLOUDFLARE_ACCOUNT_ID`) is configured under `Settings -> Secrets and variables -> Actions -> Secrets`.
-
----
-
-## Canonical Failure & Benchmark Scenarios (`fixtures/`)
-
-| Scenario ID | Hardware Stack | Expected Verdict | Primary Issue |
-| --- | --- | --- | --- |
-| `scenario_1_gmsl_crc_drop` | Sony IMX728 + MAX96717 GMSL2 + MAX96724 -> Jetson Orin | `FAIL` | 105C coax margin drop -> CSI-2 CRC bursts & frame drops |
-| `scenario_2_v4l2_dma_starvation` | Onsemi AR0823AT + TI DS90UB953 FPD-Link III + DS90UB960 -> V4L2 | `FAIL` | Scheduler/IRQ contention -> 18ms latency spikes & DMA starvation |
-| `scenario_3_hdr_awb_regression` | OV OX08B40 + ASA-ML 8G -> ISP `v2.4-rc3` | `FAIL` | HDR highlight clipping blowout, shadow noise & AWB drift |
-| `scenario_4_fpdlink_vc_bringup` | Dual Onsemi AR0823AT + DS90UB953 + DS90UB960 | `FAIL` | CSI-2 VC collision, metadata byte offset & I2C reset timing error |
-| `scenario_5_fpdlink4_margin_warn` | Onsemi AR0823AT + TI DS90UB971 FPD-Link IV + DS90UB9702 | `WARN` | Marginal 4.2 dB coax eye at 96.5C & elevated highlight warning |
-| `scenario_6_orin_multicam_healthy` | 5-Cam Jetson Orin AGX Suite (GMSL2/3 + FPD-Link III/IV) | `PASS` | Clean multi-SerDes baseline with 0 drops |
-| `scenario_7_orin_multicam_stress` | 5-Cam Jetson Orin AGX Suite under simultaneous faults | `FAIL` | Simultaneous GMSL2 CRC drops, FPD-Link IV I2C fault & DMA starvation |
-
----
-
-## Customizing for a New Supplier or Camera Chain
-
-1. **Instant Interactive Test (Zero Code)**: Click **Upload / Edit Capture** in `SerDesLens` or open `Hardware Swapper` to change imagers, SerDes chips, SoC receivers, or raw telemetry JSON directly against the Worker API.
-2. **Add a Canonical Scenario**: Add a folder under `fixtures/<scenario_id>/` (`serdes_config.json`, `linux_trace.json`, `isp_params.json`, `telemetry_chart.svg`) and register it once in `worker/src/data/fixtures.ts` (`web/` imports nothing static from `fixtures/`).
-3. **Add Catalog Hardware**: Update `IMAGERS`, `SERIALIZERS`, `DESERIALIZERS`, `SERDES_PAIRS`, `SOC_RECEIVERS`, and `ISP_PROFILES` in `worker/src/engine/componentMatrix.ts` (and mirror in `core/serdes_isp/matrix.py` for CLI parity).
-
----
-
-## Agent Triage Skill
-
-See [`.agent/skills/serdes-triage/SKILL.md`](.agent/skills/serdes-triage/SKILL.md) for the deterministic-first diagnostic protocol across SerDes/CSI-2/I2C bring-up, Linux V4L2/DMA-BUF/Perfetto/FTrace profiling, ISP IQ gates, and structured Supplier Escalation Briefs.

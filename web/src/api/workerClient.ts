@@ -14,10 +14,18 @@ import type {
 } from '../types/diagnostics';
 
 export const WORKER_URL_STORAGE_KEY = 'serdeslens.workerUrl';
-export const DEFAULT_PROD_WORKER_URL = 'https://serdes-isp-api.11shahpratik.workers.dev';
 
 export function normalizeWorkerUrl(raw: string): string {
   return raw.trim().replace(/\/+$/, '');
+}
+
+export function getConfiguredEnvWorkerUrl(): string {
+  const raw =
+    (import.meta.env.VITE_CF_WORKER_URL as string | undefined) ??
+    (import.meta.env.VITE_WORKER_API_URL as string | undefined) ??
+    '';
+  const normalized = normalizeWorkerUrl(raw);
+  return /^https?:\/\//i.test(normalized) ? normalized : '';
 }
 
 export function isLocalBrowserHost(): boolean {
@@ -26,18 +34,26 @@ export function isLocalBrowserHost(): boolean {
   return host === 'localhost' || host === '127.0.0.1';
 }
 
+export function isAllowedQueryApiUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.username || parsed.password) return false;
+    if (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') {
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    }
+    return parsed.protocol === 'https:' && parsed.hostname.endsWith('.workers.dev');
+  } catch {
+    return false;
+  }
+}
+
 export function resolveInitialWorkerUrl(): string {
   if (typeof window !== 'undefined') {
     const params = new URLSearchParams(window.location.search);
     const paramUrl = params.get('api');
     if (paramUrl) {
       const normalized = normalizeWorkerUrl(paramUrl);
-      if (/^https?:\/\//i.test(normalized)) {
-        try {
-          localStorage.setItem(WORKER_URL_STORAGE_KEY, normalized);
-        } catch {
-          // Ignore storage quota / private mode issues
-        }
+      if (isAllowedQueryApiUrl(normalized)) {
         return normalized;
       }
     }
@@ -51,16 +67,7 @@ export function resolveInitialWorkerUrl(): string {
     }
   }
 
-  const envUrl = import.meta.env.VITE_WORKER_API_URL as string | undefined;
-  if (envUrl && /^https?:\/\//i.test(envUrl.trim())) {
-    return normalizeWorkerUrl(envUrl);
-  }
-
-  if (isLocalBrowserHost()) {
-    return 'http://127.0.0.1:8787';
-  }
-
-  return DEFAULT_PROD_WORKER_URL;
+  return getConfiguredEnvWorkerUrl();
 }
 
 export function persistWorkerUrl(url: string): string {

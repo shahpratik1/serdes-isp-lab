@@ -1,0 +1,137 @@
+name: Deploy Cloudflare Workers (API + Preset Store)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-workers:
+    name: Lint, Typecheck, Test & Dry-Run Cloudflare Workers
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Test & build full diagnostic Worker (worker/)
+        run: |
+          cd worker
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm run test
+          npm run build
+
+      - name: Test & dry-run preset Worker (workers/serdes-preset-worker/)
+        run: |
+          cd workers/serdes-preset-worker
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run dry-run
+
+      - name: Upload built diagnostic Worker artifact
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: serdes-isp-worker-dist
+          path: worker/dist
+
+  deploy-cloudflare:
+    name: Deploy to Cloudflare Workers via Wrangler Action
+    needs: test-workers
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: cloudflare-worker
+      cancel-in-progress: false
+    environment:
+      name: cloudflare-worker
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Verify Cloudflare credentials
+        id: check_secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID secret is not set; skipping Cloudflare Worker deployment."
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Node.js 22
+        if: steps.check_secrets.outputs.enabled == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Download built diagnostic Worker bundle
+        if: steps.check_secrets.outputs.enabled == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: serdes-isp-worker-dist
+          path: worker/dist
+
+      - name: Install preset Worker runtime dependencies
+        if: steps.check_secrets.outputs.enabled == 'true'
+        run: cd workers/serdes-preset-worker && npm ci
+
+      - name: Optionally bind PRESET_STORE KV namespace from repo variable
+        if: steps.check_secrets.outputs.enabled == 'true' && vars.PRESET_KV_NAMESPACE_ID != ''
+        env:
+          PRESET_KV_NAMESPACE_ID: ${{ vars.PRESET_KV_NAMESPACE_ID }}
+        run: |
+          cat >> workers/serdes-preset-worker/wrangler.toml <<EOF
+
+          [[kv_namespaces]]
+          binding = "PRESET_STORE"
+          id = "${PRESET_KV_NAMESPACE_ID}"
+          EOF
+          node -e '
+            const fs = require("node:fs");
+            const p = "worker/dist/serdes_isp_api/wrangler.json";
+            const cfg = JSON.parse(fs.readFileSync(p, "utf8"));
+            cfg.kv_namespaces = [{ binding: "PRESET_STORE", id: process.env.PRESET_KV_NAMESPACE_ID }];
+            fs.writeFileSync(p, JSON.stringify(cfg));
+          '
+
+      - name: Deploy Preset & Benchmark Worker via Wrangler
+        if: steps.check_secrets.outputs.enabled == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: workers/serdes-preset-worker
+
+      - name: Install diagnostic Worker CLI dependencies
+        if: steps.check_secrets.outputs.enabled == 'true'
+        run: cd worker && npm ci
+
+      - name: Deploy Combined Diagnostic API Worker via Wrangler
+        if: steps.check_secrets.outputs.enabled == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          command: deploy -c dist/serdes_isp_api/wrangler.json

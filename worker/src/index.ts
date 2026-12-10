@@ -14,11 +14,21 @@ import type {
   WorkerHealthResponse,
 } from '../../shared/diagnostics';
 import type { Env } from '../cloudflare.config';
+import {
+  PRESET_MAX_BODY_BYTES,
+  buildCorsHeaders,
+  isOriginAllowed,
+  jsonWithCors,
+  readBoundedJson,
+  safeDecodeUriSegment,
+} from '../../shared/http';
+import { EdgePresetRepository, type KvNamespaceLike } from '../../shared/presets';
 import { getScenarioBundle, SCENARIO_LIST, SCENARIO_SUMMARIES } from './data/fixtures';
 import {
   analyzeLinuxTrace,
   attributeReportComponents,
   buildComponentCoverageMatrix,
+  buildPlainEnglishDiagnosis,
   buildSwappedConfigs,
   DESERIALIZERS,
   evaluateIspIq,
@@ -36,11 +46,12 @@ import {
   STAGE_ORDER,
   synthesizeTriage,
   validateSerdesConfig,
-} from './engine';
-import { buildPlainEnglishDiagnosis } from './engine/plainEnglish';
+} from '../../shared/engine/index';
 import { generateEdgeAiSummary } from './services/aiSummary';
 
-const MAX_BODY_BYTES = 2 * 1024 * 1024;
+type WorkerRuntimeEnv = Env & { PRESET_STORE?: KvNamespaceLike };
+const presetRepo = new EdgePresetRepository();
+
 const DEFAULT_SCENARIO_ID: ScenarioId = 'scenario_1_gmsl_crc_drop';
 
 function logStructured(
@@ -56,113 +67,16 @@ function logStructured(
   });
   if (level === 'error') {
     console.error(payload);
+  } else if (level === 'warn') {
+    console.warn(payload);
   } else {
-    console.log(payload);
+    console.info(payload);
   }
 }
 
 function getEdgeColo(request: Request): string {
   const cfData = (request as Request & { cf?: { colo?: string } }).cf;
   return cfData?.colo ?? 'LOCAL';
-}
-
-function isOriginAllowed(origin: string | null, allowedRaw: string): boolean {
-  if (!origin) return true;
-  const allowList = allowedRaw
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
-  if (allowList.includes('*') || allowList.includes(origin)) return true;
-  try {
-    const parsed = new URL(origin);
-    if (
-      parsed.hostname === 'localhost' ||
-      parsed.hostname === '127.0.0.1' ||
-      parsed.hostname === 'shahpratik1.github.io' ||
-      parsed.hostname.endsWith('.workers.dev')
-    ) {
-      return true;
-    }
-  } catch {
-    return false;
-  }
-  return false;
-}
-
-function buildCorsHeaders(origin: string | null, allowedRaw: string): Headers {
-  const headers = new Headers();
-  const allowValue = origin && isOriginAllowed(origin, allowedRaw) ? origin : '*';
-  headers.set('Access-Control-Allow-Origin', allowValue);
-  headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-  headers.set('Access-Control-Max-Age', '86400');
-  headers.set('Vary', 'Origin');
-  return headers;
-}
-
-function jsonWithCors(
-  data: unknown,
-  corsHeaders: Headers,
-  status = 200,
-  extraHeaders: Record<string, string> = {}
-): Response {
-  const headers = new Headers(corsHeaders);
-  headers.set('Content-Type', 'application/json; charset=utf-8');
-  for (const [k, v] of Object.entries(extraHeaders)) {
-    headers.set(k, v);
-  }
-  return new Response(JSON.stringify(data), { status, headers });
-}
-
-async function readBoundedJson<T>(request: Request): Promise<{ ok: true; data: T } | { ok: false; status: number; error: string }> {
-  const clHeader = request.headers.get('content-length');
-  if (clHeader && Number(clHeader) > MAX_BODY_BYTES) {
-    return { ok: false, status: 413, error: `Payload exceeds ${MAX_BODY_BYTES} bytes limit.` };
-  }
-  if (!request.body) {
-    return { ok: true, data: {} as T };
-  }
-
-  const reader = request.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let totalBytes = 0;
-
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    if (value) {
-      totalBytes += value.byteLength;
-      if (totalBytes > MAX_BODY_BYTES) {
-        await reader.cancel();
-        return { ok: false, status: 413, error: `Payload exceeds ${MAX_BODY_BYTES} bytes limit.` };
-      }
-      chunks.push(value);
-    }
-  }
-
-  const merged = new Uint8Array(totalBytes);
-  let offset = 0;
-  for (const chunk of chunks) {
-    merged.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-
-  const text = new TextDecoder().decode(merged).trim();
-  if (!text) return { ok: true, data: {} as T };
-
-  try {
-    const parsed = JSON.parse(text) as T;
-    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
-      return { ok: false, status: 400, error: 'Request JSON body must be an object.' };
-    }
-    return { ok: true, data: parsed };
-  } catch (err) {
-    return {
-      ok: false,
-      status: 400,
-      error: `Invalid JSON body: ${err instanceof Error ? err.message : 'parse error'}`,
-    };
-  }
 }
 
 function validateBundleObjects(
@@ -582,23 +496,23 @@ async function handleAiSummary(
 }
 
 export default {
-  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  async fetch(request: Request, env: WorkerRuntimeEnv, ctx: ExecutionContext): Promise<Response> {
     void ctx;
     const reqId = crypto.randomUUID();
     const url = new URL(request.url);
     const path = url.pathname;
     const method = request.method.toUpperCase();
     const origin = request.headers.get('origin');
-    const allowedOrigins = env.ALLOWED_ORIGINS ?? '*';
+    const allowedOrigins = env.ALLOWED_ORIGINS ?? '';
     const corsHeaders = buildCorsHeaders(origin, allowedOrigins);
-
-    if (method === 'OPTIONS') {
-      return new Response(null, { status: 204, headers: corsHeaders });
-    }
 
     if (origin && !isOriginAllowed(origin, allowedOrigins)) {
       logStructured('warn', 'Blocked disallowed origin', { reqId, path, origin });
       return jsonWithCors({ error: 'Origin not allowed by CORS policy' }, corsHeaders, 403);
+    }
+
+    if (method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: corsHeaders });
     }
 
     logStructured('info', 'Worker request', {
@@ -613,13 +527,84 @@ export default {
         const health: WorkerHealthResponse = {
           ok: true,
           service: 'serdes-isp-api',
-          version: '2.0.0',
+          version: '2.1.0',
           edgeColo: getEdgeColo(request),
           aiBindingConfigured: Boolean(env.AI),
+          presetStorageMode: presetRepo.storageMode(env.PRESET_STORE),
           scenarioCount: SCENARIO_SUMMARIES.length,
           timestamp: new Date().toISOString(),
         };
         return jsonWithCors(health, corsHeaders);
+      }
+
+      if (method === 'GET' && path === '/api/presets') {
+        const result = await presetRepo.listPresets(env.PRESET_STORE);
+        return jsonWithCors(result, corsHeaders);
+      }
+
+      if (method === 'POST' && path === '/api/presets') {
+        const bodyRes = await readBoundedJson<Record<string, unknown>>(
+          request,
+          PRESET_MAX_BODY_BYTES
+        );
+        if (!bodyRes.ok) {
+          return jsonWithCors({ error: bodyRes.error }, corsHeaders, bodyRes.status);
+        }
+        const saved = await presetRepo.savePreset(bodyRes.data, env.PRESET_STORE);
+        if (!saved) {
+          return jsonWithCors(
+            { error: 'Invalid preset payload: expected { name, config: { seed, imager, serdes, isp } }.' },
+            corsHeaders,
+            400
+          );
+        }
+        return jsonWithCors(saved, corsHeaders, 201);
+      }
+
+      const presetItemMatch = path.match(/^\/api\/presets\/([^/]+)$/);
+      if (method === 'GET' && presetItemMatch) {
+        const decodedId = safeDecodeUriSegment(presetItemMatch[1]);
+        if (!decodedId) {
+          return jsonWithCors({ error: 'Invalid preset ID encoding' }, corsHeaders, 400);
+        }
+        const result = await presetRepo.getPreset(decodedId, env.PRESET_STORE);
+        if (!result.preset) {
+          return jsonWithCors({ error: 'Preset not found' }, corsHeaders, 404);
+        }
+        return jsonWithCors(result, corsHeaders);
+      }
+
+      if (method === 'DELETE' && presetItemMatch) {
+        const decodedId = safeDecodeUriSegment(presetItemMatch[1]);
+        if (!decodedId) {
+          return jsonWithCors({ error: 'Invalid preset ID encoding' }, corsHeaders, 400);
+        }
+        const removed = await presetRepo.deletePreset(decodedId, env.PRESET_STORE);
+        return jsonWithCors(removed, corsHeaders);
+      }
+
+      if (method === 'GET' && path === '/api/benchmarks') {
+        const result = await presetRepo.listBenchmarks(env.PRESET_STORE);
+        return jsonWithCors(result, corsHeaders);
+      }
+
+      if (method === 'POST' && path === '/api/benchmarks') {
+        const bodyRes = await readBoundedJson<Record<string, unknown>>(
+          request,
+          PRESET_MAX_BODY_BYTES
+        );
+        if (!bodyRes.ok) {
+          return jsonWithCors({ error: bodyRes.error }, corsHeaders, bodyRes.status);
+        }
+        const saved = await presetRepo.saveBenchmark(bodyRes.data, env.PRESET_STORE);
+        if (!saved) {
+          return jsonWithCors(
+            { error: 'Invalid benchmark payload: expected { report: { scenarioId, passed, dropRatePct, p95LatencyMs } }.' },
+            corsHeaders,
+            400
+          );
+        }
+        return jsonWithCors(saved, corsHeaders, 201);
       }
 
       if (method === 'GET' && path === '/api/catalog') {
@@ -634,7 +619,11 @@ export default {
 
       const scenarioMatch = path.match(/^\/api\/scenarios\/([^/]+)$/);
       if (method === 'GET' && scenarioMatch) {
-        const bundle = getScenarioBundle(decodeURIComponent(scenarioMatch[1]));
+        const decodedId = safeDecodeUriSegment(scenarioMatch[1]);
+        if (!decodedId) {
+          return jsonWithCors({ error: 'Invalid scenario ID encoding' }, corsHeaders, 400);
+        }
+        const bundle = getScenarioBundle(decodedId);
         if (!bundle) {
           return jsonWithCors({ error: 'Scenario not found' }, corsHeaders, 404);
         }
@@ -667,7 +656,7 @@ export default {
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Internal server error';
       logStructured('error', 'Unhandled worker error', { reqId, path, error: msg });
-      return jsonWithCors({ error: 'Internal server error', detail: msg }, corsHeaders, 500);
+      return jsonWithCors({ error: 'Internal server error' }, corsHeaders, 500);
     }
   },
 } satisfies ExportedHandler<Env>;

@@ -1,0 +1,19 @@
+{
+  "targets": {
+    "release": {
+      "outFile": "build/serdes_pipeline.wasm",
+      "textFile": "build/serdes_pipeline.wat",
+      "optimizeLevel": 3,
+      "shrinkLevel": 1,
+      "converge": true,
+      "noAssert": false,
+      "runtime": "stub",
+      "exportRuntime": false,
+      "initialMemory": 200,
+      "maximumMemory": 256
+    }
+  },
+  "options": {
+    "bindings": "raw"
+  }
+}
